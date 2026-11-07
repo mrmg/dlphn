@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-07T16:31:09.717Z",
+  "generatedAt": "2026-11-07T16:32:05.112Z",
   "site": "https://dlphn.app",
   "endpoints": {
     "feed": "/content-feed.json",

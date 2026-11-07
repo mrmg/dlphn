@@ -1,54 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Game Collection - Dolphin Thursdays & Tamagotchi Pet</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dolphin-thursday.web.app/">
-    <meta property="og:title" content="Game Collection - Multiple Fun Games to Play">
-    <meta property="og:description" content="Play Dolphin Thursdays, Tamagotchi Pet, and more! Choose your adventure.">
-    <meta property="og:image" content="https://dolphin-thursday.web.app/social-image.png">
-    <!-- WhatsApp -->
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://dolphin-thursday.web.app/">
-    <meta name="twitter:title" content="Game Collection - Multiple Fun Games to Play">
-    <meta name="twitter:description" content="Play Dolphin Thursdays, Tamagotchi Pet, and more! Choose your adventure.">
-    <meta name="twitter:image" content="https://dolphin-thursday.web.app/social-image.png">
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        background-color: #f0f0f0;
-        touch-action: none;
-        overflow: hidden;
-      }
-      #game {
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        max-width: 100%;
-        max-height: 100vh;
-      }
-    </style>
-    <script type="module" crossorigin src="/assets/games-DudWgE9F.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="/assets/phaser-WPonq63Y.js">
-    <link rel="modulepreload" crossorigin href="/assets/firebase-B9nF9Wnp.js">
-    <link rel="modulepreload" crossorigin href="/assets/firebase-DCXdnt5d.js">
-  </head>
-  <body>
-    <div id="game"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games | Dolphin School</title>
+  <meta name="description" content="Dolphin School games hub — 8-bit challenges for Year 4 and Reception." />
+  <meta property="og:title" content="Games | Dolphin School" />
+  <meta property="og:description" content="8-bit challenges for Year 4 and Reception." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dlphn.app/games" />
+  <meta property="og:image" content="https://dlphn.app/social-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <style>
+    @font-face {
+      font-family: 'Press Start 2P';
+      src: url('/fonts/PressStart2P-Regular.ttf') format('truetype');
+      font-display: block;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0e1a;
+      color: #e8ecff;
+      font-family: 'Press Start 2P', monospace;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hub-card {
+      text-align: center;
+      padding: 40px 28px;
+      max-width: 560px;
+    }
+    .hub-kicker {
+      color: #9aa3c7;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 0 0 18px;
+    }
+    .hub-blurb {
+      font-size: 11px;
+      line-height: 1.9;
+      margin: 0 0 16px;
+    }
+    .hub-game {
+      display: block;
+      text-decoration: none;
+      color: #e8ecff;
+      background: #131a30;
+      border: 2px solid #2a3559;
+      border-radius: 12px;
+      padding: 26px 22px;
+      margin: 0 0 30px;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .hub-game:hover, .hub-game:focus-visible {
+      border-color: #4ade80;
+      transform: scale(1.03);
+    }
+    .hg-title {
+      display: block;
+      font-size: 15px;
+      color: #f0d25f;
+      margin-bottom: 14px;
+      text-shadow: 3px 3px 0 #b94f7c;
+    }
+    .hg-desc {
+      display: block;
+      font-size: 10px;
+      line-height: 1.9;
+      color: #9aa3c7;
+      margin-bottom: 18px;
+    }
+    .hg-cta {
+      display: inline-block;
+      font-size: 11px;
+      color: #0b0e1a;
+      background: #4ade80;
+      padding: 12px 22px;
+      border-radius: 8px;
+      box-shadow: 0 4px 0 #2ea861;
+    }
+    .hub-back a {
+      color: #9aa3c7;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-card">
+    <p class="hub-kicker">DOLPHIN SCHOOL GAMES</p>
+    <p class="hub-blurb">8-bit challenges for the Dolphin community.</p>
+    <a class="hub-game" href="/paintball">
+      <span class="hg-title">SPLAT RANGE</span>
+      <span class="hg-desc">Paintball target frenzy — pop the players, chain combos, beat your best.</span>
+      <span class="hg-cta">PLAY</span>
+    </a>
+    <p class="hub-back"><a href="/">&#9664; This week</a></p>
+  </main>
+</body>
 </html>
