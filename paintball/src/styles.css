@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #254d3b, #0c211c);
+}
+
+#game-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container canvas {
+  max-width: 100%;
+  max-height: 100dvh;
+}
+
+.back-link {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 10;
+  color: #f4e5bc;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 8px 12px;
+  background: rgba(11, 14, 26, 0.6);
+  border-radius: 8px;
+}
+
+.back-link:active {
+  color: #e8ecff;
+}

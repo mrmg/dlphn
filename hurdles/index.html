@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Hurdles | Dolphin School Games</title>
+  <meta name="description" content="An 8-bit hurdles race: mash the buttons, jump the hurdles, beat the dolphin. Dolphin School games." />
+  <meta name="theme-color" content="#0b0e1a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/hurdles/src/styles.css" />
+</head>
+<body>
+  <a class="back-link" href="/games">&#9664; GAMES</a>
+  <div id="game-container"></div>
+  <div class="touch-controls" id="touchControls">
+    <div class="btn-unit">
+      <button class="arcade-btn face-white" id="btnLeft" aria-label="Run left button"></button>
+      <span class="btn-label">Z &middot; RUN</span>
+    </div>
+    <div class="btn-unit">
+      <button class="arcade-btn face-red" id="btnJump" aria-label="Jump"></button>
+      <span class="btn-label">X &middot; JUMP</span>
+    </div>
+    <div class="btn-unit">
+      <button class="arcade-btn face-white" id="btnRight" aria-label="Run right button"></button>
+      <span class="btn-label">C &middot; RUN</span>
+    </div>
+  </div>
+  <script type="module" src="/hurdles/src/main.js"></script>
+</body>
+</html>

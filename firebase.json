@@ -83,6 +83,14 @@
         "destination": "/half-term-fighter/index.html"
       },
       {
+        "source": "/paintball",
+        "destination": "/paintball/index.html"
+      },
+      {
+        "source": "/paintball/**",
+        "destination": "/paintball/index.html"
+      },
+      {
         "source": "**",
         "destination": "/games.html"
       }

@@ -9,6 +9,8 @@
     "deploy": "vite build && firebase deploy --only hosting",
     "preview": "vite preview",
     "test:theme-quiz": "node --test tests/theme-quiz/*.test.js",
+    "test:hurdles": "node --test tests/hurdles/*.test.js",
+    "test:paintball": "node --test tests/paintball/*.test.js",
     "qa:theme-quiz": "node scripts/qa-theme-quiz.mjs"
   },
   "dependencies": {

@@ -1,0 +1,114 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0e1a;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.back-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  color: #e8ecff;
+  text-decoration: none;
+  font-size: 10px;
+  padding: 8px 10px;
+  background: rgba(11, 14, 26, 0.7);
+  border: 2px solid rgba(232, 236, 255, 0.35);
+  border-radius: 4px;
+}
+
+#game-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#game-container canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ── Arcade buttons: white / red / white ─────────────────────────── */
+.touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(18px, 5vw, 48px);
+  pointer-events: none; /* buttons opt back in */
+}
+
+.btn-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.arcade-btn {
+  pointer-events: all;
+  width: clamp(64px, 14vw, 96px);
+  height: clamp(64px, 14vw, 96px);
+  border-radius: 50%;
+  border: 5px solid #1a1a2e;
+  cursor: pointer;
+  padding: 0;
+  box-shadow:
+    inset 0 6px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 8px rgba(0, 0, 0, 0.28),
+    0 6px 0 #11132a,
+    0 10px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.face-white {
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #f2f2f2 42%, #cfcfcf 78%, #b2b2b2 100%);
+}
+
+.face-red {
+  background: radial-gradient(circle at 38% 32%, #ff8a80 0%, #ef5350 42%, #d32f2f 78%, #b71c1c 100%);
+  width: clamp(70px, 15vw, 104px);
+  height: clamp(70px, 15vw, 104px);
+}
+
+.arcade-btn.pressed,
+.arcade-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 6px 6px rgba(255, 255, 255, 0.4),
+    inset 0 -6px 8px rgba(0, 0, 0, 0.3),
+    0 1px 0 #11132a,
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.btn-label {
+  color: #9aa3c7;
+  font-size: 9px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) and (hover: hover) {
+  .touch-controls { bottom: 18px; opacity: 0.92; }
+}

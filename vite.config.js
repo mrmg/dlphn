@@ -6,7 +6,8 @@ const CLEAN_URLS = {
   '/games': '/games.html',
   '/ideas': '/ideas.html',
   '/horrid': '/horrid/horrid.html',
-  '/card': '/card/index.html'
+  '/card': '/card/index.html',
+  '/paintball': '/paintball/index.html'
 };
 
 function cleanUrls(req, res, next) {
@@ -78,7 +79,8 @@ export default defineConfig({
         'horrid-gallery-redirect': 'horrid/gallery/index.html',
         'horrid-admin': 'horrid/admin.html',
         'kids-vs-parents': 'kids-vs-parents/index.html',
-        'half-term-fighter': 'half-term-fighter/index.html'
+        'half-term-fighter': 'half-term-fighter/index.html',
+        paintball: 'paintball/index.html'
       },
       output: {
         manualChunks: {
