@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { writeContentFeed } from './scripts/build-content-feed.mjs';
 
 // Clean URLs for the top-level pages, matching the Firebase rewrites. Used by dev and preview.
 const CLEAN_URLS = {
@@ -60,6 +61,15 @@ export default defineConfig({
       name: 'clean-urls',
       configureServer(server) { server.middlewares.use(cleanUrls); },
       configurePreviewServer(server) { server.middlewares.use(cleanUrls); }
+    },
+    {
+      name: 'content-feed',
+      buildStart() {
+        writeContentFeed();
+      },
+      configureServer() {
+        writeContentFeed();
+      }
     }
   ],
   build: {

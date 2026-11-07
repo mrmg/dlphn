@@ -1,8 +1,51 @@
 // dlphn.app shared behaviour for the weekly pages and the gallery.
 // Icons are Phosphor (regular weight), https://phosphoricons.com, MIT.
 import { initThemeQuiz } from './theme-quiz/index.js';
+import { initWeeklyVideo } from './weekly-video.js';
+import { LOOKING_AHEAD } from './looking-ahead-data.js';
+import { lookingAheadDate, renderLookingAhead } from './looking-ahead.js';
 import { getRound } from './theme-quiz/registry.js';
 import { isReady, resolveEligibility } from './theme-quiz/state.js';
+import {
+  MONTHS_SHORT,
+  MONTHS_LONG,
+  formatRange,
+  localDateKey,
+  mondayOf,
+  schoolWeek,
+  weekAnchor,
+  DEFAULT_CHIP_RULES,
+  classifyActivity,
+  weatherGlyph,
+  daysFromWeekData,
+  daysFromTimetable,
+  placePopover
+} from './week-days.js';
+import {
+  readBrowseMonday,
+  resolveSourcesForBrowse,
+  browseNav,
+  weekBrowseHref,
+  heroPosterForBrowse,
+  lookingAheadAsOf,
+  liveWeekMonday,
+  buildWeekStrips
+} from './week-resolve.js';
+
+export {
+  MONTHS_SHORT,
+  MONTHS_LONG,
+  formatRange,
+  localDateKey,
+  schoolWeek,
+  weekAnchor,
+  DEFAULT_CHIP_RULES,
+  classifyActivity,
+  weatherGlyph,
+  daysFromWeekData,
+  daysFromTimetable,
+  placePopover
+};
 
 export const ICONS = {
   caretDown: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>',
@@ -14,6 +57,7 @@ export const ICONS = {
   dolphin: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M171.4 97.8L167.1 98.7L163.1 101.1L159.9 106.5L159.4 111.4L161.0 116.1L164.1 119.7L169.5 122.0L174.0 122.0L178.2 120.1L181.2 117.3L183.1 113.8L183.6 108.4L181.5 103.2L179.8 101.1L174.9 98.3ZM82.0 14.6L75.0 16.5L61.8 21.2L51.0 26.6L42.8 32.0L34.8 38.6L29.1 44.2L22.6 52.2L14.8 64.2L9.9 74.0L4.7 88.2L2.4 97.6L0.5 108.8L0.0 131.2L0.5 131.9L0.9 140.1L3.3 150.4L8.9 165.5L13.9 174.9L19.7 183.6L25.4 190.6L35.3 200.5L48.7 210.6L64.2 218.9L77.6 224.3L83.9 228.3L93.3 235.5L100.4 239.1L107.0 241.4L118.2 243.8L124.1 243.8L124.8 244.2L134.0 243.8L142.9 241.9L149.5 239.5L155.4 236.5L155.4 235.3L142.9 204.3L140.8 204.5L132.1 207.8L121.3 210.2L106.0 210.6L98.5 208.7L94.5 206.4L91.7 203.1L89.6 198.9L87.7 189.0L88.6 176.5L90.5 170.0L93.6 163.4L99.9 154.9L103.9 151.2L110.7 146.7L118.2 143.6L123.4 142.7L148.6 142.7L149.3 143.2L249.7 142.7L252.9 141.3L255.1 139.2L256.0 136.8L256.0 131.9L254.1 128.4L251.5 126.9L247.3 126.0L228.3 126.0L227.6 126.5L129.5 126.5L128.8 126.9L114.5 127.4L103.7 130.2L93.8 135.2L85.1 142.0L80.9 146.7L75.0 155.4L71.9 162.0L69.1 171.8L68.6 178.7L68.2 179.4L68.2 196.5L67.0 196.8L49.8 183.4L42.1 176.1L36.0 169.0L31.0 162.2L26.6 154.2L23.3 145.7L20.9 135.4L20.5 127.2L20.0 126.5L20.5 116.4L22.3 107.9L25.9 99.9L30.3 93.6L35.7 88.2L41.6 84.2L49.6 80.2L59.9 77.3L69.6 77.3L74.3 78.3L81.8 81.1L86.5 83.7L95.2 90.0L102.3 96.4L104.6 80.6L107.0 73.1L112.4 63.2L118.0 57.1L122.5 53.8L128.1 51.0L133.8 49.1L141.8 47.7L152.3 48.2L160.3 50.1L166.4 52.7L174.2 57.6L180.1 63.5L186.9 73.1L193.0 84.4L205.2 111.9L209.2 116.4L212.7 118.2L218.9 119.7L224.3 119.7L225.0 120.1L240.2 119.7L242.1 118.9L244.2 116.8L246.6 112.4L246.6 110.3L245.2 107.7L242.8 105.3L238.8 103.0L226.4 103.4L222.6 102.0L220.3 100.1L218.2 97.3L212.3 83.9L206.4 72.6L194.9 55.5L187.4 46.5L181.2 40.4L170.9 32.0L161.3 25.6L146.2 18.3L135.9 15.0L124.6 12.7L116.4 12.2L115.7 11.8L100.4 11.8Z"/></svg>',
   check: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',
   backpack: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M168,40.58V32A24,24,0,0,0,144,8H112A24,24,0,0,0,88,32v8.58A56.09,56.09,0,0,0,40,96V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V96A56.09,56.09,0,0,0,168,40.58ZM112,24h32a8,8,0,0,1,8,8v8H104V32A8,8,0,0,1,112,24Zm56,136H88v-8a8,8,0,0,1,8-8h64a8,8,0,0,1,8,8ZM88,176h48v8a8,8,0,0,0,16,0v-8h16v40H88Zm112,40H184V152a24,24,0,0,0-24-24H96a24,24,0,0,0-24,24v64H56V96A40,40,0,0,1,96,56h64a40,40,0,0,1,40,40V216ZM152,88a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,88Z"/></svg>',
+  book: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,24H72A32,32,0,0,0,40,56V224a8,8,0,0,0,8,8H192a8,8,0,0,0,0-16H56a16,16,0,0,1,16-16H208a8,8,0,0,0,8-8V32A8,8,0,0,0,208,24Zm-8,160H72a31.82,31.82,0,0,0-16,4.29V56A16,16,0,0,1,72,40H200Z"/></svg>',
   baseball: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM72.09,195.91c.82-1,1.64-1.93,2.42-2.91A8,8,0,1,0,62,183l-1.34,1.62a87.82,87.82,0,0,1,0-113.24L62,73A8,8,0,1,0,74.51,63c-.78-1-1.6-2-2.42-2.91a87.84,87.84,0,0,1,111.82,0c-.82,1-1.64,1.92-2.42,2.91A8,8,0,1,0,194,73l1.34-1.62a87.82,87.82,0,0,1,0,113.24L194,183a8,8,0,1,0-12.48,10c.78,1,1.6,1.95,2.42,2.91a87.84,87.84,0,0,1-111.82,0Zm23.8-50.59a104.5,104.5,0,0,1-4.48,17.35,8,8,0,0,1-15.09-5.34,87.1,87.1,0,0,0,3.79-14.65,8,8,0,1,1,15.78,2.64Zm0-34.64a8,8,0,0,1-6.57,9.21A8.52,8.52,0,0,1,88,120a8,8,0,0,1-7.88-6.68,87.1,87.1,0,0,0-3.79-14.65,8,8,0,0,1,15.09-5.34A104.5,104.5,0,0,1,95.89,110.68Zm78.91,56.86a8,8,0,0,1-10.21-4.87,104.5,104.5,0,0,1-4.48-17.35,8,8,0,1,1,15.78-2.64,87.1,87.1,0,0,0,3.79,14.65A8,8,0,0,1,174.8,167.54Zm-14.69-56.86a104.5,104.5,0,0,1,4.48-17.35,8,8,0,0,1,15.09,5.34,87.1,87.1,0,0,0-3.79,14.65A8,8,0,0,1,168,120a8.52,8.52,0,0,1-1.33-.11A8,8,0,0,1,160.11,110.68Z"/></svg>',
   bus: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M184,32H72A32,32,0,0,0,40,64V208a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16V192h64v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V64A32,32,0,0,0,184,32ZM56,176V120H200v56Zm0-96H200v24H56ZM72,48H184a16,16,0,0,1,16,16H56A16,16,0,0,1,72,48Zm8,160H56V192H80Zm96,0V192h24v16Zm-72-60a12,12,0,1,1-12-12A12,12,0,0,1,104,148Zm72,0a12,12,0,1,1-12-12A12,12,0,0,1,176,148Zm72-68v24a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM24,80v24a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z"/></svg>',
   cake: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,112a24,24,0,0,0-24-24H136V79a32.06,32.06,0,0,0,24-31c0-28-26.44-45.91-27.56-46.66a8,8,0,0,0-8.88,0C122.44,2.09,96,20,96,48a32.06,32.06,0,0,0,24,31v9H48a24,24,0,0,0-24,24v23.33a40.84,40.84,0,0,0,8,24.24V200a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V159.57a40.84,40.84,0,0,0,8-24.24ZM112,48c0-13.57,10-24.46,16-29.79,6,5.33,16,16.22,16,29.79a16,16,0,0,1-32,0ZM40,112a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8v23.33c0,13.25-10.46,24.31-23.32,24.66A24,24,0,0,1,168,136a8,8,0,0,0-16,0,24,24,0,0,1-48,0,8,8,0,0,0-16,0,24,24,0,0,1-24.68,24C50.46,159.64,40,148.58,40,135.33Zm160,96H56a8,8,0,0,1-8-8V172.56A38.77,38.77,0,0,0,62.88,176a39.69,39.69,0,0,0,29-11.31A40.36,40.36,0,0,0,96,160a40,40,0,0,0,64,0,40.36,40.36,0,0,0,4.13,4.67A39.67,39.67,0,0,0,192,176c.38,0,.76,0,1.14,0A38.77,38.77,0,0,0,208,172.56V200A8,8,0,0,1,200,208Z"/></svg>',
@@ -40,7 +84,8 @@ export const ICONS = {
   tShirt: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/></svg>',
   translate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg>',
   tree: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z"/></svg>',
-  trophy: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg>'
+  trophy: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg>',
+  info: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM120,80a8,8,0,0,1,8-8h0a8,8,0,0,1,8,8v8a8,8,0,0,1-16,0Zm8,32a8,8,0,0,0-8,8v56a8,8,0,0,0,16,0V120A8,8,0,0,0,128,112Z"/></svg>'
 };
 
 // Weather: the data carries emoji (or a condition string for Reception); map to an icon + tint class.
@@ -79,6 +124,7 @@ const ACTIVITY_ICONS = [
   [/cinema|film|movie/i, 'filmSlate'],
   [/sleepover|night|evening|bedtime/i, 'moonStars'],
   [/house/i, 'flag'],
+  [/reading book|\bbook\b/i, 'book'],
   [/bag|homework|reading/i, 'backpack']
 ];
 const CLASS_ICONS = { 'chip-forest': 'tree', 'chip-pe': 'sneakerMove', 'chip-music': 'musicNotes', 'chip-french': 'translate', 'chip-kit': 'tShirt', 'chip-birthday': 'cake', 'chip-kids': 'confetti' };
@@ -88,21 +134,21 @@ export function iconFor(label, cls) {
   return CLASS_ICONS[cls] || 'star';
 }
 
-export const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-export const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-// Projects are scoped to a year group. Reception has none yet.
+// Projects are scoped by year group; shared games can appear in both menus.
 const PROJECTS = {
   year4: [
     { href: '/card', label: 'Card' },
     { href: '/games', label: 'Games' },
+    { href: '/paintball', label: 'Splat Range' },
     { href: '/horrid', label: 'Horrid' },
     { href: '/is-it-swimming-today', label: 'Is it swimming today?' },
     { href: '/kids-vs-parents', label: 'Kids vs Parents' },
     { href: '/half-term-fighter', label: 'Half Term Fighter' },
     { href: '/ideas', label: 'Ideas' }
   ],
-  reception: []
+  reception: [
+    { href: '/paintball', label: 'Splat Range' }
+  ]
 };
 
 export function galleryHref(view) {
@@ -157,6 +203,7 @@ export function initMenu(onSwitch) {
   button.setAttribute('aria-expanded', 'false');
 
   function open() {
+    closeChipPop(true);
     sheet.classList.add('is-open');
     backdrop.classList.add('is-open');
     sheet.setAttribute('aria-hidden', 'false');
@@ -267,43 +314,93 @@ export function setBadge(label) {
   badge.textContent = /^[A-Za-z]$/.test(text) ? 'Week ' + text.toUpperCase() : text;
 }
 
-// "6-12 July 2026" within a month, "31 Aug-6 Sep 2026" across two.
-export function formatRange(start, end) {
-  if (start.getMonth() === end.getMonth()) {
-    return `${start.getDate()}-${end.getDate()} ${MONTHS_LONG[end.getMonth()]} ${end.getFullYear()}`;
-  }
-  return `${start.getDate()} ${MONTHS_SHORT[start.getMonth()]}-${end.getDate()} ${MONTHS_SHORT[end.getMonth()]} ${end.getFullYear()}`;
-}
-
 export function setDateRange(text) {
   const node = document.getElementById('dateRange');
   if (node) node.textContent = text;
 }
 
-export function localDateKey(d) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-// ── Chip classification (Year 4 data uses plain strings) ──
-export const DEFAULT_CHIP_RULES = [
-  { test: /Birthday/i, cls: 'chip-birthday' },
-  { test: /Mum Cinema|Eurovision|James|Summer Fair|Careers|Performance/i, cls: 'chip-school' },
-  { test: /Dance|Swim|PE Kit|Games|PE - Optional|PE — Optional/i, cls: 'chip-kit' },
-  { test: /\bPE\b|Physical Education/i, cls: 'chip-kit' },
-  { test: /All Stars|Cricket|Party/i, cls: 'chip-kids' },
-  { test: /Mum|Dad|Parent|PYJAMARAMA|Discover Dolphin|Digital Detox|Dolphin Forum|East Sussex|Trip|Forest School/i, cls: 'chip-parents' }
-];
-
-export function classifyActivity(label, rules = DEFAULT_CHIP_RULES) {
-  for (const rule of rules) {
-    if (rule.test.test(label)) return rule.cls;
-  }
-  return 'chip-default';
-}
-
 // ── Day cards ──
-// days: [{ name, date, month, weather, temp, chips:[{label, cls}], isToday, isWeekend }]
+// days: [{ name, date, month, weather, temp, chips:[{label, cls, info}], isToday, isWeekend }]
+let chipPop = null;
+let chipPopTrigger = null;
+let chipPopBound = false;
+
+function ensureChipPop() {
+  if (chipPop) return chipPop;
+  chipPop = el('div', 'chip-pop');
+  chipPop.id = 'chipPop';
+  chipPop.setAttribute('role', 'dialog');
+  chipPop.setAttribute('aria-modal', 'false');
+  const title = el('p', 'chip-pop-title');
+  title.id = 'chipPopTitle';
+  chipPop.setAttribute('aria-labelledby', 'chipPopTitle');
+  chipPop.append(title, el('p', 'chip-pop-body'));
+  document.body.appendChild(chipPop);
+  bindChipPop();
+  return chipPop;
+}
+
+function bindChipPop() {
+  if (chipPopBound) return;
+  chipPopBound = true;
+  document.addEventListener('pointerdown', e => {
+    if (!chipPopTrigger) return;
+    if (chipPop.contains(e.target) || chipPopTrigger.contains(e.target)) return;
+    closeChipPop();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !chipPopTrigger) return;
+    const trigger = chipPopTrigger;
+    e.stopImmediatePropagation();
+    closeChipPop(true);
+    trigger.focus({ preventScroll: true });
+  }, true);
+  window.addEventListener('resize', () => closeChipPop(true));
+  document.addEventListener('scroll', () => closeChipPop(true), true);
+}
+
+function closeChipPop(instant) {
+  if (!chipPop || !chipPopTrigger) return;
+  const trigger = chipPopTrigger;
+  chipPop.classList.toggle('is-instant', !!instant);
+  chipPop.classList.remove('is-open');
+  trigger.setAttribute('aria-expanded', 'false');
+  chipPopTrigger = null;
+  if (instant) requestAnimationFrame(() => chipPop.classList.remove('is-instant'));
+}
+
+function openChipPop(trigger, chip) {
+  const pop = ensureChipPop();
+  if (chipPopTrigger === trigger) {
+    closeChipPop();
+    return;
+  }
+  if (chipPopTrigger) closeChipPop(true);
+  pop.querySelector('.chip-pop-title').textContent = chip.label;
+  pop.querySelector('.chip-pop-body').textContent = chip.info;
+  const rect = trigger.getBoundingClientRect();
+  const placed = placePopover({
+    trigger: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+    size: { width: pop.offsetWidth || 280, height: pop.offsetHeight || 96 },
+    viewport: { width: window.innerWidth, height: window.innerHeight }
+  });
+  pop.style.left = placed.left + 'px';
+  pop.style.top = placed.top + 'px';
+  pop.dataset.side = placed.side;
+  pop.classList.add('is-open');
+  trigger.setAttribute('aria-expanded', 'true');
+  chipPopTrigger = trigger;
+}
+
+function fillChip(node, c) {
+  const icon = el('span', 'plan-icon');
+  icon.innerHTML = ICONS[iconFor(c.label, c.cls)] || ICONS.star;
+  node.appendChild(icon);
+  node.appendChild(el('span', 'plan-label', c.label));
+}
+
 export function renderDays(container, days) {
+  closeChipPop(true);
   container.innerHTML = '';
   if (!days || !days.length) {
     container.appendChild(el('div', 'days-empty', 'No week data yet.'));
@@ -338,17 +435,33 @@ export function renderDays(container, days) {
     if (d.chips && d.chips.length) {
       const list = el('ul', 'plan');
       d.chips.forEach(c => {
-        const li = el('li', 'plan-item ' + (c.cls || 'chip-default').replace('chip-', 'c-'));
-        li.style.setProperty('--j', itemIndex++);
-        const icon = el('span', 'plan-icon');
-        icon.innerHTML = ICONS[iconFor(c.label, c.cls)] || ICONS.star;
-        li.appendChild(icon);
-        li.appendChild(el('span', 'plan-label', c.label));
+        const info = String(c.info || '').trim();
+        const cls = 'plan-item ' + (c.cls || 'chip-default').replace('chip-', 'c-') + (info ? ' has-info' : '');
+        const li = el('li');
+        if (info) {
+          const btn = el('button', cls);
+          btn.type = 'button';
+          btn.style.setProperty('--j', itemIndex++);
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-haspopup', 'dialog');
+          btn.setAttribute('aria-label', c.label + ', more information');
+          fillChip(btn, c);
+          const more = el('span', 'plan-more');
+          more.innerHTML = ICONS.info;
+          more.setAttribute('aria-hidden', 'true');
+          btn.appendChild(more);
+          btn.addEventListener('click', () => openChipPop(btn, { label: c.label, info }));
+          li.appendChild(btn);
+        } else {
+          li.className = cls;
+          li.style.setProperty('--j', itemIndex++);
+          fillChip(li, c);
+        }
         list.appendChild(li);
       });
       day.appendChild(list);
     } else if (!d.isWeekend) {
-      day.appendChild(el('p', 'plan-empty', 'Nothing on'));
+      day.appendChild(el('p', 'plan-empty', d.closed || 'Nothing on'));
     }
     container.appendChild(day);
   });
@@ -361,36 +474,6 @@ function scrollTodayIntoView(container) {
   if (!today) return;
   requestAnimationFrame(() => {
     container.scrollLeft = today.offsetLeft - (container.clientWidth - today.offsetWidth) / 2;
-  });
-}
-
-// Build the day list from the inline WEEK_DATA block.
-export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = null) {
-  if (!data || !Array.isArray(data.days)) return [];
-  const todayKey = localDateKey(new Date());
-  const weekLabel = String(data.weekLabel || '').trim().toUpperCase();
-  const recurring = timetable && timetable[weekLabel] ? timetable[weekLabel] : null;
-  return data.days.map((d, i) => {
-    const monthIndex = d.month ? MONTHS_SHORT.indexOf(String(d.month).slice(0, 3)) : data.startMonth - 1;
-    const date = new Date(data.year, monthIndex, d.date);
-    // Recurring items for this weekday come first, then the week's one-offs (skipping duplicates).
-    const fixed = recurring && i < 5 && recurring[String(d.name).toLowerCase().slice(0, 3)] || [];
-    const labels = [];
-    fixed.forEach(a => { const label = typeof a === 'string' ? a : a.label; if (label) labels.push(label); });
-    (d.activities || []).forEach(label => {
-      if (!labels.some(x => x.toLowerCase() === String(label).toLowerCase())) labels.push(label);
-    });
-    return {
-      name: d.name,
-      date: d.date,
-      month: MONTHS_SHORT[monthIndex] || '',
-      weather: d.weather,
-      temp: d.temp,
-      chips: labels.map(label => ({ label, cls: classifyActivity(label, rules) })),
-      isToday: localDateKey(date) === todayKey,
-      isWeekend: i >= 5,
-      dateObj: date
-    };
   });
 }
 
@@ -580,61 +663,6 @@ export function readViews(search = location.search, hash = location.hash) {
   return ['year4'];
 }
 
-// ── Reception: fortnightly timetable plus live weather ──
-const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-function mondayOf(date) {
-  const d = new Date(date);
-  const dow = d.getDay();
-  d.setDate(d.getDate() - (dow === 0 ? 6 : dow - 1));
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-export function schoolWeek(weekAStart, today = new Date()) {
-  const diffWeeks = Math.round((mondayOf(today) - mondayOf(weekAStart)) / (7 * 86400000));
-  return diffWeeks % 2 === 0 ? 'A' : 'B';
-}
-
-export function daysFromTimetable(timetable, weekLabel, anchor = new Date(), dayOverrides = null) {
-  const monday = mondayOf(anchor);
-  const todayKey = localDateKey(new Date());
-  const overrides = dayOverrides && typeof dayOverrides === 'object' ? dayOverrides : null;
-  return DAY_NAMES.map((name, i) => {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    const key = localDateKey(d);
-    const week = timetable && timetable[weekLabel];
-    let list = i < 5 && week && week[name.toLowerCase()] ? week[name.toLowerCase()] : [];
-    // Date-keyed overrides replace the recurring timetable for that day (bank holidays, inset, welcome back, trips).
-    if (overrides && Object.prototype.hasOwnProperty.call(overrides, key)) {
-      list = Array.isArray(overrides[key]) ? overrides[key] : [];
-    }
-    return {
-      name,
-      date: d.getDate(),
-      month: MONTHS_SHORT[d.getMonth()],
-      chips: list.map(a => ({ label: a.label, cls: a.cls })),
-      isToday: key === todayKey,
-      isWeekend: i >= 5,
-      dateObj: d
-    };
-  });
-}
-
-export function weatherGlyph(condition) {
-  const c = String(condition || '').toLowerCase();
-  if (c.includes('clear') || c.includes('sunny')) return '☀️';
-  if (c.includes('partly') || c.includes('few') || c.includes('scattered') || c.includes('broken')) return '⛅';
-  if (c.includes('overcast')) return '☁️';
-  if (c.includes('drizzle') || c.includes('light rain')) return '🌦';
-  if (c.includes('rain') || c.includes('shower')) return '🌧';
-  if (c.includes('thunder')) return '⛈';
-  if (c.includes('snow')) return '🌨';
-  if (c.includes('mist') || c.includes('fog')) return '🌫';
-  return '☁️';
-}
-
 function mergeWeather(days, entries) {
   const byDate = {};
   (entries || []).forEach(w => { (byDate[w.date] ||= []).push(w); });
@@ -665,28 +693,96 @@ export function initChrome(onViewChange) {
   initSegmented(onViewChange);
   initMenu(onViewChange || undefined);
   const posterEl = document.getElementById('poster');
+  if (posterEl) initWeeklyVideo(posterEl);
   return { poster: posterEl ? initZoom(posterEl) : null };
 }
 
-// The week on show is the one WEEK_DATA describes (falls back to the current week). Both year groups use it,
-// and its A/B label, so the header, dates and strips always agree.
-export function weekAnchor(data) {
-  if (data && data.year && data.startMonth && data.startDay) return new Date(data.year, data.startMonth - 1, data.startDay);
-  return mondayOf(new Date());
+function liveConfigFrom(sources) {
+  return {
+    WEEK_DATA: sources.data,
+    RECEPTION_DAY_OVERRIDES: sources.dayOverrides,
+    WEEK_A_START: sources.weekAStart,
+    PAUSED_WEEKS: sources.pausedWeeks,
+    WEEK_LIBRARY: sources.weekLibrary || null
+  };
 }
 
-function buildModel(view, { data, rules, timetable, year4Timetable, weekAStart, dayOverrides }) {
-  const anchor = weekAnchor(data);
-  const start = weekAStart instanceof Date ? weekAStart : new Date(2026, 7, 31);
-  const given = data && /^[A-Za-z]$/.test(String(data.weekLabel || '').trim()) ? String(data.weekLabel).trim().toUpperCase() : null;
-  const weekLabel = given || schoolWeek(start, anchor);
-  if (view === 'reception') {
-    const days = daysFromTimetable(timetable, weekLabel, anchor, dayOverrides);
-    return { view, label: VIEWS.reception.label, weekLabel, days, liveWeather: true };
+function syncBrowseHero(view, browseMonday, liveMonday) {
+  const poster = document.getElementById('poster');
+  const video = document.getElementById('weeklyVideo');
+  const archive = document.getElementById('archivePoster');
+  const play = document.getElementById('weeklyVideoPlay');
+  const status = document.getElementById('weeklyVideoStatus');
+  const showLiveMedia = browseMonday >= liveMonday;
+  if (poster) {
+    poster.dataset.browse = browseMonday < liveMonday ? 'past' : browseMonday > liveMonday ? 'future' : 'live';
   }
-  const chipRules = Array.isArray(rules) && rules.length ? rules : DEFAULT_CHIP_RULES;
-  const days = daysFromWeekData(data, chipRules, year4Timetable);
-  return { view, label: VIEWS.year4.label, weekLabel: data && data.weekLabel ? data.weekLabel : weekLabel, days, liveWeather: false };
+  if (video) video.hidden = !showLiveMedia;
+  if (play) play.hidden = !showLiveMedia;
+  if (status) status.hidden = !showLiveMedia;
+  if (!archive) return;
+  if (showLiveMedia) {
+    archive.hidden = true;
+    archive.removeAttribute('src');
+    return;
+  }
+  const hit = heroPosterForBrowse(view, browseMonday, liveMonday);
+  if (hit) {
+    archive.src = hit.src;
+    archive.alt = `${hit.week} poster, ${hit.dates}`;
+    archive.hidden = false;
+  } else {
+    archive.hidden = true;
+    archive.removeAttribute('src');
+  }
+}
+
+function initWeekBrowse(liveMonday, onStep) {
+  const prev = document.getElementById('weekPrev');
+  const next = document.getElementById('weekNext');
+  if (!prev || !next) return;
+  const go = (delta) => {
+    const browseMonday = readBrowseMonday(location.search, liveMonday);
+    const nav = browseNav(browseMonday, liveMonday);
+    const target = delta < 0 ? nav.prev : nav.next;
+    const views = readViews();
+    history.pushState({}, '', weekBrowseHref(target, liveMonday, views));
+    onStep();
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+}
+
+function syncViewLinks(browseMonday, liveMonday) {
+  const seg = document.getElementById('yearSeg');
+  if (!seg) return;
+  seg.querySelectorAll('a[data-view]').forEach((a) => {
+    const view = a.dataset.view === 'reception' ? ['reception'] : ['year4'];
+    a.setAttribute('href', weekBrowseHref(browseMonday, liveMonday, view));
+  });
+}
+
+function syncWeekBrowseButtons(browseMonday, liveMonday) {
+  const nav = browseNav(browseMonday, liveMonday);
+  const prev = document.getElementById('weekPrev');
+  const next = document.getElementById('weekNext');
+  if (prev) prev.disabled = !nav.canPrev;
+  if (next) next.disabled = !nav.canNext;
+}
+
+// Same strips as /content-feed.json: both come from buildWeekStrips in week-resolve.js.
+function buildModel(view, { data, rules, timetable, year4Timetable, weekAStart, pausedWeeks, dayOverrides, dayExtras }) {
+  const strips = buildWeekStrips({ data, dayOverrides, dayExtras }, {
+    YEAR4_TIMETABLE: year4Timetable,
+    RECEPTION_TIMETABLE: timetable,
+    CHIP_RULES: rules,
+    WEEK_A_START: weekAStart,
+    PAUSED_WEEKS: pausedWeeks
+  });
+  if (view === 'reception') {
+    return { view, label: VIEWS.reception.label, weekLabel: strips.weekLabel, days: strips.reception, liveWeather: true };
+  }
+  return { view, label: VIEWS.year4.label, weekLabel: strips.weekLabel, days: strips.year4, liveWeather: false };
 }
 
 function rangeOf(days) {
@@ -758,20 +854,55 @@ export function initWeekPage(sources = {}) {
     return null;
   }
 
+  function syncQuizMenuEntry(eligibleNow) {
+    if (!menu || !menu.body) return;
+    const existing = menu.body.querySelector('[data-quiz-entry]');
+    if (existing) existing.remove();
+    if (!eligibleNow || !quiz || typeof quiz.open !== 'function') return;
+    const group = el('ul', 'sheet-links');
+    group.setAttribute('data-quiz-entry', '');
+    const li = el('li');
+    const a = el('a');
+    a.href = '#name-that-theme';
+    a.appendChild(el('span', null, 'Name That Theme — play the birthday quiz'));
+    const icon = el('span');
+    icon.innerHTML = ICONS.arrowUpRight;
+    icon.firstChild.classList.add('arrow');
+    a.appendChild(icon.firstChild);
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      menu.shut();
+      quiz.open();
+    });
+    li.appendChild(a);
+    group.appendChild(li);
+    menu.body.insertBefore(group, menu.body.firstChild);
+  }
+
+  const liveMonday = liveWeekMonday(sources.data);
+
   function render() {
     const views = readViews();
-    const models = views.map(v => buildModel(v, sources));
+    const browseMonday = readBrowseMonday(location.search, liveMonday);
+    const resolved = resolveSourcesForBrowse(browseMonday, liveConfigFrom(sources));
+    const active = { ...sources, data: resolved.data, dayOverrides: resolved.dayOverrides, dayExtras: resolved.dayExtras };
+    const models = views.map(v => buildModel(v, active));
     const primary = models[0];
 
     document.body.dataset.year = views.length === 1 ? views[0] : 'year4';
     document.body.dataset.views = views.join(' ');
-    document.title = `${views.length > 1 ? 'Year 4 and Reception' : primary.label} this week | Dolphin School`;
+    const when = resolved.isLiveWeek ? 'this week' : 'week of ' + rangeOf(primary.days);
+    document.title = `${views.length > 1 ? 'Year 4 and Reception' : primary.label}, ${when} | Dolphin School`;
 
     setBadge(primary.weekLabel);
     setDateRange(rangeOf(primary.days));
     syncSegmented(views);
+    syncViewLinks(browseMonday, liveMonday);
+    syncWeekBrowseButtons(browseMonday, liveMonday);
+    syncBrowseHero(primary.view, browseMonday, liveMonday);
     renderMenu(views);
     if (galleryLink) galleryLink.href = galleryHref(primary.view);
+    let quizEligible = false;
     if (chrome && chrome.poster) {
       let eligible = false;
       try {
@@ -781,24 +912,33 @@ export function initWeekPage(sources = {}) {
           if (quizPreview) {
             eligible = Array.isArray(cfg.views) && cfg.views.includes(primary.view);
           } else {
-            eligible = resolveEligibility({ config: cfg, round: quizRound, roundReady: isReady(quizRound), primaryView: primary.view, weekId }).eligible;
+            let effectiveCfg = cfg;
+            if (primary.view === 'reception' && cfg.weekIds && cfg.weekIds.reception === 'current') {
+              effectiveCfg = { ...cfg, weekId }; // Reception weeks are live-date based: keep the quiz available all current week
+            }
+            eligible = resolveEligibility({ config: effectiveCfg, round: quizRound, roundReady: isReady(quizRound), primaryView: primary.view, weekId }).eligible;
           }
         }
-        if (eligible && quizRound && quizRound.poster && quizRound.poster.src) {
-          chrome.poster.setImage(quizRound.poster.src, quizRound.poster.alt || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`, { fit: quizRound.poster.fit || 'contain' });
+        const roundPoster = (primary.view === 'reception' && quizRound && quizRound.posterReception) ? quizRound.posterReception : quizRound && quizRound.poster;
+        if (eligible && roundPoster && roundPoster.src) {
+          chrome.poster.setImage(roundPoster.src, roundPoster.alt || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`, { fit: roundPoster.fit || 'contain' });
         } else {
           const p = posters[primary.view];
           chrome.poster.setImage(p && p.src, (p && p.alt) || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
         }
         if (quiz) quiz.updateContext({ primaryView: primary.view, weekId, eligible });
+        quizEligible = eligible;
       } catch {
         const p = posters[primary.view];
         chrome.poster.setImage(p && p.src, (p && p.alt) || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
       }
     }
+    syncQuizMenuEntry(quizEligible);
     if (wrapper) renderStrips(wrapper, models);
+    const aheadDay = lookingAheadAsOf(browseMonday, liveMonday, active.data);
+    renderLookingAhead(document.getElementById('lookingAhead'), LOOKING_AHEAD, views, aheadDay);
 
-    const live = models.filter(m => m.liveWeather);
+    const live = browseMonday === liveMonday ? models.filter(m => m.liveWeather) : [];
     if (live.length) {
       loadWeather().then(entries => {
         if (!entries) return;
@@ -808,7 +948,19 @@ export function initWeekPage(sources = {}) {
   }
 
   chrome = initChrome(render);
+  initWeekBrowse(liveMonday, render);
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
+  let aheadDay = lookingAheadAsOf(readBrowseMonday(location.search, liveMonday), liveMonday, sources.data);
+  const refreshAheadDate = () => {
+    const browseMonday = readBrowseMonday(location.search, liveMonday);
+    const day = lookingAheadAsOf(browseMonday, liveMonday, resolveSourcesForBrowse(browseMonday, liveConfigFrom(sources)).data);
+    if (day === aheadDay) return;
+    aheadDay = day;
+    renderLookingAhead(document.getElementById('lookingAhead'), LOOKING_AHEAD, readViews(), day);
+  };
+  // Also expire dates on a page left open overnight or restored from the background.
+  window.setInterval(refreshAheadDate, 60000);
+  document.addEventListener('visibilitychange', refreshAheadDate);
   render();
 }
