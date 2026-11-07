@@ -86,8 +86,9 @@ export function initThemeQuiz({ posterElement, config, round } = {}) {
     btn.innerHTML = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.34-48,32a8,8,0,0,1-12.44-6.34V96a8,8,0,0,1,12.44-6.34l48,32a8,8,0,0,1,0,12.68Z"/></svg>';
     btn.addEventListener('click', onLaunch);
     const cap = h('div', 'theme-quiz-launcher-cap');
-    cap.appendChild(h('strong', null, 'Name That Theme'));
-    cap.appendChild(h('span', null, '10 TV & film themes. How many do you know?'));
+    const count = state.round && Array.isArray(state.round.questions) ? state.round.questions.length : '';
+    cap.appendChild(h('strong', null, `Tap to play: Name That Theme`));
+    cap.appendChild(h('span', null, `${count ? count + ' classic' : 'Classic'} TV & film themes. How many do you know?`));
     wrap.append(btn, cap);
     return { wrap, btn, cap };
   }
@@ -492,7 +493,7 @@ export function initThemeQuiz({ posterElement, config, round } = {}) {
   }
 
   try {
-    if (!posterElement || !state.round || !manifestOk()) return { updateContext: () => {}, close: () => {}, destroy: () => {} };
+    if (!posterElement || !state.round || !manifestOk()) return { updateContext: () => {}, open: () => {}, close: () => {}, destroy: () => {} };
     state.audio = createAudioController({});
     state.launcher = buildLauncher();
     const zoomWrap = posterElement.querySelector('.zoom-wrap');
@@ -509,11 +510,14 @@ export function initThemeQuiz({ posterElement, config, round } = {}) {
       return () => window.removeEventListener('pagehide', onHide);
     })();
   } catch {
-    return { updateContext: () => {}, close: () => {}, destroy: () => {} };
+    return { updateContext: () => {}, open: () => {}, close: () => {}, destroy: () => {} };
   }
 
   return {
     updateContext,
+    open() {
+      if (state.ctx && state.ctx.eligible) onLaunch();
+    },
     close() {
       if (state.ui && state.ui.dialog.open) state.ui.dialog.close();
       if (state.audio) state.audio.stop(true);

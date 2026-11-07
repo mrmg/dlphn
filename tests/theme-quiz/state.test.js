@@ -20,10 +20,10 @@ import { birthdayRound } from '../../src/theme-quiz/rounds/birthday-tv-film-v1.j
 const fixedRand = () => 0.999999;
 
 describe('manifest', () => {
-  it('draft birthday round validates structurally but is not ready', () => {
+  it('birthday round validates structurally and is ready for publication', () => {
     const v = validateManifest(birthdayRound);
     assert.equal(v.ok, true);
-    assert.equal(isReady(birthdayRound), false);
+    assert.equal(isReady(birthdayRound), true);
   });
   it('rejects duplicates and bad correct id', () => {
     const bad = JSON.parse(JSON.stringify(birthdayRound));
