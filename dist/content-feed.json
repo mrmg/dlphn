@@ -1,12 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-07T16:32:05.112Z",
+  "generatedAt": "2026-11-08T11:06:15.649Z",
   "site": "https://dlphn.app",
   "endpoints": {
     "feed": "/content-feed.json",
     "weather": "/data.json"
   },
   "liveWeekMonday": "2026-11-02",
+  "displayWeekMonday": "2026-11-09",
   "browseRange": {
     "first": "2026-05-11",
     "last": "2027-07-05"
@@ -18,7 +19,7 @@
     "knownTo": "2027-09-05",
     "eventsKnownTo": "2026-12-15"
   },
-  "nextTeachingMonday": "2026-11-09",
+  "nextTeachingMonday": "2026-11-16",
   "weeklyQuiz": {
     "enabled": false,
     "weekId": "2026-09-14",
@@ -32,6 +33,14 @@
     "poster": "/thisweek/video_2026-11-02-poster.jpg",
     "src": "/thisweek/video_2026-11-02.mp4",
     "ariaLabel": "This week's STEM video"
+  },
+  "weeklyHeroes": {
+    "2026-11-02": {
+      "type": "video"
+    },
+    "2026-11-09": {
+      "type": "fireworks"
+    }
   },
   "weather": [
     {
@@ -539,6 +548,12 @@
   "posterArchive": {
     "year4": [
       {
+        "src": "/thisweek/image_2026-11-09.jpg",
+        "week": "Week A, fireworks",
+        "dates": "9-15 Nov 2026",
+        "monday": "2026-11-09"
+      },
+      {
         "src": "/thisweek/image_2026-10-26.jpg?v=3",
         "week": "Half Term",
         "dates": "26 Oct-1 Nov 2026",
@@ -636,6 +651,12 @@
       }
     ],
     "reception": [
+      {
+        "src": "/thisweek/image_2026-11-09.jpg",
+        "week": "Week A, fireworks",
+        "dates": "9-15 Nov 2026",
+        "monday": "2026-11-09"
+      },
       {
         "src": "/thisweek/image_2026-10-26-reception.jpg?v=3",
         "week": "Half Term",
@@ -987,7 +1008,7 @@
             "month": "Nov",
             "weather": "🌫",
             "temp": "10°",
-            "isToday": true,
+            "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -999,7 +1020,7 @@
             "month": "Nov",
             "weather": "🌦",
             "temp": "9°",
-            "isToday": false,
+            "isToday": true,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -1125,7 +1146,7 @@
             "month": "Nov",
             "weather": "🌫",
             "temp": "10°",
-            "isToday": true,
+            "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -1137,7 +1158,7 @@
             "month": "Nov",
             "weather": "🌦",
             "temp": "9°",
-            "isToday": false,
+            "isToday": true,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -1156,6 +1177,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "11-17 May 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-05-11.jpg",
         "reception": null
@@ -1414,6 +1436,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "18-24 May 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-05-18.jpg",
         "reception": null
@@ -1672,6 +1695,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "25-31 May 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-05-25.jpg",
         "reception": null
@@ -1903,6 +1927,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "1-7 June 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-06-01.jpg",
         "reception": null
@@ -2161,6 +2186,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "8-14 June 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-06-09.jpg?v=6",
         "reception": null
@@ -2419,6 +2445,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "15-21 June 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-06-15.jpg",
         "reception": null
@@ -2677,6 +2704,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "22-28 June 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -2935,6 +2963,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "29 Jun-5 Jul 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-06-29.jpg",
         "reception": null
@@ -3193,6 +3222,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "6-12 July 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-07-06.jpg",
         "reception": null
@@ -3451,6 +3481,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "13-19 July 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -3709,6 +3740,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "20-26 July 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -3967,6 +3999,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "27 Jul-2 Aug 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -4225,6 +4258,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "3-9 August 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -4483,6 +4517,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "10-16 August 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -4741,6 +4776,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "17-23 August 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -4999,6 +5035,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "24-30 August 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -5257,6 +5294,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "31 Aug-6 Sep 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-08-31.jpg?v=2",
         "reception": "/thisweek/image_2026-08-31.jpg?v=2"
@@ -5476,6 +5514,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "7-13 September 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/birthday-band-v1.webp",
         "reception": "/thisweek/birthday-band-kids-v1.webp"
@@ -5734,6 +5773,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "14-20 September 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-09-14.jpg?v=2",
         "reception": "/thisweek/image_2026-09-14-reception.jpg?v=1"
@@ -5992,6 +6032,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "21-27 September 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-09-21.jpg?v=2",
         "reception": "/thisweek/image_2026-09-21-reception.jpg"
@@ -6250,6 +6291,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "28 Sep-4 Oct 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-09-28.jpg?v=2",
         "reception": "/thisweek/image_2026-09-28-reception.jpg?v=2"
@@ -6508,6 +6550,7 @@
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "5-11 October 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-10-05.jpg?v=2",
         "reception": "/thisweek/image_2026-10-05-reception.jpg?v=3"
@@ -6766,6 +6809,7 @@
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "12-18 October 2026",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": "/thisweek/image_2026-10-12-reception.jpg?v=1"
@@ -7050,6 +7094,7 @@
       "isFuture": false,
       "weekLabel": "Half Term",
       "dateRange": "19-25 October 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-10-19.jpg?v=1",
         "reception": "/thisweek/image_2026-10-19-reception.jpg?v=1"
@@ -7305,6 +7350,7 @@
       "isFuture": false,
       "weekLabel": "Half Term",
       "dateRange": "26 Oct-1 Nov 2026",
+      "hero": "poster",
       "posters": {
         "year4": "/thisweek/image_2026-10-26.jpg?v=3",
         "reception": "/thisweek/image_2026-10-26-reception.jpg?v=3"
@@ -7496,10 +7542,11 @@
       "source": "published",
       "termDatesKnown": true,
       "isLiveWeek": true,
-      "isPast": false,
+      "isPast": true,
       "isFuture": false,
       "weekLabel": "B",
       "dateRange": "2-8 November 2026",
+      "hero": "video",
       "posters": {
         "year4": null,
         "reception": null
@@ -7640,7 +7687,7 @@
               "month": "Nov",
               "weather": "🌫",
               "temp": "10°",
-              "isToday": true,
+              "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7652,7 +7699,7 @@
               "month": "Nov",
               "weather": "🌦",
               "temp": "9°",
-              "isToday": false,
+              "isToday": true,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7778,7 +7825,7 @@
               "month": "Nov",
               "weather": "🌫",
               "temp": "10°",
-              "isToday": true,
+              "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7790,7 +7837,7 @@
               "month": "Nov",
               "weather": "🌦",
               "temp": "9°",
-              "isToday": false,
+              "isToday": true,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7805,12 +7852,13 @@
       "termDatesKnown": true,
       "isLiveWeek": false,
       "isPast": false,
-      "isFuture": true,
+      "isFuture": false,
       "weekLabel": "A",
       "dateRange": "9-15 November 2026",
+      "hero": "fireworks",
       "posters": {
-        "year4": null,
-        "reception": null
+        "year4": "/thisweek/image_2026-11-09.jpg",
+        "reception": "/thisweek/image_2026-11-09.jpg"
       },
       "computed": {
         "year4": {
@@ -8066,6 +8114,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "16-22 November 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -8324,6 +8373,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "23-29 November 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -8587,6 +8637,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "30 Nov-6 Dec 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -8855,6 +8906,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "7-13 December 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -9139,6 +9191,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "14-20 December 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -9378,6 +9431,7 @@
       "isFuture": true,
       "weekLabel": "Christmas Holidays",
       "dateRange": "21-27 December 2026",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -9573,6 +9627,7 @@
       "isFuture": true,
       "weekLabel": "Christmas Holidays",
       "dateRange": "28 Dec-3 Jan 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -9768,6 +9823,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "4-10 January 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -10010,6 +10066,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "11-17 January 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -10268,6 +10325,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "18-24 January 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -10526,6 +10584,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "25-31 January 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -10784,6 +10843,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "1-7 February 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -11042,6 +11102,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "8-14 February 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -11300,6 +11361,7 @@
       "isFuture": true,
       "weekLabel": "Half Term",
       "dateRange": "15-21 February 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -11495,6 +11557,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "22-28 February 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -11753,6 +11816,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "1-7 March 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -12011,6 +12075,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "8-14 March 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -12269,6 +12334,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "15-21 March 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -12527,6 +12593,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "22-28 March 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -12783,6 +12850,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "29 Mar-4 Apr 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -12978,6 +13046,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "5-11 April 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -13173,6 +13242,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "12-18 April 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -13368,6 +13438,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "19-25 April 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -13636,6 +13707,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "26 Apr-2 May 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -13894,6 +13966,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "3-9 May 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -14125,6 +14198,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "10-16 May 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -14383,6 +14457,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "17-23 May 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -14641,6 +14716,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "24-30 May 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -14899,6 +14975,7 @@
       "isFuture": true,
       "weekLabel": "Half Term",
       "dateRange": "31 May-6 Jun 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -15094,6 +15171,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "7-13 June 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -15319,6 +15397,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "14-20 June 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -15577,6 +15656,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "21-27 June 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -15835,6 +15915,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "28 Jun-4 Jul 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null
@@ -16093,6 +16174,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "5-11 July 2027",
+      "hero": "fireworks",
       "posters": {
         "year4": null,
         "reception": null

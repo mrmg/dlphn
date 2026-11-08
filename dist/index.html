@@ -17,11 +17,11 @@
 <meta property="og:description" content="What's on this week at Dolphin School for Year 4 and Reception: kit days, school events, clubs and the weekly poster." />
 <meta property="og:image" content="https://dlphn.app/social-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-  <script type="module" crossorigin src="/assets/main-Ba7GMwVp.js"></script>
+  <script type="module" crossorigin src="/assets/main-CYputJRH.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/site-CxLrTbdG.js">
-  <link rel="stylesheet" crossorigin href="/assets/site-D3aLCi65.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-C6fosp4F.css">
+  <link rel="modulepreload" crossorigin href="/assets/site-CNXb5cH0.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-BIZqT5ev.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-D8atNLhK.css">
 </head>
 <body class="week-page" data-year="year4">
 
@@ -58,6 +58,7 @@
     <span id="weeklyVideoPlayLabel">Play with sound</span>
   </button>
   <p id="weeklyVideoStatus" class="weekly-video-status" role="status"></p>
+  <div id="fireworksStage" class="fireworks-stage" hidden></div>
   <a href="/gallery" class="icon-btn poster-action" aria-label="Poster gallery"><span data-icon="images"></span></a>
 </main>
 
@@ -182,6 +183,15 @@ const WEEKLY_QUIZ = {
   views: []
 };
 window.WEEKLY_QUIZ = WEEKLY_QUIZ;
+
+// ── Weekly hero: what fills the poster area, keyed by the Monday it starts ──
+// type 'video' plays the <video> above; 'fireworks' is the tap-to-launch display (shared by both year groups).
+// Weeks after the newest entry keep it; earlier weeks without an entry show their gallery poster.
+const WEEKLY_HEROES = {
+  '2026-11-02': { type:'video' },
+  '2026-11-09': { type:'fireworks' }
+};
+window.WEEKLY_HEROES = WEEKLY_HEROES;
 </script>
 
 </body>
