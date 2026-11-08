@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-08T12:30:12.696Z",
+  "generatedAt": "2026-11-08T13:12:38.223Z",
   "site": "https://dlphn.app",
   "endpoints": {
     "feed": "/content-feed.json",
     "weather": "/data.json"
   },
-  "liveWeekMonday": "2026-11-02",
+  "liveWeekMonday": "2026-11-09",
   "displayWeekMonday": "2026-11-09",
   "browseRange": {
     "first": "2026-05-11",
@@ -749,15 +749,15 @@
     ]
   },
   "current": {
-    "monday": "2026-11-02",
+    "monday": "2026-11-09",
     "termDatesKnown": true,
     "week": {
       "year": 2026,
       "startMonth": 11,
-      "startDay": 2,
-      "weekLabel": "B",
-      "rotationWeek": "B",
-      "dateRange": "2-8 November 2026",
+      "startDay": 9,
+      "weekLabel": "A",
+      "rotationWeek": "A",
+      "dateRange": "9-15 November 2026",
       "weekAStart": "2026-08-31",
       "pausedWeeks": [
         "2026-10-19",
@@ -766,158 +766,86 @@
       "days": [
         {
           "name": "Mon",
-          "date": 2,
-          "month": "Nov",
-          "weather": "🌦",
-          "temp": "11°",
-          "activities": [
-            {
-              "label": "STEM Week - Space",
-              "info": "Space-themed STEM Week runs Monday 2 to Thursday 5 November.",
-              "cls": "chip-school"
-            }
-          ]
-        },
-        {
-          "name": "Tue",
-          "date": 3,
-          "month": "Nov",
-          "weather": "🌦",
-          "temp": "12°",
-          "activities": []
-        },
-        {
-          "name": "Wed",
-          "date": 4,
-          "month": "Nov",
-          "weather": "🌦",
-          "temp": "11°",
-          "activities": []
-        },
-        {
-          "name": "Thu",
-          "date": 5,
-          "month": "Nov",
-          "weather": "🌦",
-          "temp": "11°",
-          "activities": [
-            {
-              "label": "Science fair project by 9am",
-              "info": "Bring the project to the form room by 9am, labelled with pupil full name and year group. Confirm the project using the school form. Prepare to explain its purpose, investigation, method and findings; leave clear display notes if absent for judging.",
-              "cls": "chip-school"
-            },
-            {
-              "label": "BBQ ordered or packed lunch",
-              "info": "Thursday 5 November: no alternative hot lunch. Bring a packed lunch unless a BBQ meal has been pre-ordered. Food is £5 per hot item; pupils eat at their normal lunchtime.",
-              "cls": "chip-school"
-            },
-            {
-              "label": "STEM Showcase 2pm",
-              "info": "Thursday 5 November, 2:00-3:35pm. Arrive 2:00-2:15pm at the Languages Room/Basilica. Book a free ticket for every family member. BBQ orders are separate. Sign out at Reception if collecting early.",
-              "cls": "chip-school"
-            }
-          ]
-        },
-        {
-          "name": "Fri",
-          "date": 6,
-          "month": "Nov",
-          "weather": "☁️",
-          "temp": "11°",
-          "replace": true,
-          "activities": [
-            {
-              "label": "Football - PE Kit",
-              "info": "Bring full PE kit, boots and shin pads."
-            },
-            {
-              "label": "Quiz & Curry 7pm",
-              "info": "Friday 6 November, 7pm. All parents invited; teams of 8-10. Fundraiser for the Lisbon football tour; sign up via the school newsletter.",
-              "cls": "chip-parents"
-            }
-          ]
-        },
-        {
-          "name": "Sat",
-          "date": 7,
+          "date": 9,
           "month": "Nov",
           "weather": "🌫",
           "temp": "10°",
           "activities": []
         },
         {
-          "name": "Sun",
-          "date": 8,
+          "name": "Tue",
+          "date": 10,
           "month": "Nov",
           "weather": "🌦",
           "temp": "9°",
+          "activities": [
+            {
+              "label": "Forest School 4B",
+              "info": "4B has Forest School on Tuesday. 4A goes on Thursday.",
+              "cls": "chip-forest"
+            }
+          ]
+        },
+        {
+          "name": "Wed",
+          "date": 11,
+          "month": "Nov",
+          "weather": "🌦",
+          "temp": "10°",
+          "activities": []
+        },
+        {
+          "name": "Thu",
+          "date": 12,
+          "month": "Nov",
+          "weather": "☁️",
+          "temp": "10°",
+          "activities": [
+            {
+              "label": "Forest School 4A",
+              "info": "4A has Forest School on Thursday. 4B goes on Tuesday.",
+              "cls": "chip-forest"
+            }
+          ]
+        },
+        {
+          "name": "Fri",
+          "date": 13,
+          "month": "Nov",
+          "weather": "☁️",
+          "temp": "8°",
+          "activities": []
+        },
+        {
+          "name": "Sat",
+          "date": 14,
+          "month": "Nov",
+          "weather": "☁️",
+          "temp": "9°",
+          "activities": []
+        },
+        {
+          "name": "Sun",
+          "date": 15,
+          "month": "Nov",
+          "weather": "🌦",
+          "temp": "12°",
           "activities": []
         }
       ]
     },
-    "receptionDayOverrides": {
-      "2026-11-02": [
-        {
-          "label": "PE",
-          "cls": "chip-pe",
-          "info": "No PE kit needed in any form."
-        },
-        {
-          "label": "Dance",
-          "cls": "chip-music"
-        },
-        {
-          "label": "STEM Week - Space",
-          "info": "Space-themed STEM Week runs Monday 2 to Thursday 5 November.",
-          "cls": "chip-school"
-        }
-      ],
-      "2026-11-05": [
-        {
-          "label": "PE",
-          "cls": "chip-pe",
-          "info": "No PE kit needed in any form."
-        },
-        {
-          "label": "Homework due",
-          "info": "Complete the home activities by Thursday 5 November: green/red words, sounds and tricky words to/the, daily reading with ticks/comments, handwriting formation, and subitising 1-3. Reception letter, 16 October.",
-          "cls": "chip-school"
-        },
-        {
-          "label": "BBQ ordered or packed lunch",
-          "info": "Thursday 5 November: no alternative hot lunch. Bring a packed lunch unless a BBQ meal has been pre-ordered. Food is £5 per hot item; pupils eat at their normal lunchtime.",
-          "cls": "chip-school"
-        },
-        {
-          "label": "STEM Showcase 2pm",
-          "info": "Thursday 5 November, 2:00-3:35pm. Arrive 2:00-2:15pm at the Languages Room/Basilica. Book a free ticket for every family member. BBQ orders are separate. Sign out at Reception if collecting early.",
-          "cls": "chip-school"
-        }
-      ],
-      "2026-11-06": [
-        {
-          "label": "Forest School",
-          "cls": "chip-forest",
-          "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet)."
-        },
-        {
-          "label": "Quiz & Curry 7pm",
-          "info": "Friday 6 November, 7pm. All parents invited; teams of 8-10. Fundraiser for the Lisbon football tour; sign up via the school newsletter.",
-          "cls": "chip-parents"
-        }
-      ]
-    },
+    "receptionDayOverrides": {},
     "computed": {
       "year4": {
         "label": "Year 4",
         "days": [
           {
-            "isoDate": "2026-11-02",
+            "isoDate": "2026-11-09",
             "name": "Mon",
-            "date": 2,
+            "date": 9,
             "month": "Nov",
-            "weather": "🌦",
-            "temp": "11°",
+            "weather": "🌫",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -936,21 +864,16 @@
                 "label": "Reading book",
                 "info": "",
                 "cls": "chip-school"
-              },
-              {
-                "label": "STEM Week - Space",
-                "info": "Space-themed STEM Week runs Monday 2 to Thursday 5 November.",
-                "cls": "chip-school"
               }
             ]
           },
           {
-            "isoDate": "2026-11-03",
+            "isoDate": "2026-11-10",
             "name": "Tue",
-            "date": 3,
+            "date": 10,
             "month": "Nov",
             "weather": "🌦",
-            "temp": "12°",
+            "temp": "9°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -959,16 +882,21 @@
                 "label": "Reading book",
                 "info": "",
                 "cls": "chip-school"
+              },
+              {
+                "label": "Forest School 4B",
+                "info": "4B has Forest School on Tuesday. 4A goes on Thursday.",
+                "cls": "chip-forest"
               }
             ]
           },
           {
-            "isoDate": "2026-11-04",
+            "isoDate": "2026-11-11",
             "name": "Wed",
-            "date": 4,
+            "date": 11,
             "month": "Nov",
             "weather": "🌦",
-            "temp": "11°",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -981,12 +909,12 @@
             ]
           },
           {
-            "isoDate": "2026-11-05",
+            "isoDate": "2026-11-12",
             "name": "Thu",
-            "date": 5,
+            "date": 12,
             "month": "Nov",
-            "weather": "🌦",
-            "temp": "11°",
+            "weather": "☁️",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -997,65 +925,50 @@
                 "cls": "chip-school"
               },
               {
-                "label": "Science fair project by 9am",
-                "info": "Bring the project to the form room by 9am, labelled with pupil full name and year group. Confirm the project using the school form. Prepare to explain its purpose, investigation, method and findings; leave clear display notes if absent for judging.",
-                "cls": "chip-school"
-              },
-              {
-                "label": "BBQ ordered or packed lunch",
-                "info": "Thursday 5 November: no alternative hot lunch. Bring a packed lunch unless a BBQ meal has been pre-ordered. Food is £5 per hot item; pupils eat at their normal lunchtime.",
-                "cls": "chip-school"
-              },
-              {
-                "label": "STEM Showcase 2pm",
-                "info": "Thursday 5 November, 2:00-3:35pm. Arrive 2:00-2:15pm at the Languages Room/Basilica. Book a free ticket for every family member. BBQ orders are separate. Sign out at Reception if collecting early.",
-                "cls": "chip-school"
+                "label": "Forest School 4A",
+                "info": "4A has Forest School on Thursday. 4B goes on Tuesday.",
+                "cls": "chip-forest"
               }
             ]
           },
           {
-            "isoDate": "2026-11-06",
+            "isoDate": "2026-11-13",
             "name": "Fri",
-            "date": 6,
+            "date": 13,
             "month": "Nov",
             "weather": "☁️",
-            "temp": "11°",
+            "temp": "8°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
             "activities": [
               {
-                "label": "Football - PE Kit",
-                "info": "Bring full PE kit, boots and shin pads.",
+                "label": "Hockey - PE Kit",
+                "info": "Bring PE kit, gum shield, hockey stick, shin pads and boots.",
                 "cls": "chip-kit"
-              },
-              {
-                "label": "Quiz & Curry 7pm",
-                "info": "Friday 6 November, 7pm. All parents invited; teams of 8-10. Fundraiser for the Lisbon football tour; sign up via the school newsletter.",
-                "cls": "chip-parents"
               }
             ]
           },
           {
-            "isoDate": "2026-11-07",
+            "isoDate": "2026-11-14",
             "name": "Sat",
-            "date": 7,
+            "date": 14,
             "month": "Nov",
-            "weather": "🌫",
-            "temp": "10°",
+            "weather": "☁️",
+            "temp": "9°",
             "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
           },
           {
-            "isoDate": "2026-11-08",
+            "isoDate": "2026-11-15",
             "name": "Sun",
-            "date": 8,
+            "date": 15,
             "month": "Nov",
             "weather": "🌦",
-            "temp": "9°",
-            "isToday": true,
+            "temp": "12°",
+            "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -1064,15 +977,15 @@
       },
       "reception": {
         "label": "Reception",
-        "weekLabel": "B",
+        "weekLabel": "A",
         "days": [
           {
-            "isoDate": "2026-11-02",
+            "isoDate": "2026-11-09",
             "name": "Mon",
-            "date": 2,
+            "date": 9,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "🌫",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1086,45 +999,40 @@
                 "label": "Dance",
                 "info": "",
                 "cls": "chip-music"
-              },
-              {
-                "label": "STEM Week - Space",
-                "info": "Space-themed STEM Week runs Monday 2 to Thursday 5 November.",
-                "cls": "chip-school"
               }
             ]
           },
           {
-            "isoDate": "2026-11-03",
+            "isoDate": "2026-11-10",
             "name": "Tue",
-            "date": 3,
+            "date": 10,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "🌦",
+            "temp": "9°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
             "activities": []
           },
           {
-            "isoDate": "2026-11-04",
+            "isoDate": "2026-11-11",
             "name": "Wed",
-            "date": 4,
+            "date": 11,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "🌦",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
             "activities": []
           },
           {
-            "isoDate": "2026-11-05",
+            "isoDate": "2026-11-12",
             "name": "Thu",
-            "date": 5,
+            "date": 12,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "☁️",
+            "temp": "10°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1133,31 +1041,16 @@
                 "label": "PE",
                 "info": "No PE kit needed in any form.",
                 "cls": "chip-pe"
-              },
-              {
-                "label": "Homework due",
-                "info": "Complete the home activities by Thursday 5 November: green/red words, sounds and tricky words to/the, daily reading with ticks/comments, handwriting formation, and subitising 1-3. Reception letter, 16 October.",
-                "cls": "chip-school"
-              },
-              {
-                "label": "BBQ ordered or packed lunch",
-                "info": "Thursday 5 November: no alternative hot lunch. Bring a packed lunch unless a BBQ meal has been pre-ordered. Food is £5 per hot item; pupils eat at their normal lunchtime.",
-                "cls": "chip-school"
-              },
-              {
-                "label": "STEM Showcase 2pm",
-                "info": "Thursday 5 November, 2:00-3:35pm. Arrive 2:00-2:15pm at the Languages Room/Basilica. Book a free ticket for every family member. BBQ orders are separate. Sign out at Reception if collecting early.",
-                "cls": "chip-school"
               }
             ]
           },
           {
-            "isoDate": "2026-11-06",
+            "isoDate": "2026-11-13",
             "name": "Fri",
-            "date": 6,
+            "date": 13,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "☁️",
+            "temp": "8°",
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1166,34 +1059,29 @@
                 "label": "Forest School",
                 "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
                 "cls": "chip-forest"
-              },
-              {
-                "label": "Quiz & Curry 7pm",
-                "info": "Friday 6 November, 7pm. All parents invited; teams of 8-10. Fundraiser for the Lisbon football tour; sign up via the school newsletter.",
-                "cls": "chip-parents"
               }
             ]
           },
           {
-            "isoDate": "2026-11-07",
+            "isoDate": "2026-11-14",
             "name": "Sat",
-            "date": 7,
+            "date": 14,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
+            "weather": "☁️",
+            "temp": "9°",
             "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
           },
           {
-            "isoDate": "2026-11-08",
+            "isoDate": "2026-11-15",
             "name": "Sun",
-            "date": 8,
+            "date": 15,
             "month": "Nov",
-            "weather": null,
-            "temp": null,
-            "isToday": true,
+            "weather": "🌦",
+            "temp": "12°",
+            "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
             "activities": []
@@ -7574,9 +7462,9 @@
     },
     {
       "monday": "2026-11-02",
-      "source": "published",
+      "source": "library",
       "termDatesKnown": true,
-      "isLiveWeek": true,
+      "isLiveWeek": false,
       "isPast": true,
       "isFuture": false,
       "weekLabel": "B",
@@ -7883,9 +7771,9 @@
     },
     {
       "monday": "2026-11-09",
-      "source": "planned",
+      "source": "published",
       "termDatesKnown": true,
-      "isLiveWeek": false,
+      "isLiveWeek": true,
       "isPast": false,
       "isFuture": false,
       "weekLabel": "A",
@@ -7942,6 +7830,11 @@
                   "label": "Reading book",
                   "info": "",
                   "cls": "chip-school"
+                },
+                {
+                  "label": "Forest School 4B",
+                  "info": "4B has Forest School on Tuesday. 4A goes on Thursday.",
+                  "cls": "chip-forest"
                 }
               ]
             },
@@ -7978,6 +7871,11 @@
                   "label": "Reading book",
                   "info": "",
                   "cls": "chip-school"
+                },
+                {
+                  "label": "Forest School 4A",
+                  "info": "4A has Forest School on Thursday. 4B goes on Tuesday.",
+                  "cls": "chip-forest"
                 }
               ]
             },
