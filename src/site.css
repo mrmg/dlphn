@@ -96,6 +96,25 @@ svg{display:block;fill:currentColor}
 .wordmark:hover svg{transform:translateX(2px)}
 .top-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
 
+.xmas{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  height:36px;padding:0 12px 0 8px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  cursor:default;white-space:nowrap;
+}
+.xmas[hidden]{display:none}
+.xmas svg{width:24px;height:24px;flex-shrink:0;overflow:visible}
+.xmas-text{display:flex;flex-direction:column;line-height:1.1}
+.xmas-main{display:flex;gap:.3em;font-weight:700;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.xmas-unit:empty,.xmas-short{display:none}
+.xmas-sub{font-size:11px;color:var(--text-3)}
+.xmas.is-christmas{border-color:rgba(255,93,93,.45);background:rgba(255,93,93,.1)}
+.xmas-star{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .xmas-star{animation:xmas-twinkle 3.2s ease-in-out infinite}
+  @keyframes xmas-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+}
+
 .week-nav{display:flex;align-items:center;gap:6px}
 .week-nav .week-step{width:36px;height:36px;padding:0;flex-shrink:0}
 .week-nav .week-step:disabled{opacity:.35;pointer-events:none}
@@ -402,6 +421,10 @@ dialog.lightbox::backdrop{background:rgba(4,8,20,.92)}
   .wordmark{font-size:16px}
   .brand{gap:8px}
   .seg{display:none}
+  .xmas{height:34px;padding:0 10px 0 6px;gap:6px}
+  .xmas svg{width:21px;height:21px}
+  .xmas-main{font-size:13px}
+  .xmas-sub{font-size:10px}
   .top-right{gap:10px}
   .week-badge .week{font-size:14px}
   .week-badge .dates{font-size:11px}
@@ -446,4 +469,35 @@ dialog.lightbox::backdrop{background:rgba(4,8,20,.92)}
 }
 @media (max-width:479px){
   .week-page .wordmark span{display:none}
+  /* Stack "47 / days" beside the tree; the full sentence stays in the aria-label. */
+  .xmas-main{flex-direction:column;gap:0}
+  .xmas-unit{font-weight:400;font-size:10px;color:var(--text-3)}
+  .xmas:not(.is-christmas) .xmas-sub{display:none}
+  .xmas-long{display:none}
+  .xmas-short{display:inline}
+  .xmas.is-christmas .xmas-num{font-size:12px}
+  /* Never push into the week arrows: clip rather than overlap. */
+  .xmas{flex-shrink:1;min-width:0;overflow:hidden}
+}
+/* On phones the brand takes whatever the week badge leaves (long holiday labels leave less):
+   drop "days" first, then on Christmas Day show only the tree. */
+@media (max-width:720px){
+  .week-page .brand{container-type:inline-size}
+}
+@media (min-width:381px){
+  @container (max-width:112px){ .xmas-unit{display:none} }
+}
+@media (max-width:380px){
+  @container (max-width:100px){ .xmas-unit{display:none} }
+}
+@container (max-width:122px){
+  .xmas.is-christmas .xmas-text{display:none}
+  .xmas.is-christmas{padding:0 8px}
+}
+@media (max-width:380px){
+  .top{gap:6px}
+  .xmas{padding:0 8px 0 4px;gap:4px}
+  .xmas svg{width:18px;height:18px}
+  .week-nav{gap:4px}
+  .week-nav .week-step{width:34px;height:34px}
 }

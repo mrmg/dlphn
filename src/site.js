@@ -3,6 +3,7 @@
 import { initThemeQuiz } from './theme-quiz/index.js';
 import { initWeeklyVideo } from './weekly-video.js';
 import { initFireworks } from './fireworks.js';
+import { initChristmasCountdown } from './christmas.js';
 import { LOOKING_AHEAD } from './looking-ahead-data.js';
 import { lookingAheadDate, renderLookingAhead } from './looking-ahead.js';
 import { getRound } from './theme-quiz/registry.js';
@@ -974,6 +975,7 @@ export function initWeekPage(sources = {}) {
 
   chrome = initChrome(render);
   initWeekBrowse(displayMonday, render);
+  initChristmasCountdown(document.getElementById('xmasCountdown'));
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
   let aheadDay = lookingAheadAsOf(readBrowseMonday(location.search, displayMonday()), publishedMonday, sources.data);
