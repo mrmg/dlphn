@@ -21,7 +21,7 @@ import {
 import { termDatesKnown } from './term-dates.js';
 import { planWeek } from './week-planner.js';
 import { posterForMonday, YEAR4_POSTERS, RECEPTION_POSTERS } from './poster-archive.js';
-import { londonDateKey } from './looking-ahead.js';
+import { londonDateKey, londonWeekday } from './looking-ahead.js';
 
 function validMonday(iso) {
   return typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso);
@@ -31,11 +31,30 @@ export function liveWeekMonday(weekData) {
   return localDateKey(weekAnchor(weekData));
 }
 
-export function readBrowseMonday(search, liveMonday) {
+// Monday of the week the app shows by default: rolls forward at Saturday 00:00 London (after Friday ends).
+// Never earlier than the calendar week, so a week that has not been published yet still shows its plan.
+export function displayWeekMonday(weekData, isoToday = londonDateKey()) {
+  const dow = londonWeekday(isoToday);
+  const calendar = dow === 6 ? addDays(isoToday, 2) : dow === 0 ? addDays(isoToday, 1) : addDays(isoToday, 1 - dow);
+  const published = liveWeekMonday(weekData);
+  return published > calendar ? published : calendar;
+}
+
+// What fills the poster area for a week. heroes maps a Monday to { type: 'video' | 'fireworks' }.
+// Weeks after the newest entry keep it; earlier weeks without their own entry show the gallery poster.
+export function heroForWeek(heroes, monday) {
+  const keys = Object.keys(heroes || {}).filter(validMonday).sort();
+  if (heroes && heroes[monday]) return { monday, ...heroes[monday] };
+  const latest = keys[keys.length - 1];
+  if (latest && monday > latest) return { monday: latest, ...heroes[latest] };
+  return null;
+}
+
+export function readBrowseMonday(search, displayMonday) {
   const params = new URLSearchParams((search || '').replace(/^\?/, ''));
   const week = params.get('week');
   if (validMonday(week)) return clampBrowseMonday(week, BROWSE_FIRST_MONDAY, BROWSE_LAST_MONDAY);
-  return liveMonday;
+  return displayMonday;
 }
 
 // dayOverrides (ISO date to chips) REPLACE a Reception day; dayExtras are ADDED to the timetable.
@@ -141,18 +160,16 @@ export function browseNav(monday, liveMonday) {
   };
 }
 
-export function weekBrowseHref(monday, liveMonday, views, basePath = '/') {
+export function weekBrowseHref(monday, displayMonday, views, basePath = '/') {
   const params = new URLSearchParams();
-  if (monday !== liveMonday) params.set('week', monday);
+  if (monday !== displayMonday) params.set('week', monday);
   if (views.includes('reception')) params.set('reception', '');
   const q = params.toString();
   return q ? `${basePath}?${q}` : basePath;
 }
 
-export function heroPosterForBrowse(view, browseMonday, liveMonday) {
-  const set = view === 'reception' ? RECEPTION_POSTERS : YEAR4_POSTERS;
-  if (browseMonday >= liveMonday) return null;
-  return posterForMonday(set, browseMonday);
+export function archivePosterFor(view, monday) {
+  return posterForMonday(view === 'reception' ? RECEPTION_POSTERS : YEAR4_POSTERS, monday);
 }
 
 export function lookingAheadAsOf(browseMonday, liveMonday, weekData) {
@@ -163,16 +180,19 @@ export function lookingAheadAsOf(browseMonday, liveMonday, weekData) {
   return start > today ? start : today;
 }
 
-export function enumerateCatalogWeeks(liveConfig, compute) {
+export function enumerateCatalogWeeks(liveConfig, compute, displayMonday = null) {
+  const display = displayMonday || liveWeekMonday(liveConfig.WEEK_DATA);
   const mondays = enumerateMondays(BROWSE_FIRST_MONDAY, BROWSE_LAST_MONDAY);
   return mondays.map((monday) => {
     const slice = resolveWeekSlice(monday, liveConfig);
-    const nav = browseNav(monday, liveWeekMonday(liveConfig.WEEK_DATA));
+    const nav = browseNav(monday, display);
+    const hero = heroForWeek(liveConfig.WEEKLY_HEROES, monday);
     const entry = {
       monday,
       source: slice.source,
       isLiveWeek: slice.live,
       termDatesKnown: weekTermDatesKnown(monday),
+      hero: hero ? hero.type : 'poster',
       ...nav,
       posters: {
         year4: posterForMonday(YEAR4_POSTERS, monday)?.src || null,

@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/src/site.css" />
 <link rel="stylesheet" href="/src/looking-ahead.css" />
 <link rel="stylesheet" href="/src/weekly-video.css" />
+<link rel="stylesheet" href="/src/fireworks.css" />
 </head>
 <body class="week-page" data-year="year4">
 
@@ -56,6 +57,7 @@
     <span id="weeklyVideoPlayLabel">Play with sound</span>
   </button>
   <p id="weeklyVideoStatus" class="weekly-video-status" role="status"></p>
+  <div id="fireworksStage" class="fireworks-stage" hidden></div>
   <a href="/gallery" class="icon-btn poster-action" aria-label="Poster gallery"><span data-icon="images"></span></a>
 </main>
 
@@ -180,6 +182,15 @@ const WEEKLY_QUIZ = {
   views: []
 };
 window.WEEKLY_QUIZ = WEEKLY_QUIZ;
+
+// ── Weekly hero: what fills the poster area, keyed by the Monday it starts ──
+// type 'video' plays the <video> above; 'fireworks' is the tap-to-launch display (shared by both year groups).
+// Weeks after the newest entry keep it; earlier weeks without an entry show their gallery poster.
+const WEEKLY_HEROES = {
+  '2026-11-02': { type:'video' },
+  '2026-11-09': { type:'fireworks' }
+};
+window.WEEKLY_HEROES = WEEKLY_HEROES;
 </script>
 <script type="module">
 import { initWeekPage } from '/src/site.js';
@@ -191,7 +202,8 @@ initWeekPage({
   weekAStart: window.WEEK_A_START,
   pausedWeeks: window.PAUSED_WEEKS,
   dayOverrides: window.RECEPTION_DAY_OVERRIDES,
-  weeklyQuiz: window.WEEKLY_QUIZ
+  weeklyQuiz: window.WEEKLY_QUIZ,
+  weeklyHeroes: window.WEEKLY_HEROES
 });
 </script>
 

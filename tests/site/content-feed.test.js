@@ -17,9 +17,10 @@ test('content feed is valid JSON with week, looking ahead, and computed strips',
   assert.ok(Array.isArray(onDisk.lookingAhead.events));
   assert.ok(onDisk.current.computed.year4.days.length === 7);
   assert.ok(onDisk.current.computed.reception.days.length === 7);
-  const future = onDisk.weeks.find((w) => w.monday === '2026-11-09');
-  assert.ok(future?.isFuture);
-  assert.ok(future.computed?.year4?.days?.length === 7);
+  assert.ok(onDisk.displayWeekMonday);
+  const onDisplay = onDisk.weeks.find((w) => w.monday === onDisk.displayWeekMonday);
+  assert.ok(onDisplay);
+  assert.ok(onDisplay.computed?.year4?.days?.length === 7);
   assert.ok(onDisk.chipRules.every((r) => r.pattern && r.cls));
   assert.equal(onDisk.weeklyVideo?.src, '/thisweek/video_2026-11-02.mp4');
 });

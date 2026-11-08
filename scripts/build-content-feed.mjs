@@ -6,6 +6,7 @@ import { LOOKING_AHEAD } from '../src/looking-ahead-data.js';
 import { localDateKey, weatherGlyph } from '../src/week-days.js';
 import {
   liveWeekMonday,
+  displayWeekMonday,
   enumerateCatalogWeeks,
   buildWeekStrips,
   weekTermDatesKnown
@@ -37,7 +38,8 @@ function liveConfigFromWindow(w) {
     RECEPTION_DAY_OVERRIDES: w.RECEPTION_DAY_OVERRIDES || {},
     WEEK_A_START: w.WEEK_A_START,
     PAUSED_WEEKS: w.PAUSED_WEEKS || [],
-    WEEK_LIBRARY: w.WEEK_LIBRARY || null
+    WEEK_LIBRARY: w.WEEK_LIBRARY || null,
+    WEEKLY_HEROES: w.WEEKLY_HEROES || null
   };
 }
 
@@ -126,6 +128,7 @@ function buildFeed() {
   const chipRules = Array.isArray(config.CHIP_RULES) ? config.CHIP_RULES : [];
   const liveConfig = liveConfigFromWindow(config);
   const liveMonday = liveWeekMonday(week);
+  const displayMonday = displayWeekMonday(week);
   const weather = loadWeather();
 
   const current = computeStrips(
@@ -134,8 +137,10 @@ function buildFeed() {
     weather
   );
 
-  const weeks = enumerateCatalogWeeks(liveConfig, (slice) =>
-    computeStrips(slice, config, slice.live ? weather : null)
+  const weeks = enumerateCatalogWeeks(
+    liveConfig,
+    (slice) => computeStrips(slice, config, slice.live ? weather : null),
+    displayMonday
   ).map((entry) => ({
     monday: entry.monday,
     source: entry.source,
@@ -145,6 +150,7 @@ function buildFeed() {
     isFuture: entry.isFuture,
     weekLabel: entry.computed?.weekLabel || null,
     dateRange: entry.computed?.dateRange || null,
+    hero: entry.hero,
     posters: entry.posters,
     computed: entry.computed
       ? { year4: entry.computed.year4, reception: entry.computed.reception }
@@ -163,6 +169,7 @@ function buildFeed() {
       weather: '/data.json'
     },
     liveWeekMonday: liveMonday,
+    displayWeekMonday: displayMonday,
     browseRange: { first: BROWSE_FIRST_MONDAY, last: BROWSE_LAST_MONDAY },
     termDates: {
       source: TERM_DATES_SOURCE,
@@ -174,6 +181,7 @@ function buildFeed() {
     nextTeachingMonday: nextMonday,
     weeklyQuiz: config.WEEKLY_QUIZ || null,
     weeklyVideo: extractWeeklyVideo(html),
+    weeklyHeroes: config.WEEKLY_HEROES || null,
     weather,
     lookingAhead: LOOKING_AHEAD,
     year4Timetable: config.YEAR4_TIMETABLE,

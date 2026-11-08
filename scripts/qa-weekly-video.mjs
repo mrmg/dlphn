@@ -10,7 +10,7 @@ const browser = await chromium.launch({ headless: true });
 const results = [];
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
-    for (const route of ['/', '/?reception']) {
+    for (const route of ['/?week=2026-11-02', '/?week=2026-11-02&reception']) {
       const name = `${route.includes('reception') ? 'reception' : 'year4'}-${viewport.width}x${viewport.height}`;
       const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
       const page = await context.newPage();
@@ -23,7 +23,7 @@ try {
       assert.equal(await page.locator('#weekBadge').innerText(), 'Week B');
       assert.equal(await page.locator('#dateRange').innerText(), '2-8 November 2026');
       assert.equal(await page.locator('.day').count(), 7);
-      assert.equal(await page.locator('#poster img').count(), 0);
+      assert.equal(await page.locator('#poster img:visible').count(), 0);
       const button = page.locator('#weeklyVideoPlay');
       await button.waitFor({ state: 'visible' });
       const initial = await page.locator('#weeklyVideo').evaluate(v => ({ paused: v.paused, loop: v.loop, autoplay: v.autoplay, preload: v.preload, time: v.currentTime }));
@@ -57,8 +57,9 @@ try {
         assert.ok(!dayText.includes('Hockey'));
         assert.ok(dayText.includes('Forest School'));
         assert.ok(dayText.includes('Homework due') && !dayText.includes('Science fair project'));
-        assert.equal(await page.locator('.day').nth(0).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
-        assert.equal(await page.locator('.day').nth(3).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
+        // The strip runs Sat, Sun, Mon-Fri: Monday is the third card and Thursday the sixth.
+        assert.equal(await page.locator('.day').nth(2).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
+        assert.equal(await page.locator('.day').nth(5).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
         await page.waitForFunction(() => [...document.querySelectorAll('.day')].every(d => /\d+°/.test(d.textContent)));
       } else {
         assert.ok(dayText.includes('Science fair project by 9am') && !dayText.includes('Homework due'));
@@ -109,7 +110,7 @@ try {
   // A failed media request must leave a usable retry button and explanatory status.
   const page = await browser.newPage();
   await page.route('**/*.mp4', r => r.abort());
-  await page.goto(base);
+  await page.goto(base + '/?week=2026-11-02');
   await page.locator('#weeklyVideoPlay').click();
   await page.waitForFunction(() => document.getElementById('weeklyVideoStatus').textContent.length > 0);
   assert.ok(await page.locator('#weeklyVideoPlay').isVisible());

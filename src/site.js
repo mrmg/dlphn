@@ -2,6 +2,7 @@
 // Icons are Phosphor (regular weight), https://phosphoricons.com, MIT.
 import { initThemeQuiz } from './theme-quiz/index.js';
 import { initWeeklyVideo } from './weekly-video.js';
+import { initFireworks } from './fireworks.js';
 import { LOOKING_AHEAD } from './looking-ahead-data.js';
 import { lookingAheadDate, renderLookingAhead } from './looking-ahead.js';
 import { getRound } from './theme-quiz/registry.js';
@@ -19,16 +20,19 @@ import {
   weatherGlyph,
   daysFromWeekData,
   daysFromTimetable,
-  placePopover
+  placePopover,
+  orderDaysForStrip
 } from './week-days.js';
 import {
   readBrowseMonday,
   resolveSourcesForBrowse,
   browseNav,
   weekBrowseHref,
-  heroPosterForBrowse,
+  archivePosterFor,
+  heroForWeek,
   lookingAheadAsOf,
   liveWeekMonday,
+  displayWeekMonday,
   buildWeekStrips
 } from './week-resolve.js';
 
@@ -402,12 +406,13 @@ function fillChip(node, c) {
 export function renderDays(container, days) {
   closeChipPop(true);
   container.innerHTML = '';
-  if (!days || !days.length) {
+  const ordered = orderDaysForStrip(days);
+  if (!ordered.length) {
     container.appendChild(el('div', 'days-empty', 'No week data yet.'));
     return;
   }
   let itemIndex = 0;
-  days.forEach((d, i) => {
+  ordered.forEach((d, i) => {
     const day = el('article', 'day' + (d.isToday ? ' is-today' : '') + (d.isWeekend ? ' is-weekend' : ''));
     day.style.setProperty('--i', i);
     if (d.isToday) day.setAttribute('aria-current', 'date');
@@ -707,26 +712,43 @@ function liveConfigFrom(sources) {
   };
 }
 
-function syncBrowseHero(view, browseMonday, liveMonday) {
+let fireworks = null;
+
+function syncBrowseHero(view, browseMonday, publishedMonday, heroes) {
   const poster = document.getElementById('poster');
   const video = document.getElementById('weeklyVideo');
   const archive = document.getElementById('archivePoster');
   const play = document.getElementById('weeklyVideoPlay');
   const status = document.getElementById('weeklyVideoStatus');
-  const showLiveMedia = browseMonday >= liveMonday;
+  const stage = document.getElementById('fireworksStage');
+  const hero = heroes ? heroForWeek(heroes, browseMonday) : browseMonday >= publishedMonday ? { type: 'video' } : null;
+  const type = hero ? hero.type : 'poster';
   if (poster) {
-    poster.dataset.browse = browseMonday < liveMonday ? 'past' : browseMonday > liveMonday ? 'future' : 'live';
+    poster.dataset.browse = browseMonday < publishedMonday ? 'past' : browseMonday > publishedMonday ? 'future' : 'live';
+    poster.dataset.hero = type;
   }
-  if (video) video.hidden = !showLiveMedia;
-  if (play) play.hidden = !showLiveMedia;
-  if (status) status.hidden = !showLiveMedia;
+  const showVideo = type === 'video';
+  if (video) {
+    video.hidden = !showVideo;
+    if (!showVideo && !video.paused) video.pause();
+  }
+  if (play) play.hidden = !showVideo || !video || !video.paused;
+  if (status) status.hidden = !showVideo;
+  if (stage) {
+    if (type === 'fireworks') {
+      if (!fireworks) fireworks = initFireworks(stage);
+      fireworks.show();
+    } else if (fireworks) {
+      fireworks.hide();
+    }
+  }
   if (!archive) return;
-  if (showLiveMedia) {
+  if (type !== 'poster') {
     archive.hidden = true;
     archive.removeAttribute('src');
     return;
   }
-  const hit = heroPosterForBrowse(view, browseMonday, liveMonday);
+  const hit = archivePosterFor(view, browseMonday);
   if (hit) {
     archive.src = hit.src;
     archive.alt = `${hit.week} poster, ${hit.dates}`;
@@ -737,33 +759,34 @@ function syncBrowseHero(view, browseMonday, liveMonday) {
   }
 }
 
-function initWeekBrowse(liveMonday, onStep) {
+function initWeekBrowse(getDisplayMonday, onStep) {
   const prev = document.getElementById('weekPrev');
   const next = document.getElementById('weekNext');
   if (!prev || !next) return;
   const go = (delta) => {
-    const browseMonday = readBrowseMonday(location.search, liveMonday);
-    const nav = browseNav(browseMonday, liveMonday);
+    const displayMonday = getDisplayMonday();
+    const browseMonday = readBrowseMonday(location.search, displayMonday);
+    const nav = browseNav(browseMonday, displayMonday);
     const target = delta < 0 ? nav.prev : nav.next;
     const views = readViews();
-    history.pushState({}, '', weekBrowseHref(target, liveMonday, views));
+    history.pushState({}, '', weekBrowseHref(target, displayMonday, views));
     onStep();
   };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
 }
 
-function syncViewLinks(browseMonday, liveMonday) {
+function syncViewLinks(browseMonday, displayMonday) {
   const seg = document.getElementById('yearSeg');
   if (!seg) return;
   seg.querySelectorAll('a[data-view]').forEach((a) => {
     const view = a.dataset.view === 'reception' ? ['reception'] : ['year4'];
-    a.setAttribute('href', weekBrowseHref(browseMonday, liveMonday, view));
+    a.setAttribute('href', weekBrowseHref(browseMonday, displayMonday, view));
   });
 }
 
-function syncWeekBrowseButtons(browseMonday, liveMonday) {
-  const nav = browseNav(browseMonday, liveMonday);
+function syncWeekBrowseButtons(browseMonday, displayMonday) {
+  const nav = browseNav(browseMonday, displayMonday);
   const prev = document.getElementById('weekPrev');
   const next = document.getElementById('weekNext');
   if (prev) prev.disabled = !nav.canPrev;
@@ -879,11 +902,13 @@ export function initWeekPage(sources = {}) {
     menu.body.insertBefore(group, menu.body.firstChild);
   }
 
-  const liveMonday = liveWeekMonday(sources.data);
+  const publishedMonday = liveWeekMonday(sources.data);
+  const displayMonday = () => displayWeekMonday(sources.data);
 
   function render() {
     const views = readViews();
-    const browseMonday = readBrowseMonday(location.search, liveMonday);
+    const display = displayMonday();
+    const browseMonday = readBrowseMonday(location.search, display);
     const resolved = resolveSourcesForBrowse(browseMonday, liveConfigFrom(sources));
     const active = { ...sources, data: resolved.data, dayOverrides: resolved.dayOverrides, dayExtras: resolved.dayExtras };
     const models = views.map(v => buildModel(v, active));
@@ -897,9 +922,9 @@ export function initWeekPage(sources = {}) {
     setBadge(primary.weekLabel);
     setDateRange(rangeOf(primary.days));
     syncSegmented(views);
-    syncViewLinks(browseMonday, liveMonday);
-    syncWeekBrowseButtons(browseMonday, liveMonday);
-    syncBrowseHero(primary.view, browseMonday, liveMonday);
+    syncViewLinks(browseMonday, display);
+    syncWeekBrowseButtons(browseMonday, display);
+    syncBrowseHero(primary.view, browseMonday, publishedMonday, sources.weeklyHeroes);
     renderMenu(views);
     if (galleryLink) galleryLink.href = galleryHref(primary.view);
     let quizEligible = false;
@@ -935,10 +960,10 @@ export function initWeekPage(sources = {}) {
     }
     syncQuizMenuEntry(quizEligible);
     if (wrapper) renderStrips(wrapper, models);
-    const aheadDay = lookingAheadAsOf(browseMonday, liveMonday, active.data);
+    const aheadDay = lookingAheadAsOf(browseMonday, publishedMonday, active.data);
     renderLookingAhead(document.getElementById('lookingAhead'), LOOKING_AHEAD, views, aheadDay);
 
-    const live = browseMonday === liveMonday ? models.filter(m => m.liveWeather) : [];
+    const live = browseMonday === publishedMonday ? models.filter(m => m.liveWeather) : [];
     if (live.length) {
       loadWeather().then(entries => {
         if (!entries) return;
@@ -948,13 +973,14 @@ export function initWeekPage(sources = {}) {
   }
 
   chrome = initChrome(render);
-  initWeekBrowse(liveMonday, render);
+  initWeekBrowse(displayMonday, render);
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
-  let aheadDay = lookingAheadAsOf(readBrowseMonday(location.search, liveMonday), liveMonday, sources.data);
+  let aheadDay = lookingAheadAsOf(readBrowseMonday(location.search, displayMonday()), publishedMonday, sources.data);
   const refreshAheadDate = () => {
-    const browseMonday = readBrowseMonday(location.search, liveMonday);
-    const day = lookingAheadAsOf(browseMonday, liveMonday, resolveSourcesForBrowse(browseMonday, liveConfigFrom(sources)).data);
+    const display = displayMonday();
+    const browseMonday = readBrowseMonday(location.search, display);
+    const day = lookingAheadAsOf(browseMonday, publishedMonday, resolveSourcesForBrowse(browseMonday, liveConfigFrom(sources)).data);
     if (day === aheadDay) return;
     aheadDay = day;
     renderLookingAhead(document.getElementById('lookingAhead'), LOOKING_AHEAD, readViews(), day);

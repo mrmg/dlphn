@@ -2,6 +2,16 @@
 export function londonDateKey(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
+
+const LONDON_WEEKDAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+/** 0 = Sunday … 6 = Saturday, for a London civil date (YYYY-MM-DD). */
+export function londonWeekday(iso) {
+  const short = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short' }).format(
+    new Date(`${iso}T12:00:00`)
+  );
+  return LONDON_WEEKDAY[short] ?? 0;
+}
 function validDate(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key || '')) return false;
   const date = new Date(`${key}T12:00:00Z`);

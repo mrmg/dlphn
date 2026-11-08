@@ -1,11 +1,23 @@
 // Week-strip data: dates, chip classification, and popover placement.
 // Kept free of DOM and CSS so the weekly contract can be tested in Node.
 import { closedReason } from './term-dates.js';
+import { londonDateKey } from './looking-ahead.js';
 
 export const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 export const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+export function isWeekendDate(date) {
+  const dow = date.getDay();
+  return dow === 0 || dow === 6;
+}
+
+// Mon–Sun in the feed becomes Sat, Sun, Mon–Fri in the strip; the week rolls on Saturday 00:00 London.
+export function orderDaysForStrip(days) {
+  if (!days || days.length !== 7) return days || [];
+  return [days[5], days[6], days[0], days[1], days[2], days[3], days[4]];
+}
 
 export function localDateKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -114,7 +126,7 @@ export function weatherGlyph(condition) {
 export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = null, options = {}) {
   if (!data || !Array.isArray(data.days)) return [];
   const closedOn = typeof options.closedOn === 'function' ? options.closedOn : closedReason;
-  const todayKey = localDateKey(new Date());
+  const todayKey = londonDateKey();
   const weekLabel = String(data.weekLabel || '').trim().toUpperCase();
   const recurring = timetable && timetable[weekLabel] ? timetable[weekLabel] : null;
   return data.days.map((d, i) => {
@@ -123,8 +135,9 @@ export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = n
     const year = monthIndex < data.startMonth - 1 ? data.year + 1 : data.year;
     const date = new Date(year, monthIndex, d.date);
     const closed = closedOn(localDateKey(date)) || null;
-    const schoolClosed = Boolean(closed) && i < 5;
-    const fixed = (!d.replace && !schoolClosed && recurring && i < 5 && recurring[String(d.name).toLowerCase().slice(0, 3)]) || [];
+    const schoolDay = !isWeekendDate(date);
+    const schoolClosed = Boolean(closed) && schoolDay;
+    const fixed = (!d.replace && !schoolClosed && schoolDay && recurring && recurring[String(d.name).toLowerCase().slice(0, 3)]) || [];
     const chips = [];
     fixed.forEach(a => addChip(chips, a, rules));
     (d.activities || []).forEach(a => addChip(chips, a, rules));
@@ -137,7 +150,7 @@ export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = n
       chips,
       closed,
       isToday: localDateKey(date) === todayKey,
-      isWeekend: i >= 5,
+      isWeekend: !schoolDay,
       dateObj: date
     };
   });
@@ -148,7 +161,7 @@ export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = n
 // On a closed weekday the timetable is skipped; overrides and extras for that date still show.
 export function daysFromTimetable(timetable, weekLabel, anchor = new Date(), dayOverrides = null, options = {}) {
   const monday = mondayOf(anchor);
-  const todayKey = localDateKey(new Date());
+  const todayKey = londonDateKey();
   const overrides = dayOverrides && typeof dayOverrides === 'object' ? dayOverrides : null;
   const extras = options.extras && typeof options.extras === 'object' ? options.extras : null;
   const closedOn = typeof options.closedOn === 'function' ? options.closedOn : closedReason;
@@ -157,8 +170,9 @@ export function daysFromTimetable(timetable, weekLabel, anchor = new Date(), day
     d.setDate(monday.getDate() + i);
     const key = localDateKey(d);
     const closed = closedOn(key) || null;
+    const schoolDay = !isWeekendDate(d);
     const week = timetable && timetable[weekLabel];
-    let list = i < 5 && !closed && week && week[name.toLowerCase()] ? week[name.toLowerCase()] : [];
+    let list = schoolDay && !closed && week && week[name.toLowerCase()] ? week[name.toLowerCase()] : [];
     if (overrides && Object.prototype.hasOwnProperty.call(overrides, key)) {
       list = Array.isArray(overrides[key]) ? overrides[key] : [];
     }
@@ -175,7 +189,7 @@ export function daysFromTimetable(timetable, weekLabel, anchor = new Date(), day
       })(),
       closed,
       isToday: key === todayKey,
-      isWeekend: i >= 5,
+      isWeekend: !schoolDay,
       dateObj: d
     };
   });

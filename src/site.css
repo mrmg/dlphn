@@ -107,9 +107,7 @@ svg{display:block;fill:currentColor}
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
   border-radius:inherit;z-index:1
 }
-.poster[data-browse="past"] .weekly-video,
-.poster[data-browse="past"] .weekly-video-play,
-.poster[data-browse="past"] .weekly-video-status{display:none}
+.weekly-video[hidden],.weekly-video-status[hidden]{display:none}
 
 .icon-btn{
   width:38px;height:38px;flex-shrink:0;
