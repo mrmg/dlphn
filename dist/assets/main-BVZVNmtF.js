@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{i as E}from"./site-DuD0ouVr.js";E({data:window.WEEK_DATA,rules:window.CHIP_RULES,year4Timetable:window.YEAR4_TIMETABLE,timetable:window.RECEPTION_TIMETABLE,weekAStart:window.WEEK_A_START,pausedWeeks:window.PAUSED_WEEKS,dayOverrides:window.RECEPTION_DAY_OVERRIDES,weeklyQuiz:window.WEEKLY_QUIZ,weeklyHeroes:window.WEEKLY_HEROES});
