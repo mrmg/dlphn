@@ -15,12 +15,18 @@ test('Year 4 has no swimming or swimming-kit reminder in either A/B timetable', 
     const timetable = config.YEAR4_TIMETABLE[weekLabel];
     assert.deepEqual(timetable.thu, ['Reading book']);
     assert.doesNotMatch(JSON.stringify(timetable), /swim|goggles|house hat|towel/i);
-    const days = daysFromWeekData({ ...config.WEEK_DATA, weekLabel }, undefined, config.YEAR4_TIMETABLE);
-    assert.doesNotMatch(JSON.stringify(days.map(day => day.chips)), /swim|goggles|house hat|towel/i);
-    assert.ok(days[2].chips.some(chip => chip.label === 'Hockey - PE Kit'));
-    assert.ok(days[4].chips.some(chip => chip.label === 'Football - PE Kit'));
-    assert.ok(!days[4].chips.some(chip => chip.label === 'Hockey - PE Kit'));
-    assert.ok(days[3].chips.some(chip => chip.label === 'Reading book'));
+    // 2-8 Nov (now in WEEK_LIBRARY): Friday's football fixture replaced hockey.
+    const nov2 = daysFromWeekData({ ...config.WEEK_LIBRARY['2026-11-02'].WEEK_DATA, weekLabel }, undefined, config.YEAR4_TIMETABLE);
+    // The live week keeps the normal Wednesday and Friday hockey.
+    const live = daysFromWeekData({ ...config.WEEK_DATA, weekLabel }, undefined, config.YEAR4_TIMETABLE);
+    for (const days of [nov2, live]) {
+      assert.doesNotMatch(JSON.stringify(days.map(day => day.chips)), /swim|goggles|house hat|towel/i);
+      assert.ok(days[2].chips.some(chip => chip.label === 'Hockey - PE Kit'));
+      assert.ok(days[3].chips.some(chip => chip.label === 'Reading book'));
+    }
+    assert.ok(nov2[4].chips.some(chip => chip.label === 'Football - PE Kit'));
+    assert.ok(!nov2[4].chips.some(chip => chip.label === 'Hockey - PE Kit'));
+    assert.ok(live[4].chips.some(chip => chip.label === 'Hockey - PE Kit'));
   }
 });
 

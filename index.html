@@ -74,16 +74,18 @@
 // Day-card weather comes from /data.json for both year groups (npm run weather:pull; the Hermes job
 // dlphn-weekly-weather publishes it every Saturday 00:10). weather/temp here only fill dates it lacks.
 // Fixed weekly items (kit days, reading book) live in YEAR4_TIMETABLE below and are added automatically.
-// Return Monday 2 Nov: Term-Dates.md. Mark confirms rotation pauses during half term (1 Nov).
-// Seven teaching-week advances from 31 Aug = Week B; SchoolBase returns 2-3 Nov but no A/B label.
-// Weather: Open-Meteo forecast for Wokingham (51.41,-0.84), 2-8 Nov 2026; Wed-Sun refreshed 4 Nov.
-// Dated notices: whole-school STEM letter, Reception letter (16 Oct), school newsletter (16 Oct).
+// Past weeks move into WEEK_LIBRARY (after RECEPTION_DAY_OVERRIDES below) so browsing back keeps their one-offs.
+// Week A, 9-15 Nov 2026: the week after 2 Nov (Week B). Fireworks fill the poster area (WEEKLY_HEROES).
+// Forest School by class this week (Mark, 8 Nov 2026): 4B Tuesday 10 Nov, 4A Thursday 12 Nov.
+// Weather: /data.json, Open-Meteo forecast for Wokingham (51.41,-0.84), pulled 8 Nov 2026.
 const STEM_START = { label:'STEM Week - Space', info:'Space-themed STEM Week runs Monday 2 to Thursday 5 November.', cls:'chip-school' };
 const STEM_SHOWCASE = { label:'STEM Showcase 2pm', info:'Thursday 5 November, 2:00-3:35pm. Arrive 2:00-2:15pm at the Languages Room/Basilica. Book a free ticket for every family member. BBQ orders are separate. Sign out at Reception if collecting early.', cls:'chip-school' };
 const STEM_LUNCH = { label:'BBQ ordered or packed lunch', info:'Thursday 5 November: no alternative hot lunch. Bring a packed lunch unless a BBQ meal has been pre-ordered. Food is £5 per hot item; pupils eat at their normal lunchtime.', cls:'chip-school' };
 const QUIZ_NIGHT = { label:'Quiz & Curry 7pm', info:'Friday 6 November, 7pm. All parents invited; teams of 8-10. Fundraiser for the Lisbon football tour; sign up via the school newsletter.', cls:'chip-parents' };
 const FOOTBALL_PE_KIT = { label:'Football - PE Kit', info:'Bring full PE kit, boots and shin pads.' };
-const WEEK_DATA = {
+// Week B, 2-8 Nov 2026 (now in WEEK_LIBRARY). Return Monday 2 Nov: Term-Dates.md; rotation paused over half term.
+// Dated notices: whole-school STEM letter, Reception letter (16 Oct), school newsletter (16 Oct).
+const WEEK_2026_11_02 = {
   year: 2026,
   startMonth: 11,
   startDay: 2,
@@ -98,13 +100,28 @@ const WEEK_DATA = {
     { name:'Sun', date:8, month:'Nov', weather:'🌦', temp:'9°', activities:[]}
   ]
 };
+const WEEK_DATA = {
+  year: 2026,
+  startMonth: 11,
+  startDay: 9,
+  weekLabel: 'A',
+  days: [
+    { name:'Mon', date:9, month:'Nov', weather:'🌫', temp:'10°', activities:[]},
+    { name:'Tue', date:10, month:'Nov', weather:'🌦', temp:'9°', activities:[{ label:'Forest School\u00a04B', info:'4B has Forest School on Tuesday. 4A goes on Thursday.', cls:'chip-forest' }]},
+    { name:'Wed', date:11, month:'Nov', weather:'🌦', temp:'10°', activities:[]},
+    { name:'Thu', date:12, month:'Nov', weather:'☁️', temp:'10°', activities:[{ label:'Forest School\u00a04A', info:'4A has Forest School on Thursday. 4B goes on Tuesday.', cls:'chip-forest' }]},
+    { name:'Fri', date:13, month:'Nov', weather:'☁️', temp:'8°', activities:[]},
+    { name:'Sat', date:14, month:'Nov', weather:'☁️', temp:'9°', activities:[]},
+    { name:'Sun', date:15, month:'Nov', weather:'🌦', temp:'12°', activities:[]}
+  ]
+};
 
 // ── Year 4 fixed weekly items (same every week unless the school says otherwise) ──
 // Dance and Cooking every Monday (Dance: Mark, 6 Sep 2026. Cooking: Mark, 27 Sep 2026 - bring tupperware for creations!).
 // Year 4 swimming no longer runs (Mark, 1 Nov 2026); this supersedes the previous Thursday routine.
 // Reading book Mon, Tue and Thu — Form Time is Reading and Registration those days (school reminder, 6 Sep 2026).
 // Wed/Fri hockey: PE kit, gum shield, stick, shin pads and boots (Mark, 1 Nov 2026).
-// Fri 6 Nov 2026 only: football fixture instead of hockey — FOOTBALL_PE_KIT on that day in WEEK_DATA (replace:true).
+// Fri 6 Nov 2026 only: football fixture instead of hockey — FOOTBALL_PE_KIT on that day in WEEK_2026_11_02 (replace:true).
 // Keys are mon..fri; leave a day out for nothing fixed.
 const YEAR4_TIMETABLE = {
   A: {
@@ -161,11 +178,17 @@ const RECEPTION_TIMETABLE = {
 
 // One-off day replacements for Reception (date ISO → chips). When set, replaces the recurring timetable for that date.
 // Keep empty most weeks; fill from School/Calendar.md + Reception/Events.md.
-const RECEPTION_DAY_OVERRIDES = {
+const RECEPTION_DAY_OVERRIDES = {};
+
+// ── Past published weeks, keyed by Monday: what browsing back to that week shows ──
+const RECEPTION_OVERRIDES_2026_11_02 = {
   // Overrides replace the day's routine: retain PE/Dance and do not copy the Year 4 science-fair deadline.
   '2026-11-02': [...RECEPTION_TIMETABLE.B.mon, STEM_START],
   '2026-11-05': [...RECEPTION_TIMETABLE.B.thu, { label:'Homework due', info:'Complete the home activities by Thursday 5 November: green/red words, sounds and tricky words to/the, daily reading with ticks/comments, handwriting formation, and subitising 1-3. Reception letter, 16 October.', cls:'chip-school' }, STEM_LUNCH, STEM_SHOWCASE],
   '2026-11-06': [...RECEPTION_TIMETABLE.B.fri, QUIZ_NIGHT]
+};
+const WEEK_LIBRARY = {
+  '2026-11-02': { WEEK_DATA: WEEK_2026_11_02, RECEPTION_DAY_OVERRIDES: RECEPTION_OVERRIDES_2026_11_02 }
 };
 
 window.WEEK_DATA = WEEK_DATA;
@@ -175,6 +198,7 @@ window.WEEK_A_START = WEEK_A_START;
 window.PAUSED_WEEKS = PAUSED_WEEKS;
 window.RECEPTION_TIMETABLE = RECEPTION_TIMETABLE;
 window.RECEPTION_DAY_OVERRIDES = RECEPTION_DAY_OVERRIDES;
+window.WEEK_LIBRARY = WEEK_LIBRARY;
 
 // ── Weekly theme-quiz feature flag: edit weekId/views when publishing ──
 const WEEKLY_QUIZ = {
@@ -206,7 +230,8 @@ initWeekPage({
   pausedWeeks: window.PAUSED_WEEKS,
   dayOverrides: window.RECEPTION_DAY_OVERRIDES,
   weeklyQuiz: window.WEEKLY_QUIZ,
-  weeklyHeroes: window.WEEKLY_HEROES
+  weeklyHeroes: window.WEEKLY_HEROES,
+  weekLibrary: window.WEEK_LIBRARY
 });
 </script>
 
