@@ -1,11 +1,22 @@
 {
+  "source": "Open-Meteo forecast for Wokingham (51.41, -0.84)",
+  "fetchedAt": "2026-11-08T12:26:25.342Z",
+  "from": "2026-11-09",
+  "to": "2026-11-22",
   "weather": [
-    { "date": "2026-11-02", "temp": 11, "condition": "Drizzle" },
-    { "date": "2026-11-03", "temp": 12, "condition": "Drizzle" },
-    { "date": "2026-11-04", "temp": 11, "condition": "Drizzle" },
-    { "date": "2026-11-05", "temp": 11, "condition": "Drizzle" },
-    { "date": "2026-11-06", "temp": 11, "condition": "Overcast" },
-    { "date": "2026-11-07", "temp": 10, "condition": "Fog" },
-    { "date": "2026-11-08", "temp": 9, "condition": "Drizzle" }
+    { "date": "2026-11-09", "temp": 10, "condition": "Fog" },
+    { "date": "2026-11-10", "temp": 9, "condition": "Drizzle" },
+    { "date": "2026-11-11", "temp": 10, "condition": "Drizzle" },
+    { "date": "2026-11-12", "temp": 10, "condition": "Overcast" },
+    { "date": "2026-11-13", "temp": 8, "condition": "Overcast" },
+    { "date": "2026-11-14", "temp": 9, "condition": "Overcast" },
+    { "date": "2026-11-15", "temp": 12, "condition": "Drizzle" },
+    { "date": "2026-11-16", "temp": 12, "condition": "Light rain showers" },
+    { "date": "2026-11-17", "temp": 10, "condition": "Clear" },
+    { "date": "2026-11-18", "temp": 11, "condition": "Drizzle" },
+    { "date": "2026-11-19", "temp": 11, "condition": "Drizzle" },
+    { "date": "2026-11-20", "temp": 9, "condition": "Drizzle" },
+    { "date": "2026-11-21", "temp": 9, "condition": "Overcast" },
+    { "date": "2026-11-22", "temp": 10, "condition": "Drizzle" }
   ]
 }
