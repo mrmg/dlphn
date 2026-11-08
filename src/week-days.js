@@ -120,6 +120,23 @@ export function weatherGlyph(condition) {
   return '☁️';
 }
 
+// /data.json weather ([{ date: 'YYYY-MM-DD', temp, condition }]) onto day cards, matched by date.
+// Used for every week and both year groups (site and content feed). A date /data.json covers wins
+// over weather typed into WEEK_DATA; days it does not cover keep whatever they had.
+export function mergeWeather(days, entries) {
+  const byDate = {};
+  (entries || []).forEach(w => { if (w && w.date) (byDate[w.date] ||= []).push(w); });
+  (days || []).forEach(d => {
+    const list = d.dateObj ? byDate[localDateKey(d.dateObj)] : null;
+    if (!list || !list.length) return;
+    const temps = list.map(e => Number(e.temp)).filter(n => !Number.isNaN(n));
+    const mid = list[Math.floor(list.length / 2)];
+    d.weather = weatherGlyph(mid.condition);
+    if (temps.length) d.temp = `${Math.max(...temps)}°`;
+  });
+  return days;
+}
+
 // Each day gets `closed`: null on a school day, else the reason ('Weekend', 'Half term', 'INSET day', ...).
 // On a closed weekday the fixed timetable is skipped; one-off activities written for that day still show.
 // options.closedOn(isoDate) overrides the term-date lookup (pass () => null to ignore closures).

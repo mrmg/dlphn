@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { LOOKING_AHEAD } from '../src/looking-ahead-data.js';
-import { localDateKey, weatherGlyph } from '../src/week-days.js';
+import { localDateKey, mergeWeather } from '../src/week-days.js';
 import {
   liveWeekMonday,
   displayWeekMonday,
@@ -22,7 +22,7 @@ import {
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-function loadIndexConfig() {
+export function loadIndexConfig() {
   const html = readFileSync(`${root}/index.html`, 'utf8');
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   if (!script) throw new Error('index.html: no inline week config script found');
@@ -51,21 +51,6 @@ function serializeChipRules(rules) {
   }));
 }
 
-function mergeWeather(days, entries) {
-  const byDate = {};
-  (entries || []).forEach((w) => {
-    (byDate[w.date] ||= []).push(w);
-  });
-  days.forEach((d) => {
-    const list = byDate[localDateKey(d.dateObj)];
-    if (!list?.length) return;
-    const temps = list.map((e) => Number(e.temp)).filter((n) => !Number.isNaN(n));
-    const mid = list[Math.floor(list.length / 2)];
-    d.weather = weatherGlyph(mid.condition);
-    if (temps.length) d.temp = `${Math.max(...temps)}°`;
-  });
-}
-
 function serializeDayStrip(days) {
   return days.map((d) => ({
     isoDate: localDateKey(d.dateObj),
@@ -86,9 +71,10 @@ function serializeDayStrip(days) {
 }
 
 // Same builder as the site (src/week-resolve.js buildWeekStrips), serialised for JSON.
+// /data.json weather goes on every week it covers, for both year groups (as on the site).
 function computeStrips(slice, config, weather = null) {
   const strips = buildWeekStrips(slice, config);
-  if (weather) mergeWeather(strips.reception, weather);
+  if (weather) [strips.year4, strips.reception].forEach((days) => mergeWeather(days, weather));
   return {
     weekLabel: strips.weekLabel,
     rotationWeek: strips.rotationWeek,
@@ -122,14 +108,14 @@ function lastEventDate(events) {
   }, '') || null;
 }
 
-function buildFeed() {
+// options.weather replaces public/data.json (tests).
+export function buildFeed({ weather = loadWeather() } = {}) {
   const { html, config } = loadIndexConfig();
   const week = config.WEEK_DATA;
   const chipRules = Array.isArray(config.CHIP_RULES) ? config.CHIP_RULES : [];
   const liveConfig = liveConfigFromWindow(config);
   const liveMonday = liveWeekMonday(week);
   const displayMonday = displayWeekMonday(week);
-  const weather = loadWeather();
 
   const current = computeStrips(
     { data: week, dayOverrides: config.RECEPTION_DAY_OVERRIDES || {}, dayExtras: {} },
@@ -139,7 +125,7 @@ function buildFeed() {
 
   const weeks = enumerateCatalogWeeks(
     liveConfig,
-    (slice) => computeStrips(slice, config, slice.live ? weather : null),
+    (slice) => computeStrips(slice, config, weather),
     displayMonday
   ).map((entry) => ({
     monday: entry.monday,

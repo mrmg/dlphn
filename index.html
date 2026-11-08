@@ -71,6 +71,8 @@
 // weekLabel: a single letter renders as "Week A"; any other text (for example 'Half Term') is shown as written.
 // Each day: name, date, month (short), weather (emoji), temp, activities = ONE-OFFS only (plain strings or
 // { label, info, cls }, coloured by CHIP_RULES). info is extra detail shown in a tap popover.
+// Day-card weather comes from /data.json for both year groups (npm run weather:pull; the Hermes job
+// dlphn-weekly-weather publishes it every Saturday 00:10). weather/temp here only fill dates it lacks.
 // Fixed weekly items (kit days, reading book) live in YEAR4_TIMETABLE below and are added automatically.
 // Return Monday 2 Nov: Term-Dates.md. Mark confirms rotation pauses during half term (1 Nov).
 // Seven teaching-week advances from 31 Aug = Week B; SchoolBase returns 2-3 Nov but no A/B label.

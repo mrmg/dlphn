@@ -22,7 +22,8 @@ import {
   daysFromWeekData,
   daysFromTimetable,
   placePopover,
-  orderDaysForStrip
+  orderDaysForStrip,
+  mergeWeather
 } from './week-days.js';
 import {
   readBrowseMonday,
@@ -669,19 +670,6 @@ export function readViews(search = location.search, hash = location.hash) {
   return ['year4'];
 }
 
-function mergeWeather(days, entries) {
-  const byDate = {};
-  (entries || []).forEach(w => { (byDate[w.date] ||= []).push(w); });
-  days.forEach(d => {
-    const list = byDate[localDateKey(d.dateObj)];
-    if (!list || !list.length) return;
-    const temps = list.map(e => Number(e.temp)).filter(n => !Number.isNaN(n));
-    const mid = list[Math.floor(list.length / 2)];
-    d.weather = weatherGlyph(mid.condition);
-    if (temps.length) d.temp = `${Math.max(...temps)}°`;
-  });
-}
-
 let weatherPromise = null;
 function loadWeather() {
   if (!weatherPromise) {
@@ -804,9 +792,9 @@ function buildModel(view, { data, rules, timetable, year4Timetable, weekAStart, 
     PAUSED_WEEKS: pausedWeeks
   });
   if (view === 'reception') {
-    return { view, label: VIEWS.reception.label, weekLabel: strips.weekLabel, days: strips.reception, liveWeather: true };
+    return { view, label: VIEWS.reception.label, weekLabel: strips.weekLabel, days: strips.reception };
   }
-  return { view, label: VIEWS.year4.label, weekLabel: strips.weekLabel, days: strips.year4, liveWeather: false };
+  return { view, label: VIEWS.year4.label, weekLabel: strips.weekLabel, days: strips.year4 };
 }
 
 function rangeOf(days) {
@@ -964,13 +952,11 @@ export function initWeekPage(sources = {}) {
     const aheadDay = lookingAheadAsOf(browseMonday, publishedMonday, active.data);
     renderLookingAhead(document.getElementById('lookingAhead'), LOOKING_AHEAD, views, aheadDay);
 
-    const live = browseMonday === publishedMonday ? models.filter(m => m.liveWeather) : [];
-    if (live.length) {
-      loadWeather().then(entries => {
-        if (!entries) return;
-        live.forEach(m => { mergeWeather(m.days, entries); if (m.strip) renderDays(m.strip, m.days); });
-      });
-    }
+    // /data.json weather goes on whichever week is shown, by date, for both year groups.
+    loadWeather().then(entries => {
+      if (!entries || !entries.length) return;
+      models.forEach(m => { mergeWeather(m.days, entries); if (m.strip) renderDays(m.strip, m.days); });
+    });
   }
 
   chrome = initChrome(render);

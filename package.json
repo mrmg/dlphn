@@ -11,7 +11,9 @@
     "test:theme-quiz": "node --test tests/theme-quiz/*.test.js",
     "test:hurdles": "node --test tests/hurdles/*.test.js",
     "test:paintball": "node --test tests/paintball/*.test.js",
-    "qa:theme-quiz": "node scripts/qa-theme-quiz.mjs"
+    "qa:theme-quiz": "node scripts/qa-theme-quiz.mjs",
+    "weather:pull": "node scripts/pull-weather.mjs",
+    "weather:publish": "node scripts/publish-weather.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

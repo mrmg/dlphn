@@ -43,7 +43,7 @@ day with that `isoDate` in `computed.year4.days` or `computed.reception.days`.
 | `current` | The published week: raw `week` data, `receptionDayOverrides`, `computed` strips with weather, `termDatesKnown`. |
 | `lookingAhead` | Dated school events and reminders shown in the site's Looking Ahead panel. |
 | `year4Timetable`, `receptionTimetable`, `chipRules` | The recurring timetables and chip colour rules (for reference; `computed` already applies them). |
-| `weather` | Forecast entries from `/data.json` (only the live week). |
+| `weather` | Forecast entries from `/data.json`: the week the site shows and the week after, refreshed every Saturday by `scripts/publish-weather.mjs`. |
 | `weeklyQuiz`, `weeklyVideo`, `posterArchive` | Site extras. |
 
 ## `weeks[]`
@@ -123,7 +123,8 @@ A closed day:
 
 - `activities` are in display order: the timetable first, then one-off items. `info` is extra detail
   (may be `""`). `cls` is the site's colour class.
-- `weather` and `temp` are only filled for the live week (Year 4 by hand, Reception from `/data.json`).
+- `weather` and `temp` come from `/data.json` for every date it covers, on both year groups. A day it does
+  not cover keeps any weather typed into `WEEK_DATA` (Year 4, published week), otherwise `null`.
 
 ### `closed`
 
