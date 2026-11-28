@@ -97,7 +97,19 @@ async function fetchJson(url, attempts = 4) {
 
 export async function pullWeather({ today = londonDateKey(), weekData = loadIndexConfig().config.WEEK_DATA } = {}) {
   const window = weatherWindow(weekData, today);
-  const weather = entriesFromOpenMeteo(await fetchJson(forecastUrl(window)), window);
+  const json = await fetchJson(forecastUrl(window));
+  // Open-Meteo sometimes has nothing yet for the last day or two of its 16-day horizon. Stop at the
+  // last day it does have rather than failing the whole pull; a gap earlier on is still an error.
+  const daily = (json && json.daily) || {};
+  const times = Array.isArray(daily.time) ? daily.time : [];
+  const temps = daily.temperature_2m_max || [];
+  const codes = daily.weather_code || daily.weathercode || [];
+  const has = (i) => temps[i] !== null && temps[i] !== undefined && codes[i] !== null && codes[i] !== undefined;
+  let lastGood = times.length - 1;
+  while (lastGood >= 0 && !has(lastGood)) lastGood--;
+  const firstWeekEnd = addDays(window.start, 6);
+  if (lastGood >= 0 && times[lastGood] < window.end && times[lastGood] >= firstWeekEnd) window.end = times[lastGood];
+  const weather = entriesFromOpenMeteo(json, window);
   return {
     source: `Open-Meteo forecast for ${LOCATION.name} (${LOCATION.latitude}, ${LOCATION.longitude})`,
     fetchedAt: new Date().toISOString(),
