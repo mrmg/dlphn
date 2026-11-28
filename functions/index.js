@@ -673,3 +673,5 @@ exports.deleteCharacter = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('internal', `Error deleting character: ${error.message}`);
   }
 });
+
+exports.adventState = require('./advent').adventState;

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent audio demo</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 20px 16px 40px; font: 16px/1.4 system-ui, sans-serif; background: #1b130d; color: #f3e6d2; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #c9a36b; margin: 26px 0 10px; }
+  p { margin: 0 0 12px; color: #c8b79f; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #6b4a2a; background: #3a2616; color: #f3e6d2; cursor: pointer; touch-action: manipulation; }
+  button:hover { background: #4b311c; }
+  button:active { transform: translateY(1px); }
+  button[aria-pressed="true"] { background: #b8772b; border-color: #e0a04c; color: #1b130d; }
+  label { display: grid; grid-template-columns: 70px 1fr 48px; align-items: center; gap: 10px; max-width: 420px; margin-bottom: 6px; }
+  output { font-variant-numeric: tabular-nums; color: #c9a36b; }
+  #status { margin-top: 18px; font-size: 13px; color: #9c8a73; }
+</style>
+</head>
+<body>
+<h1>Advent audio demo</h1>
+<p>Any button press unlocks audio (browsers need a tap first). Everything is synthesised live.</p>
+
+<h2>Controls</h2>
+<div class="row">
+  <button id="music" aria-pressed="true">Music on</button>
+  <button id="mute" aria-pressed="false">Mute</button>
+  <button id="all">Play every sound in turn</button>
+</div>
+
+<h2>Options for sound effects</h2>
+<label>volume <input id="volume" type="range" min="0" max="2" step="0.05" value="1"><output></output></label>
+<label>pan <input id="pan" type="range" min="-1" max="1" step="0.05" value="0"><output></output></label>
+<label>pitch <input id="pitch" type="range" min="0.5" max="2" step="0.05" value="1"><output></output></label>
+
+<h2>Sound effects</h2>
+<div class="row" id="sfx"></div>
+
+<h2>Songs</h2>
+<div class="row" id="songs"></div>
+
+<div id="status"></div>
+
+<script type="module">
+  import { createAudio, SFX_NAMES, SONGS } from './src/audio.js';
+
+  const audio = createAudio();
+  const $ = (id) => document.getElementById(id);
+  const opts = () => ({ volume: +$('volume').value, pan: +$('pan').value, pitch: +$('pitch').value });
+  const status = () => { $('status').textContent = `context: ${audio.state} | music: ${audio.musicOn ? 'on' : 'off'} | muted: ${audio.muted}`; };
+
+  for (const name of SFX_NAMES) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.addEventListener('click', () => { audio.unlock(); audio.sfx(name, opts()); status(); });
+    $('sfx').append(b);
+  }
+  for (const song of SONGS) {
+    const b = document.createElement('button');
+    b.textContent = song.title;
+    b.addEventListener('click', () => { audio.unlock(); audio.setMusicOn(true); sync(); audio.playSong(song.id); status(); });
+    $('songs').append(b);
+  }
+
+  for (const id of ['volume', 'pan', 'pitch']) {
+    const input = $(id), out = input.parentElement.querySelector('output');
+    const show = () => { out.textContent = (+input.value).toFixed(2); };
+    input.addEventListener('input', show);
+    show();
+  }
+
+  function sync() {
+    $('music').setAttribute('aria-pressed', String(audio.musicOn));
+    $('music').textContent = audio.musicOn ? 'Music on' : 'Music off';
+    $('mute').setAttribute('aria-pressed', String(audio.muted));
+  }
+  $('music').addEventListener('click', () => { audio.unlock(); audio.setMusicOn(!audio.musicOn); sync(); status(); });
+  $('mute').addEventListener('click', () => { audio.unlock(); audio.setMuted(!audio.muted); sync(); status(); });
+  $('all').addEventListener('click', () => {
+    audio.unlock();
+    SFX_NAMES.forEach((name, i) => audio.sfx(name, { ...opts(), delay: i * 3 }));
+    status();
+  });
+
+  sync();
+  status();
+  setInterval(status, 1000);
+</script>
+</body>
+</html>

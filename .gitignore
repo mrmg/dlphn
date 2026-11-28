@@ -67,3 +67,14 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Advent calendar source content (plaintext media; never commit)
+advent/content/
+advent/.certs/
+advent/dev-vault/
+
+# Advent working files: progress screenshots and full-size art sources stay local
+advent/progress/
+advent/art-src/**/*.png
+advent/art-src/**/*.jpg
+advent/art-src/**/*.webp

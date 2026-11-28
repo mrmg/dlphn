@@ -1,5 +1,13 @@
 import { defineConfig } from 'vite';
 import { writeContentFeed } from './scripts/build-content-feed.mjs';
+import { adventDevApi } from './advent/dev-api.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+
+// Optional HTTPS for the dev server (ADVENT_HTTPS=1). The advent vault needs WebCrypto, which
+// browsers only allow on https or localhost, so viewing over the tailnet needs a certificate.
+const devHttps = process.env.ADVENT_HTTPS && existsSync('advent/.certs/dev.pem')
+  ? { cert: readFileSync('advent/.certs/dev.pem'), key: readFileSync('advent/.certs/dev-key.pem') }
+  : undefined;
 
 // Clean URLs for the top-level pages, matching the Firebase rewrites. Used by dev and preview.
 const CLEAN_URLS = {
@@ -8,7 +16,8 @@ const CLEAN_URLS = {
   '/ideas': '/ideas.html',
   '/horrid': '/horrid/horrid.html',
   '/card': '/card/index.html',
-  '/paintball': '/paintball/index.html'
+  '/paintball': '/paintball/index.html',
+  '/advent': '/advent/index.html'
 };
 
 function cleanUrls(req, res, next) {
@@ -57,6 +66,7 @@ function cleanUrls(req, res, next) {
 
 export default defineConfig({
   plugins: [
+    adventDevApi(),
     {
       name: 'clean-urls',
       configureServer(server) { server.middlewares.use(cleanUrls); },
@@ -90,7 +100,8 @@ export default defineConfig({
         'horrid-admin': 'horrid/admin.html',
         'kids-vs-parents': 'kids-vs-parents/index.html',
         'half-term-fighter': 'half-term-fighter/index.html',
-        paintball: 'paintball/index.html'
+        paintball: 'paintball/index.html',
+        advent: 'advent/index.html'
       },
       output: {
         manualChunks: {
@@ -101,6 +112,7 @@ export default defineConfig({
     }
   },
   server: {
+    https: devHttps,
     port: 3000,
     open: '/',
     middlewareMode: false,

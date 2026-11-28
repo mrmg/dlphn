@@ -1,0 +1,41 @@
+[
+  {
+    "id": "music-01",
+    "title": "Adeste Fideles Waltz",
+    "artist": "Kevin MacLeod",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100021",
+    "seconds": 133.7,
+    "files": {
+      "m4a": "/advent/audio/music-01.m4a",
+      "ogg": "/advent/audio/music-01.ogg"
+    }
+  },
+  {
+    "id": "music-02",
+    "title": "Dance of the Sugar Plum Fairies",
+    "artist": "Kevin MacLeod",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100270",
+    "seconds": 102.8,
+    "files": {
+      "m4a": "/advent/audio/music-02.m4a",
+      "ogg": "/advent/audio/music-02.ogg"
+    }
+  },
+  {
+    "id": "music-03",
+    "title": "We Wish You a Merry Christmas",
+    "artist": "Kevin MacLeod",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100369",
+    "seconds": 129.3,
+    "files": {
+      "m4a": "/advent/audio/music-03.m4a",
+      "ogg": "/advent/audio/music-03.ogg"
+    }
+  }
+]

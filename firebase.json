@@ -83,6 +83,10 @@
         "destination": "/half-term-fighter/index.html"
       },
       {
+        "source": "/advent",
+        "destination": "/advent/index.html"
+      },
+      {
         "source": "/paintball",
         "destination": "/paintball/index.html"
       },
@@ -128,6 +132,21 @@
             "key": "Cache-Control",
             "value": "public, max-age=300"
           }
+        ]
+      },
+      {
+        "source": "/advent{,/**}",
+        "headers": [
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" }
+        ]
+      },
+      {
+        "source": "/advent/vault/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "private, max-age=3600" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
         ]
       },
       {

@@ -11,6 +11,7 @@
     "test:theme-quiz": "node --test tests/theme-quiz/*.test.js",
     "test:hurdles": "node --test tests/hurdles/*.test.js",
     "test:paintball": "node --test tests/paintball/*.test.js",
+    "test:advent": "node --test tests/advent/*.test.js",
     "qa:theme-quiz": "node scripts/qa-theme-quiz.mjs",
     "weather:pull": "node scripts/pull-weather.mjs",
     "weather:publish": "node scripts/publish-weather.mjs"
@@ -19,7 +20,8 @@
     "canvas-confetti": "^1.9.4",
     "firebase": "^10.8.0",
     "firebase-functions": "^6.3.2",
-    "phaser": "^3.70.0"
+    "phaser": "^3.70.0",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
