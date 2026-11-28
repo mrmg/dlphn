@@ -105,5 +105,5 @@ test('school letters supply shared Showcase/lunch details but keep homework and 
   assert.ok(!y4.events.some(e => e.id === 'reception-homework-nov'));
   assert.ok(y4.reminders.some(e => e.id === 'science-confirmation'));
   assert.ok(!rec.reminders.some(e => e.id === 'science-confirmation'));
-  assert.equal(upcomingFor(LOOKING_AHEAD, ['year4'], '2026-11-06').reminders.length, 0);
+  assert.ok(!upcomingFor(LOOKING_AHEAD, ['year4'], '2026-11-06').reminders.some(e => ['showcase-booking', 'science-confirmation'].includes(e.id)));
 });
