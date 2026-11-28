@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-08T13:12:38.223Z",
+  "generatedAt": "2026-11-28T15:34:12.936Z",
   "site": "https://dlphn.app",
   "endpoints": {
     "feed": "/content-feed.json",
     "weather": "/data.json"
   },
   "liveWeekMonday": "2026-11-09",
-  "displayWeekMonday": "2026-11-09",
+  "displayWeekMonday": "2026-11-30",
   "browseRange": {
     "first": "2026-05-11",
     "last": "2027-07-05"
@@ -19,7 +19,7 @@
     "knownTo": "2027-09-05",
     "eventsKnownTo": "2026-12-15"
   },
-  "nextTeachingMonday": "2026-11-16",
+  "nextTeachingMonday": "2026-12-07",
   "weeklyQuiz": {
     "enabled": false,
     "weekId": "2026-09-14",
@@ -40,77 +40,75 @@
     },
     "2026-11-09": {
       "type": "fireworks"
+    },
+    "2026-11-16": {
+      "type": "poster"
     }
   },
   "weather": [
     {
-      "date": "2026-11-09",
-      "temp": 10,
+      "date": "2026-11-30",
+      "temp": 13,
+      "condition": "Drizzle"
+    },
+    {
+      "date": "2026-12-01",
+      "temp": 14,
+      "condition": "Drizzle"
+    },
+    {
+      "date": "2026-12-02",
+      "temp": 14,
+      "condition": "Drizzle"
+    },
+    {
+      "date": "2026-12-03",
+      "temp": 7,
+      "condition": "Clear"
+    },
+    {
+      "date": "2026-12-04",
+      "temp": 3,
       "condition": "Fog"
     },
     {
-      "date": "2026-11-10",
-      "temp": 9,
+      "date": "2026-12-05",
+      "temp": 6,
+      "condition": "Fog"
+    },
+    {
+      "date": "2026-12-06",
+      "temp": 7,
+      "condition": "Fog"
+    },
+    {
+      "date": "2026-12-07",
+      "temp": 8,
       "condition": "Drizzle"
     },
     {
-      "date": "2026-11-11",
-      "temp": 10,
-      "condition": "Drizzle"
-    },
-    {
-      "date": "2026-11-12",
-      "temp": 10,
-      "condition": "Overcast"
-    },
-    {
-      "date": "2026-11-13",
+      "date": "2026-12-08",
       "temp": 8,
       "condition": "Overcast"
     },
     {
-      "date": "2026-11-14",
+      "date": "2026-12-09",
       "temp": 9,
       "condition": "Overcast"
     },
     {
-      "date": "2026-11-15",
-      "temp": 12,
-      "condition": "Drizzle"
-    },
-    {
-      "date": "2026-11-16",
-      "temp": 12,
-      "condition": "Light rain showers"
-    },
-    {
-      "date": "2026-11-17",
-      "temp": 10,
-      "condition": "Clear"
-    },
-    {
-      "date": "2026-11-18",
-      "temp": 11,
-      "condition": "Drizzle"
-    },
-    {
-      "date": "2026-11-19",
-      "temp": 11,
-      "condition": "Drizzle"
-    },
-    {
-      "date": "2026-11-20",
-      "temp": 9,
-      "condition": "Drizzle"
-    },
-    {
-      "date": "2026-11-21",
-      "temp": 9,
+      "date": "2026-12-10",
+      "temp": 8,
       "condition": "Overcast"
     },
     {
-      "date": "2026-11-22",
+      "date": "2026-12-11",
       "temp": 10,
+      "condition": "Drizzle"
+    },
+    {
+      "date": "2026-12-12",
+      "temp": 8,
       "condition": "Drizzle"
     }
   ],
@@ -266,6 +264,48 @@
         "source": "School fixtures (football replaces hockey this Friday only)"
       },
       {
+        "id": "odd-socks-nov",
+        "date": "2026-11-16",
+        "title": "Wear odd socks",
+        "note": "Support Anti-Bullying Week.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
+        "id": "reception-homework-nov-19",
+        "date": "2026-11-19",
+        "title": "Reception homework due",
+        "note": "Practise green and red (tricky) words from the Reception workshop pack. Say and write sounds s, a, t, p, i, n, m, d, g, o, c, k, ck, e, u, r, h, b, f, ff, l, ll, and tricky words to, the, I, go, no. Read the homework-folder books daily; tick each completed title and add a brief comment. Complete number formation 1–10 and the cutting activity, checking scissor grip. Practise Christmas show lines.",
+        "views": [
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
+        "id": "unicef-coffee-nov",
+        "date": "2026-11-20",
+        "title": "UNICEF coffee morning, 8am",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
+        "id": "wear-blue-nov",
+        "date": "2026-11-20",
+        "title": "Wear blue for World Children’s Day",
+        "note": "Support UNICEF World Children’s Day.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
         "id": "hockey-nov",
         "date": "2026-11-27",
         "title": "U9 girls hockey fixtures",
@@ -274,6 +314,50 @@
           "year4"
         ],
         "source": "School fixtures + Mark kit update"
+      },
+      {
+        "id": "giving-tree-due",
+        "date": "2026-11-30",
+        "title": "Giving Tree presents due",
+        "note": "Last day to return a Dolphin Giving Tree present for First Days Children’s Charity. Bring it to school unwrapped, with the gift tag attached.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
+      },
+      {
+        "id": "fair-tombola-due",
+        "date": "2026-11-30",
+        "title": "Christmas Fair tombola donations due",
+        "note": "Toys, games and puzzles, gifts, toiletries or homeware for the tombola stall. Items must be unopened and unused. Bring them to the School Office by Monday 30 November.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
+      },
+      {
+        "id": "enrichment-fair",
+        "date": "2026-11-30",
+        "title": "Enrichment Fair, 14:30",
+        "note": "Listed in the newsletter without a year group or any other detail.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
+      },
+      {
+        "id": "foodbank-due",
+        "date": "2026-12-01",
+        "title": "Food bank donations due",
+        "note": "Last day for Wokingham Foodbank Reverse Advent Calendar donations at school. Year 9 take the collection to the Foodbank in early December.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
       },
       {
         "id": "norden",
@@ -306,40 +390,143 @@
         "source": "School calendar"
       },
       {
+        "id": "early-years-party",
+        "date": "2026-12-09",
+        "title": "Early Years Christmas party",
+        "views": [
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
         "id": "charities",
         "date": "2026-12-10",
         "title": "Christmas Charities Fair",
-        "note": "School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
+        "note": "Bring up to £10 in coins. School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
         "views": [
           "year4",
           "reception"
         ],
-        "source": "School calendar + parent update"
+        "source": "School calendar + parent updates"
+      },
+      {
+        "id": "carol-concert",
+        "date": "2026-12-08",
+        "title": "Dolphin Carol Concert",
+        "note": "Tuesday 8 December, Main School Hall, with the Windsor and Maidenhead Symphony Orchestra. Refreshments from 18:30; concert 19:00–20:00, with more refreshments halfway through. Book free tickets in advance; the booking password is in the school letter. Children stay seated with their families throughout. The school calendar still lists Thursday 10 December; the letter and the parent update both say Tuesday 8.",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Carol Concert letter + parent update (15 Nov)",
+        "links": [
+          {
+            "label": "Free concert tickets",
+            "href": "https://www.ticketsource.com/dolphin-school/t-kdzavla"
+          }
+        ]
       },
       {
         "id": "christmas-fair",
         "date": "2026-12-11",
         "title": "Christmas Fair",
-        "note": "15:00–17:30.",
+        "note": "15:00–17:30. Tombola donations go to the School Office by Monday 30 November.",
         "views": [
           "year4",
           "reception"
         ],
-        "source": "School calendar"
+        "source": "School calendar + newsletter (27 Nov)"
       },
       {
         "id": "term-end",
         "date": "2026-12-15",
         "title": "Last day of term",
-        "note": "Full school day; normal collection times.",
+        "note": "Full school day. Collection: Early Years 15:00, Years 1–2 15:10, Years 3–5 15:30, Years 6–9 15:45; older siblings may be collected with a younger one at the earlier time. No clubs and no After School Care; children can be supervised until 17:30 if needed.",
         "views": [
           "year4",
           "reception"
         ],
-        "source": "School calendar"
+        "source": "School calendar + newsletter (27 Nov)"
       }
     ],
     "reminders": [
+      {
+        "id": "reception-forest-kit-nov",
+        "title": "Friday Forest School kit",
+        "note": "For Friday 20 November, bring a labelled bag containing waterproof trousers and jacket, gloves and a hat.",
+        "expires": "2026-11-20",
+        "views": [
+          "reception"
+        ],
+        "source": "Parent update (15 Nov)"
+      },
+      {
+        "id": "christmas-gifts",
+        "title": "Dolphin Charity Christmas tree",
+        "note": "Giving Tree for First Days Children’s Charity. Take a gift tag from the tree in the office or from the online list (details via the Clippers’ WhatsApp channels). Return the present unwrapped, with the tag attached, by Monday 30 November.",
+        "expires": "2026-11-30",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Parent update (15 Nov) + newsletter (27 Nov)"
+      },
+      {
+        "id": "fair-tombola",
+        "title": "Christmas Fair tombola donations",
+        "note": "Toys, games and puzzles, gifts, toiletries or homeware, unopened and unused, to the School Office by Monday 30 November.",
+        "expires": "2026-11-30",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
+      },
+      {
+        "id": "foodbank-advent",
+        "title": "Reverse Advent Calendar for the food bank",
+        "note": "Wokingham Foodbank donations are accepted at school until Tuesday 1 December. Suggested items include Christmas pudding, mince pies, tinned meals, tinned fruit, pasta sauce, long-life juice, biscuits, toiletries and cleaning products.",
+        "expires": "2026-12-01",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "School newsletter (27 Nov)"
+      },
+      {
+        "id": "carol-tickets",
+        "title": "Book Carol Concert tickets",
+        "note": "Tickets are free but must be booked for Tuesday 8 December. The booking password is in the school letter.",
+        "expires": "2026-12-08",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Carol Concert letter",
+        "links": [
+          {
+            "label": "Free concert tickets",
+            "href": "https://www.ticketsource.com/dolphin-school/t-kdzavla"
+          }
+        ]
+      },
+      {
+        "id": "woodley-festival",
+        "title": "Woodley Festival entries open",
+        "note": "Optional. Woodley Festival of Music and Arts runs over three weekends in March 2027: choral and instrumental 6–7 March; piano, vocal, speech and drama across 12–14 and 19–21 March. Families enter online; book quickly, and speak to John Collins with questions.",
+        "expires": "2026-12-15",
+        "views": [
+          "year4",
+          "reception"
+        ],
+        "source": "Woodley Festival letter",
+        "links": [
+          {
+            "label": "Woodley Festival website",
+            "href": "https://woodleyfestival.org.uk/wp/2018/"
+          }
+        ]
+      },
       {
         "id": "food-bank",
         "title": "Food-bank donations",
@@ -514,7 +701,7 @@
         {
           "label": "Forest School",
           "cls": "chip-forest",
-          "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet)."
+          "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov)."
         }
       ]
     },
@@ -543,7 +730,7 @@
         {
           "label": "Forest School",
           "cls": "chip-forest",
-          "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet)."
+          "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov)."
         }
       ]
     }
@@ -582,6 +769,30 @@
   ],
   "posterArchive": {
     "year4": [
+      {
+        "src": "/thisweek/image_2026-11-30.jpg",
+        "week": "Week B, advent",
+        "dates": "30 Nov-6 Dec 2026",
+        "monday": "2026-11-30"
+      },
+      {
+        "src": "/thisweek/image_2026-11-23.jpg",
+        "week": "Week A",
+        "dates": "23-29 Nov 2026",
+        "monday": "2026-11-23"
+      },
+      {
+        "src": "/thisweek/image_2026-11-16.jpg?v=3",
+        "week": "Week B",
+        "dates": "16-22 Nov 2026",
+        "monday": "2026-11-16"
+      },
+      {
+        "src": "/thisweek/image_2026-11-16_v1.jpg",
+        "week": "Week B, original illustration",
+        "dates": "16-22 Nov 2026",
+        "monday": "2026-11-16"
+      },
       {
         "src": "/thisweek/image_2026-11-09.jpg",
         "week": "Week A, fireworks",
@@ -686,6 +897,24 @@
       }
     ],
     "reception": [
+      {
+        "src": "/thisweek/image_2026-11-30.jpg",
+        "week": "Week B, advent",
+        "dates": "30 Nov-6 Dec 2026",
+        "monday": "2026-11-30"
+      },
+      {
+        "src": "/thisweek/image_2026-11-23-reception.jpg",
+        "week": "Week A",
+        "dates": "23-29 Nov 2026",
+        "monday": "2026-11-23"
+      },
+      {
+        "src": "/thisweek/image_2026-11-16-reception.jpg?v=1",
+        "week": "Week B",
+        "dates": "16-22 Nov 2026",
+        "monday": "2026-11-16"
+      },
       {
         "src": "/thisweek/image_2026-11-09.jpg",
         "week": "Week A, fireworks",
@@ -984,8 +1213,8 @@
             "name": "Mon",
             "date": 9,
             "month": "Nov",
-            "weather": "🌫",
-            "temp": "10°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1007,8 +1236,8 @@
             "name": "Tue",
             "date": 10,
             "month": "Nov",
-            "weather": "🌦",
-            "temp": "9°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1019,8 +1248,8 @@
             "name": "Wed",
             "date": 11,
             "month": "Nov",
-            "weather": "🌦",
-            "temp": "10°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1031,8 +1260,8 @@
             "name": "Thu",
             "date": 12,
             "month": "Nov",
-            "weather": "☁️",
-            "temp": "10°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": false,
             "closed": null,
@@ -1049,15 +1278,15 @@
             "name": "Fri",
             "date": 13,
             "month": "Nov",
-            "weather": "☁️",
-            "temp": "8°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": false,
             "closed": null,
             "activities": [
               {
                 "label": "Forest School",
-                "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                 "cls": "chip-forest"
               }
             ]
@@ -1067,8 +1296,8 @@
             "name": "Sat",
             "date": 14,
             "month": "Nov",
-            "weather": "☁️",
-            "temp": "9°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
@@ -1079,8 +1308,8 @@
             "name": "Sun",
             "date": 15,
             "month": "Nov",
-            "weather": "🌦",
-            "temp": "12°",
+            "weather": null,
+            "temp": null,
             "isToday": false,
             "isWeekend": true,
             "closed": "Weekend",
@@ -1317,7 +1546,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -1576,7 +1805,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -1808,7 +2037,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -2067,7 +2296,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -2326,7 +2555,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -2585,7 +2814,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -2844,7 +3073,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -3103,7 +3332,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -3362,7 +3591,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -3621,7 +3850,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -3880,7 +4109,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -4139,7 +4368,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -4398,7 +4627,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -4657,7 +4886,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -4916,7 +5145,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -5175,7 +5404,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -5395,7 +5624,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -5654,7 +5883,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -5913,7 +6142,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -6172,7 +6401,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -6431,7 +6660,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -6690,7 +6919,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -6970,7 +7199,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 },
                 {
@@ -7622,7 +7851,7 @@
               "month": "Nov",
               "weather": "🌦",
               "temp": "9°",
-              "isToday": true,
+              "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7731,7 +7960,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 },
                 {
@@ -7760,7 +7989,7 @@
               "month": "Nov",
               "weather": null,
               "temp": null,
-              "isToday": true,
+              "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -7774,7 +8003,7 @@
       "source": "published",
       "termDatesKnown": true,
       "isLiveWeek": true,
-      "isPast": false,
+      "isPast": true,
       "isFuture": false,
       "weekLabel": "A",
       "dateRange": "9-15 November 2026",
@@ -7932,8 +8161,8 @@
               "name": "Mon",
               "date": 9,
               "month": "Nov",
-              "weather": "🌫",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -7955,8 +8184,8 @@
               "name": "Tue",
               "date": 10,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -7967,8 +8196,8 @@
               "name": "Wed",
               "date": 11,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -7979,8 +8208,8 @@
               "name": "Thu",
               "date": 12,
               "month": "Nov",
-              "weather": "☁️",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -7997,15 +8226,15 @@
               "name": "Fri",
               "date": 13,
               "month": "Nov",
-              "weather": "☁️",
-              "temp": "8°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -8015,8 +8244,8 @@
               "name": "Sat",
               "date": 14,
               "month": "Nov",
-              "weather": "☁️",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8027,8 +8256,8 @@
               "name": "Sun",
               "date": 15,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "12°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8043,14 +8272,14 @@
       "source": "planned",
       "termDatesKnown": true,
       "isLiveWeek": false,
-      "isPast": false,
-      "isFuture": true,
+      "isPast": true,
+      "isFuture": false,
       "weekLabel": "B",
       "dateRange": "16-22 November 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
-        "year4": null,
-        "reception": null
+        "year4": "/thisweek/image_2026-11-16.jpg?v=3",
+        "reception": "/thisweek/image_2026-11-16-reception.jpg?v=1"
       },
       "computed": {
         "year4": {
@@ -8061,8 +8290,8 @@
               "name": "Mon",
               "date": 16,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "12°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8081,6 +8310,11 @@
                   "label": "Reading book",
                   "info": "",
                   "cls": "chip-school"
+                },
+                {
+                  "label": "Wear odd socks",
+                  "info": "Support Anti-Bullying Week.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8089,8 +8323,8 @@
               "name": "Tue",
               "date": 17,
               "month": "Nov",
-              "weather": "☀️",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8107,8 +8341,8 @@
               "name": "Wed",
               "date": 18,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "11°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8125,8 +8359,8 @@
               "name": "Thu",
               "date": 19,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "11°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8143,8 +8377,8 @@
               "name": "Fri",
               "date": 20,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8153,6 +8387,16 @@
                   "label": "Hockey - PE Kit",
                   "info": "Bring PE kit, gum shield, hockey stick, shin pads and boots.",
                   "cls": "chip-kit"
+                },
+                {
+                  "label": "UNICEF coffee morning, 8am",
+                  "info": "",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Wear blue for World Children’s Day",
+                  "info": "Support UNICEF World Children’s Day.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8161,8 +8405,8 @@
               "name": "Sat",
               "date": 21,
               "month": "Nov",
-              "weather": "☁️",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8173,8 +8417,8 @@
               "name": "Sun",
               "date": 22,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8191,8 +8435,8 @@
               "name": "Mon",
               "date": 16,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "12°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8206,6 +8450,11 @@
                   "label": "Dance",
                   "info": "",
                   "cls": "chip-music"
+                },
+                {
+                  "label": "Wear odd socks",
+                  "info": "Support Anti-Bullying Week.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8214,8 +8463,8 @@
               "name": "Tue",
               "date": 17,
               "month": "Nov",
-              "weather": "☀️",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8226,8 +8475,8 @@
               "name": "Wed",
               "date": 18,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "11°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8238,8 +8487,8 @@
               "name": "Thu",
               "date": 19,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "11°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8248,6 +8497,11 @@
                   "label": "PE",
                   "info": "No PE kit needed in any form.",
                   "cls": "chip-pe"
+                },
+                {
+                  "label": "Reception homework due",
+                  "info": "Practise green and red (tricky) words from the Reception workshop pack. Say and write sounds s, a, t, p, i, n, m, d, g, o, c, k, ck, e, u, r, h, b, f, ff, l, ll, and tricky words to, the, I, go, no. Read the homework-folder books daily; tick each completed title and add a brief comment. Complete number formation 1–10 and the cutting activity, checking scissor grip. Practise Christmas show lines.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8256,16 +8510,26 @@
               "name": "Fri",
               "date": 20,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": false,
               "closed": null,
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
+                },
+                {
+                  "label": "UNICEF coffee morning, 8am",
+                  "info": "",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Wear blue for World Children’s Day",
+                  "info": "Support UNICEF World Children’s Day.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8274,8 +8538,8 @@
               "name": "Sat",
               "date": 21,
               "month": "Nov",
-              "weather": "☁️",
-              "temp": "9°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8286,8 +8550,8 @@
               "name": "Sun",
               "date": 22,
               "month": "Nov",
-              "weather": "🌦",
-              "temp": "10°",
+              "weather": null,
+              "temp": null,
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8302,14 +8566,14 @@
       "source": "planned",
       "termDatesKnown": true,
       "isLiveWeek": false,
-      "isPast": false,
-      "isFuture": true,
+      "isPast": true,
+      "isFuture": false,
       "weekLabel": "A",
       "dateRange": "23-29 November 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
-        "year4": null,
-        "reception": null
+        "year4": "/thisweek/image_2026-11-23.jpg",
+        "reception": "/thisweek/image_2026-11-23-reception.jpg"
       },
       "computed": {
         "year4": {
@@ -8427,7 +8691,7 @@
               "month": "Nov",
               "weather": null,
               "temp": null,
-              "isToday": false,
+              "isToday": true,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -8528,7 +8792,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -8540,7 +8804,7 @@
               "month": "Nov",
               "weather": null,
               "temp": null,
-              "isToday": false,
+              "isToday": true,
               "isWeekend": true,
               "closed": "Weekend",
               "activities": []
@@ -8567,13 +8831,13 @@
       "termDatesKnown": true,
       "isLiveWeek": false,
       "isPast": false,
-      "isFuture": true,
+      "isFuture": false,
       "weekLabel": "B",
       "dateRange": "30 Nov-6 Dec 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
-        "year4": null,
-        "reception": null
+        "year4": "/thisweek/image_2026-11-30.jpg",
+        "reception": "/thisweek/image_2026-11-30.jpg"
       },
       "computed": {
         "year4": {
@@ -8584,8 +8848,8 @@
               "name": "Mon",
               "date": 30,
               "month": "Nov",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "13°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8604,6 +8868,21 @@
                   "label": "Reading book",
                   "info": "",
                   "cls": "chip-school"
+                },
+                {
+                  "label": "Giving Tree presents due",
+                  "info": "Last day to return a Dolphin Giving Tree present for First Days Children’s Charity. Bring it to school unwrapped, with the gift tag attached.",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Christmas Fair tombola donations due",
+                  "info": "Toys, games and puzzles, gifts, toiletries or homeware for the tombola stall. Items must be unopened and unused. Bring them to the School Office by Monday 30 November.",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Enrichment Fair, 14:30",
+                  "info": "Listed in the newsletter without a year group or any other detail.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8612,8 +8891,8 @@
               "name": "Tue",
               "date": 1,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "14°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8621,6 +8900,11 @@
                 {
                   "label": "Reading book",
                   "info": "",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Food bank donations due",
+                  "info": "Last day for Wokingham Foodbank Reverse Advent Calendar donations at school. Year 9 take the collection to the Foodbank in early December.",
                   "cls": "chip-school"
                 }
               ]
@@ -8630,8 +8914,8 @@
               "name": "Wed",
               "date": 2,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "14°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8648,8 +8932,8 @@
               "name": "Thu",
               "date": 3,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☀️",
+              "temp": "7°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8666,8 +8950,8 @@
               "name": "Fri",
               "date": 4,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "3°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8689,8 +8973,8 @@
               "name": "Sat",
               "date": 5,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "6°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8701,8 +8985,8 @@
               "name": "Sun",
               "date": 6,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "7°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8719,8 +9003,8 @@
               "name": "Mon",
               "date": 30,
               "month": "Nov",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "13°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8734,6 +9018,21 @@
                   "label": "Dance",
                   "info": "",
                   "cls": "chip-music"
+                },
+                {
+                  "label": "Giving Tree presents due",
+                  "info": "Last day to return a Dolphin Giving Tree present for First Days Children’s Charity. Bring it to school unwrapped, with the gift tag attached.",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Christmas Fair tombola donations due",
+                  "info": "Toys, games and puzzles, gifts, toiletries or homeware for the tombola stall. Items must be unopened and unused. Bring them to the School Office by Monday 30 November.",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Enrichment Fair, 14:30",
+                  "info": "Listed in the newsletter without a year group or any other detail.",
+                  "cls": "chip-school"
                 }
               ]
             },
@@ -8742,20 +9041,26 @@
               "name": "Tue",
               "date": 1,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "14°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
-              "activities": []
+              "activities": [
+                {
+                  "label": "Food bank donations due",
+                  "info": "Last day for Wokingham Foodbank Reverse Advent Calendar donations at school. Year 9 take the collection to the Foodbank in early December.",
+                  "cls": "chip-school"
+                }
+              ]
             },
             {
               "isoDate": "2026-12-02",
               "name": "Wed",
               "date": 2,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "14°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8766,8 +9071,8 @@
               "name": "Thu",
               "date": 3,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☀️",
+              "temp": "7°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8784,15 +9089,15 @@
               "name": "Fri",
               "date": 4,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "3°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 },
                 {
@@ -8807,8 +9112,8 @@
               "name": "Sat",
               "date": 5,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "6°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8819,8 +9124,8 @@
               "name": "Sun",
               "date": 6,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌫",
+              "temp": "7°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8839,7 +9144,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "7-13 December 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -8853,8 +9158,8 @@
               "name": "Mon",
               "date": 7,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8881,8 +9186,8 @@
               "name": "Tue",
               "date": 8,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8890,6 +9195,11 @@
                 {
                   "label": "Reading book",
                   "info": "",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Dolphin Carol Concert",
+                  "info": "Tuesday 8 December, Main School Hall, with the Windsor and Maidenhead Symphony Orchestra. Refreshments from 18:30; concert 19:00–20:00, with more refreshments halfway through. Book free tickets in advance; the booking password is in the school letter. Children stay seated with their families throughout. The school calendar still lists Thursday 10 December; the letter and the parent update both say Tuesday 8.",
                   "cls": "chip-school"
                 }
               ]
@@ -8899,8 +9209,8 @@
               "name": "Wed",
               "date": 9,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "9°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8917,8 +9227,8 @@
               "name": "Thu",
               "date": 10,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8930,7 +9240,7 @@
                 },
                 {
                   "label": "Christmas Charities Fair",
-                  "info": "School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
+                  "info": "Bring up to £10 in coins. School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
                   "cls": "chip-school"
                 }
               ]
@@ -8940,8 +9250,8 @@
               "name": "Fri",
               "date": 11,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "10°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -8953,7 +9263,7 @@
                 },
                 {
                   "label": "Christmas Fair",
-                  "info": "15:00–17:30.",
+                  "info": "15:00–17:30. Tombola donations go to the School Office by Monday 30 November.",
                   "cls": "chip-school"
                 }
               ]
@@ -8963,8 +9273,8 @@
               "name": "Sat",
               "date": 12,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -8993,8 +9303,8 @@
               "name": "Mon",
               "date": 7,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -9016,8 +9326,8 @@
               "name": "Tue",
               "date": 8,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -9025,6 +9335,11 @@
                 {
                   "label": "Pre-Prep Christmas Show",
                   "info": "14:00, Hall.",
+                  "cls": "chip-school"
+                },
+                {
+                  "label": "Dolphin Carol Concert",
+                  "info": "Tuesday 8 December, Main School Hall, with the Windsor and Maidenhead Symphony Orchestra. Refreshments from 18:30; concert 19:00–20:00, with more refreshments halfway through. Book free tickets in advance; the booking password is in the school letter. Children stay seated with their families throughout. The school calendar still lists Thursday 10 December; the letter and the parent update both say Tuesday 8.",
                   "cls": "chip-school"
                 }
               ]
@@ -9034,20 +9349,26 @@
               "name": "Wed",
               "date": 9,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "9°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
-              "activities": []
+              "activities": [
+                {
+                  "label": "Early Years Christmas party",
+                  "info": "",
+                  "cls": "chip-school"
+                }
+              ]
             },
             {
               "isoDate": "2026-12-10",
               "name": "Thu",
               "date": 10,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "☁️",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
@@ -9059,7 +9380,7 @@
                 },
                 {
                   "label": "Christmas Charities Fair",
-                  "info": "School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
+                  "info": "Bring up to £10 in coins. School calendar: 13:30–15:30. Parent update lists 15:00; check the latest school notice for attendance details.",
                   "cls": "chip-school"
                 }
               ]
@@ -9069,20 +9390,20 @@
               "name": "Fri",
               "date": 11,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "10°",
               "isToday": false,
               "isWeekend": false,
               "closed": null,
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 },
                 {
                   "label": "Christmas Fair",
-                  "info": "15:00–17:30.",
+                  "info": "15:00–17:30. Tombola donations go to the School Office by Monday 30 November.",
                   "cls": "chip-school"
                 }
               ]
@@ -9092,8 +9413,8 @@
               "name": "Sat",
               "date": 12,
               "month": "Dec",
-              "weather": null,
-              "temp": null,
+              "weather": "🌦",
+              "temp": "8°",
               "isToday": false,
               "isWeekend": true,
               "closed": "Weekend",
@@ -9124,7 +9445,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "14-20 December 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -9179,7 +9500,7 @@
                 },
                 {
                   "label": "Last day of term",
-                  "info": "Full school day; normal collection times.",
+                  "info": "Full school day. Collection: Early Years 15:00, Years 1–2 15:10, Years 3–5 15:30, Years 6–9 15:45; older siblings may be collected with a younger one at the earlier time. No clubs and no After School Care; children can be supervised until 17:30 if needed.",
                   "cls": "chip-school"
                 }
               ]
@@ -9286,7 +9607,7 @@
               "activities": [
                 {
                   "label": "Last day of term",
-                  "info": "Full school day; normal collection times.",
+                  "info": "Full school day. Collection: Early Years 15:00, Years 1–2 15:10, Years 3–5 15:30, Years 6–9 15:45; older siblings may be collected with a younger one at the earlier time. No clubs and no After School Care; children can be supervised until 17:30 if needed.",
                   "cls": "chip-school"
                 }
               ]
@@ -9364,7 +9685,7 @@
       "isFuture": true,
       "weekLabel": "Christmas Holidays",
       "dateRange": "21-27 December 2026",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -9560,7 +9881,7 @@
       "isFuture": true,
       "weekLabel": "Christmas Holidays",
       "dateRange": "28 Dec-3 Jan 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -9756,7 +10077,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "4-10 January 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -9957,7 +10278,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -9999,7 +10320,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "11-17 January 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -10216,7 +10537,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -10258,7 +10579,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "18-24 January 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -10475,7 +10796,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -10517,7 +10838,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "25-31 January 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -10734,7 +11055,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -10776,7 +11097,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "1-7 February 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -10993,7 +11314,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -11035,7 +11356,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "8-14 February 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -11252,7 +11573,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -11294,7 +11615,7 @@
       "isFuture": true,
       "weekLabel": "Half Term",
       "dateRange": "15-21 February 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -11490,7 +11811,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "22-28 February 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -11707,7 +12028,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -11749,7 +12070,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "1-7 March 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -11966,7 +12287,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -12008,7 +12329,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "8-14 March 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -12225,7 +12546,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -12267,7 +12588,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "15-21 March 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -12484,7 +12805,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -12526,7 +12847,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "22-28 March 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -12783,7 +13104,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "29 Mar-4 Apr 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -12979,7 +13300,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "5-11 April 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -13175,7 +13496,7 @@
       "isFuture": true,
       "weekLabel": "Easter Holidays",
       "dateRange": "12-18 April 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -13371,7 +13692,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "19-25 April 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -13598,7 +13919,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -13640,7 +13961,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "26 Apr-2 May 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -13857,7 +14178,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -13899,7 +14220,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "3-9 May 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -14089,7 +14410,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -14131,7 +14452,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "10-16 May 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -14348,7 +14669,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -14390,7 +14711,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "17-23 May 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -14607,7 +14928,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -14649,7 +14970,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "24-30 May 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -14866,7 +15187,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -14908,7 +15229,7 @@
       "isFuture": true,
       "weekLabel": "Half Term",
       "dateRange": "31 May-6 Jun 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -15104,7 +15425,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "7-13 June 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -15288,7 +15609,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -15330,7 +15651,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "14-20 June 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -15547,7 +15868,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -15589,7 +15910,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "21-27 June 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -15806,7 +16127,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -15848,7 +16169,7 @@
       "isFuture": true,
       "weekLabel": "A",
       "dateRange": "28 Jun-4 Jul 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -16065,7 +16386,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 }
               ]
@@ -16107,7 +16428,7 @@
       "isFuture": true,
       "weekLabel": "B",
       "dateRange": "5-11 July 2027",
-      "hero": "fireworks",
+      "hero": "poster",
       "posters": {
         "year4": null,
         "reception": null
@@ -16329,7 +16650,7 @@
               "activities": [
                 {
                   "label": "Forest School",
-                  "info": "Wellies and waterproofs — usual Forest School clothes (no official list yet).",
+                  "info": "Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).",
                   "cls": "chip-forest"
                 },
                 {

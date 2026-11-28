@@ -17,11 +17,11 @@
 <meta property="og:description" content="What's on this week at Dolphin School for Year 4 and Reception: kit days, school events, clubs and the weekly poster." />
 <meta property="og:image" content="https://dlphn.app/social-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-  <script type="module" crossorigin src="/assets/main-BaSDY77F.js"></script>
+  <script type="module" crossorigin src="/assets/main-E7g5iweg.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/site-L68HGBu2.js">
-  <link rel="stylesheet" crossorigin href="/assets/site-Bl6k1Wf2.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-D8atNLhK.css">
+  <link rel="modulepreload" crossorigin href="/assets/site-CvHDNfD6.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-blENQubA.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-D5X1RRuO.css">
 </head>
 <body class="week-page" data-year="year4">
 
@@ -49,6 +49,8 @@
 </header>
 
 <main class="poster" id="poster">
+  <div class="poster-bg" aria-hidden="true"></div>
+  <div class="zoom-wrap"><img id="zoomImg" alt="" decoding="async" /></div>
   <img id="archivePoster" class="archive-poster" alt="" hidden decoding="async" />
   <video id="weeklyVideo" class="weekly-video" playsinline preload="none" poster="/thisweek/video_2026-11-02-poster.jpg" aria-label="This week's STEM video">
     <source src="/thisweek/video_2026-11-02.mp4" type="video/mp4" />
@@ -62,6 +64,12 @@
   <div id="fireworksStage" class="fireworks-stage" hidden></div>
   <a href="/gallery" class="icon-btn poster-action" aria-label="Poster gallery"><span data-icon="images"></span></a>
 </main>
+
+<a class="advent-promo" href="/advent/" target="_blank" rel="noopener" aria-label="Open the Dolphin School Advent Calendar in a new window">
+  <span class="advent-promo-pic"><img src="/advent/promo.jpg" alt="" width="600" height="400" decoding="async" /><span class="advent-promo-play" aria-hidden="true"></span></span>
+  <span class="advent-promo-text"><strong>Advent Calendar</strong><span>The first door opens on 1 December. Take a peek!</span></span>
+  <span class="advent-promo-go" aria-hidden="true">Open</span>
+</a>
 
 <section class="ahead" id="lookingAhead" aria-label="Looking ahead"></section>
 <div class="strips" id="dayStrip"></div>
@@ -166,14 +174,14 @@ const RECEPTION_TIMETABLE = {
     tue: [],
     wed: [],
     thu: [{ label:'PE', cls:'chip-pe', info:'No PE kit needed in any form.' }],
-    fri: [{ label:'Forest School', cls:'chip-forest', info:'Wellies and waterproofs — usual Forest School clothes (no official list yet).' }]
+    fri: [{ label:'Forest School', cls:'chip-forest', info:'Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).' }]
   },
   B: {
     mon: [{ label:'PE', cls:'chip-pe', info:'No PE kit needed in any form.' }, { label:'Dance', cls:'chip-music' }],
     tue: [],
     wed: [],
     thu: [{ label:'PE', cls:'chip-pe', info:'No PE kit needed in any form.' }],
-    fri: [{ label:'Forest School', cls:'chip-forest', info:'Wellies and waterproofs — usual Forest School clothes (no official list yet).' }]
+    fri: [{ label:'Forest School', cls:'chip-forest', info:'Wellies and usual Forest School clothes. Bring a labelled bag containing waterproof trousers and jacket, gloves and a hat (Reception parent update, 15 Nov).' }]
   }
 };
 
@@ -212,11 +220,13 @@ const WEEKLY_QUIZ = {
 window.WEEKLY_QUIZ = WEEKLY_QUIZ;
 
 // ── Weekly hero: what fills the poster area, keyed by the Monday it starts ──
-// type 'video' plays the <video> above; 'fireworks' is the tap-to-launch display (shared by both year groups).
+// type 'video' plays the <video> above; 'fireworks' is the shared tap-to-launch display.
+// type 'poster' uses each year group's own dated entry in the poster archive.
 // Weeks after the newest entry keep it; earlier weeks without an entry show their gallery poster.
 const WEEKLY_HEROES = {
   '2026-11-02': { type:'video' },
-  '2026-11-09': { type:'fireworks' }
+  '2026-11-09': { type:'fireworks' },
+  '2026-11-16': { type:'poster' }
 };
 window.WEEKLY_HEROES = WEEKLY_HEROES;
 </script>
