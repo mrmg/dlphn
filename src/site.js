@@ -494,6 +494,7 @@ export function initZoom(poster) {
   let imgW = 0, imgH = 0, baseScale = 1, scale = 1, tx = 0, ty = 0;
   let lastDist = 0, panStart = null, lastTap = 0, gestured = false;
   let fitMode = 'auto';
+  let align = 'left';
 
   const flexX = () => (wrap.clientWidth - imgW) / 2;
   const flexY = () => (wrap.clientHeight - imgH) / 2;
@@ -522,8 +523,9 @@ export function initZoom(poster) {
     poster.classList.toggle('is-contain', useContain);
     scale = baseScale;
     clamp();
-    // Portrait screens crop the poster: start pinned to its left edge, dragging reveals the rest.
-    if (!useContain && imgW * scale > cw + 1) tx = -flexX();
+    // Portrait screens crop the poster: start pinned to its left edge (or centred, for dated
+    // artwork whose subject may be anywhere), dragging reveals the rest.
+    if (!useContain && align !== 'center' && imgW * scale > cw + 1) tx = -flexX();
     apply();
   }
 
@@ -563,6 +565,7 @@ export function initZoom(poster) {
   function setImage(src, alt, emptyText, options = {}) {
     if (options && (options.fit === 'contain' || options.fit === 'auto')) fitMode = options.fit;
     else if (options && options.fit == null) fitMode = 'auto';
+    align = options && options.align === 'center' ? 'center' : 'left';
     if (!src) {
       img.removeAttribute('src');
       showEmpty(emptyText || 'No poster yet.');
@@ -737,15 +740,11 @@ function syncBrowseHero(view, browseMonday, publishedMonday, heroes) {
     archive.removeAttribute('src');
     return;
   }
-  const hit = archivePosterFor(view, browseMonday);
-  if (hit) {
-    archive.src = hit.src;
-    archive.alt = `${hit.week} poster, ${hit.dates}`;
-    archive.hidden = false;
-  } else {
-    archive.hidden = true;
-    archive.removeAttribute('src');
-  }
+  // The dated artwork is shown by the zoomable poster (see render): whole image on wide screens,
+  // filling the frame on tall ones, and pinch / wheel / double-tap zoom on both.
+  archive.hidden = true;
+  archive.removeAttribute('src');
+  return archivePosterFor(view, browseMonday) || null;
 }
 
 function initWeekBrowse(getDisplayMonday, onStep) {
@@ -913,7 +912,7 @@ export function initWeekPage(sources = {}) {
     syncSegmented(views);
     syncViewLinks(browseMonday, display);
     syncWeekBrowseButtons(browseMonday, display);
-    syncBrowseHero(primary.view, browseMonday, publishedMonday, sources.weeklyHeroes);
+    const dated = syncBrowseHero(primary.view, browseMonday, publishedMonday, sources.weeklyHeroes) || null;
     renderMenu(views);
     if (galleryLink) galleryLink.href = galleryHref(primary.view);
     let quizEligible = false;
@@ -946,6 +945,9 @@ export function initWeekPage(sources = {}) {
         const p = posters[primary.view];
         chrome.poster.setImage(p && p.src, (p && p.alt) || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
       }
+    }
+    if (dated && chrome && chrome.poster && !quizEligible) {
+      chrome.poster.setImage(dated.src, `${dated.week} poster, ${dated.dates}`, 'No poster yet.', { fit: 'auto', align: 'center' });
     }
     syncQuizMenuEntry(quizEligible);
     if (wrapper) renderStrips(wrapper, models);

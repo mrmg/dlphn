@@ -196,6 +196,8 @@ svg{display:block;fill:currentColor}
   overflow:hidden;touch-action:none;cursor:zoom-in;
 }
 .zoom-wrap.is-zoomed{cursor:grab}
+/* The zoomable poster only shows on weeks whose hero is artwork (not the video or fireworks). */
+.poster:not([data-hero="poster"]) :is(.zoom-wrap,.poster-bg,.poster-empty){display:none}
 .zoom-wrap img{
   display:block;max-width:none;max-height:none;
   transform-origin:0 0;

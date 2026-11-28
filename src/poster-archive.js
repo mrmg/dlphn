@@ -35,6 +35,10 @@ function withMonday(rows) {
 }
 
 export const YEAR4_POSTERS = withMonday([
+  { src: '/thisweek/image_2026-11-30.jpg', week: 'Week B, advent', dates: '30 Nov-6 Dec 2026' },
+  { src: '/thisweek/image_2026-11-23.jpg', week: 'Week A', dates: '23-29 Nov 2026' },
+  { src: '/thisweek/image_2026-11-16.jpg?v=3', week: 'Week B', dates: '16-22 Nov 2026' },
+  { src: '/thisweek/image_2026-11-16_v1.jpg', week: 'Week B, original illustration', dates: '16-22 Nov 2026' },
   { src: '/thisweek/image_2026-11-09.jpg', week: 'Week A, fireworks', dates: '9-15 Nov 2026' },
   { src: '/thisweek/image_2026-10-26.jpg?v=3', week: 'Half Term', dates: '26 Oct-1 Nov 2026' },
   { src: '/thisweek/image_2026-10-19.jpg?v=1', week: 'Half Term', dates: '19-25 Oct 2026' },
@@ -55,6 +59,9 @@ export const YEAR4_POSTERS = withMonday([
 ]);
 
 export const RECEPTION_POSTERS = withMonday([
+  { src: '/thisweek/image_2026-11-30.jpg', week: 'Week B, advent', dates: '30 Nov-6 Dec 2026' },
+  { src: '/thisweek/image_2026-11-23-reception.jpg', week: 'Week A', dates: '23-29 Nov 2026' },
+  { src: '/thisweek/image_2026-11-16-reception.jpg?v=1', week: 'Week B', dates: '16-22 Nov 2026' },
   { src: '/thisweek/image_2026-11-09.jpg', week: 'Week A, fireworks', dates: '9-15 Nov 2026' },
   { src: '/thisweek/image_2026-10-26-reception.jpg?v=3', week: 'Half Term', dates: '26 Oct-1 Nov 2026' },
   { src: '/thisweek/image_2026-10-19-reception.jpg?v=1', week: 'Half Term', dates: '19-25 Oct 2026' },
