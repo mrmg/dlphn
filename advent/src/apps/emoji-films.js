@@ -3,8 +3,8 @@
 // reviewed on 11 Dec 2026, so a cut by number is easy to find. On 12 Dec he cut 14 of the 35, then
 // brought six back with clues that spell the title rather than describe the film (3, 5, 8, 22, 30,
 // 32), and asked for 16 and 20 to match (❄️👨 for snowman, 🏠🧍 for home alone), and 33 became
-// a nut and a firecracker. Films he kept otherwise keep their first clue. The eight still cut are in OTHER_FILMS. 27 films: 9 easy,
-// 11 medium, 7 hard.
+// a nut and a firecracker. Films he kept otherwise keep their first clue. On 13 Dec he cut 13 (Nativity!).
+// The nine cut are in OTHER_FILMS. 26 films: 9 easy, 10 medium, 7 hard.
 //
 // difficulty: 1 easy, 2 medium, 3 hard (puns, older or less-known films).
 // aka: other names a player might type for the film (any of them finds it in the list).
@@ -24,7 +24,6 @@ export const FILMS = [
   /* 9 */ { id: 'arthur-christmas', emoji: '🗡️🪨👑🎄', title: 'Arthur Christmas', difficulty: 3, why: 'The sword in the stone belongs to King Arthur. Arthur, plus Christmas!' },
   /* 10 */ { id: 'santa-paws', emoji: '🎅🐾', title: 'Santa Paws', difficulty: 3, why: 'Santa, plus paws. Say it out loud: Santa Claus!' },
   /* 11 */ { id: 'nightmare-before-christmas', emoji: '😱💤⏮️🎄🎃', title: 'The Nightmare Before Christmas', difficulty: 3, why: 'A scary dream, the rewind button for "before", then Christmas and a Halloween pumpkin.' },
-  /* 13 */ { id: 'nativity', emoji: '👶⭐🎭🏫', title: 'Nativity!', difficulty: 2, why: 'A baby and a star in a school play.' },
   /* 15 */ { id: 'lion-witch-wardrobe', emoji: '🦁🧙‍♀️🚪❄️', title: 'The Lion, the Witch and the Wardrobe', aka: ['Narnia', 'The Chronicles of Narnia'], difficulty: 2, why: 'A lion, a witch, the wardrobe door and the snow of Narnia.' },
   /* 16 */ { id: 'snowman-and-snowdog', emoji: '❄️👨➕❄️🐶', title: 'The Snowman and the Snowdog', difficulty: 2, why: 'Snow and a man, and snow and a dog.' },
   /* 17 */ { id: 'miracle-34th-street', emoji: '✨3️⃣4️⃣🛣️🎅', title: 'Miracle on 34th Street', aka: ['Miracle on Thirty Fourth Street'], difficulty: 3, why: 'A miracle (sparkles), 34, a street, and Santa.' },
@@ -49,9 +48,9 @@ export const FILMS = [
 // well as its answer: no sequels or other versions of a quiz film's story (no Frozen II, Home Alone 3,
 // The Gruffalo's Child or other Shaun the Sheep films).
 export const OTHER_FILMS = [
-  // Cut from the quiz on 12 Dec 2026 (their old numbers in brackets). They stay in the list, so it
-  // offers the same names as before; none fits a clue above as well as its answer (The Star is
-  // the nativity story, but it is not a school play like Nativity!).
+  // Cut from the quiz on 12-13 Dec 2026 (their old numbers in brackets). They stay in the list, so it
+  // offers the same names as before; none fits a clue above as well as its answer (The Star and
+  // Nativity! both tell the nativity story).
   /* 6 */ { id: 'grinch', title: 'The Grinch', aka: ['How the Grinch Stole Christmas'] },
   /* 12 */ { id: 'elf', title: 'Elf' },
   /* 14 */ { id: 'jingle-all-the-way', title: 'Jingle All the Way' },
@@ -60,6 +59,7 @@ export const OTHER_FILMS = [
   /* 26 */ { id: 'zog', title: 'Zog' },
   /* 34 */ { id: 'rise-of-the-guardians', title: 'Rise of the Guardians' },
   /* 35 */ { id: 'vengeance-most-fowl', title: 'Wallace & Gromit: Vengeance Most Fowl', aka: ['Wallace and Gromit'] },
+  /* 13, cut 13 Dec */ { id: 'nativity', title: 'Nativity!' },
   { id: 'wonderful-life', title: "It's a Wonderful Life" },
   { id: 'white-christmas', title: 'White Christmas' },
   { id: 'holiday-inn', title: 'Holiday Inn' },
