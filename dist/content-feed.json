@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T23:27:18.411Z",
+  "generatedAt": "2026-12-12T23:28:57.669Z",
   "site": "https://dlphn.app",
   "endpoints": {
     "feed": "/content-feed.json",
@@ -906,6 +906,12 @@
   ],
   "posterArchive": {
     "year4": [
+      {
+        "src": "/thisweek/image_2026-12-14-reception.webp",
+        "week": "Week B, last day of term",
+        "dates": "14-20 Dec 2026",
+        "monday": "2026-12-14"
+      },
       {
         "src": "/thisweek/image_2026-12-07.webp",
         "week": "Week A, Before the Carols",
@@ -9637,7 +9643,7 @@
       "dateRange": "14-20 December 2026",
       "hero": "poster",
       "posters": {
-        "year4": null,
+        "year4": "/thisweek/image_2026-12-14-reception.webp",
         "reception": "/thisweek/image_2026-12-14-reception.webp"
       },
       "computed": {

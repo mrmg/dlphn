@@ -34,9 +34,11 @@ function withMonday(rows) {
   }));
 }
 
+const lastDayOfTerm = { src: '/thisweek/image_2026-12-14-reception.webp', week: 'Week B, last day of term', dates: '14-20 Dec 2026' };
 const beforeTheCarols = { src: '/thisweek/image_2026-12-07.webp', week: 'Week A, Before the Carols', dates: '7-13 Dec 2026' };
 
 export const YEAR4_POSTERS = withMonday([
+  lastDayOfTerm,
   beforeTheCarols,
   { src: '/thisweek/image_2026-11-30.jpg', week: 'Week B, advent', dates: '30 Nov-6 Dec 2026' },
   { src: '/thisweek/image_2026-11-23.jpg', week: 'Week A', dates: '23-29 Nov 2026' },
@@ -62,7 +64,7 @@ export const YEAR4_POSTERS = withMonday([
 ]);
 
 export const RECEPTION_POSTERS = withMonday([
-  { src: '/thisweek/image_2026-12-14-reception.webp', week: 'Week B, last day of term', dates: '14-20 Dec 2026' },
+  lastDayOfTerm,
   beforeTheCarols,
   { src: '/thisweek/image_2026-11-30.jpg', week: 'Week B, advent', dates: '30 Nov-6 Dec 2026' },
   { src: '/thisweek/image_2026-11-23-reception.jpg', week: 'Week A', dates: '23-29 Nov 2026' },
