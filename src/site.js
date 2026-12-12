@@ -903,17 +903,22 @@ function renderStrips(wrapper, models) {
   });
 }
 
-function initAdventPromo() {
-  const promo = document.getElementById('adventPromo');
-  const dismiss = document.getElementById('dismissAdventPromo');
+// A promo strip the family can dismiss; it stays hidden on this device once dismissed.
+function initPromo(promoId, dismissId, key) {
+  const promo = document.getElementById(promoId);
+  const dismiss = document.getElementById(dismissId);
   if (!promo || !dismiss) return;
-  const key = 'dlphn:advent-promo-dismissed-2026';
   try { promo.hidden = localStorage.getItem(key) === '1'; } catch { /* storage may be unavailable */ }
   dismiss.addEventListener('click', () => {
     promo.hidden = true;
     try { localStorage.setItem(key, '1'); } catch { /* the banner is still hidden for this visit */ }
     document.querySelector('#lookingAhead summary')?.focus();
   });
+}
+
+function initAdventPromo() {
+  initPromo('adventPromo', 'dismissAdventPromo', 'dlphn:advent-promo-dismissed-2026');
+  initPromo('quizPromo', 'dismissQuizPromo', 'dlphn:quiz-promo-dismissed-2026');
 }
 
 // Homepage clicks worth counting (analytics.js sends nothing off dlphn.app, and nothing once turned off).
@@ -926,6 +931,8 @@ function bindPageEvents() {
   if (galleryLink) galleryLink.addEventListener('click', () => track('gallery_open', { view: viewName(), source: 'poster_button' }));
   const promo = document.querySelector('.advent-promo-link');
   if (promo) promo.addEventListener('click', () => track('advent_promo_click', { view: viewName() }));
+  const quizPromo = document.querySelector('.quiz-promo-link');
+  if (quizPromo) quizPromo.addEventListener('click', () => track('quiz_promo_click', { view: viewName() }));
   const ahead = document.getElementById('lookingAhead');
   if (ahead) {
     // The panel is rebuilt on every render, so listen on the section. A click on the summary of a

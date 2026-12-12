@@ -55,3 +55,15 @@ test('the emoji quiz page is routed like Splat Range', () => {
   assert.ok(gamesLinks().includes('/emoji-quiz'), 'on the Games page');
   assert.match(read('emoji-quiz/index.html'), /<script type="module" src="\/emoji-quiz\/src\/main.js"><\/script>/);
 });
+
+test('the Reception homepage strip links to the quiz, Reception only, and the quiz links back', () => {
+  const home = read('index.html');
+  const strip = home.match(/<aside class="quiz-promo" id="quizPromo"[\s\S]*?<\/aside>/);
+  assert.ok(strip, 'quiz strip on the homepage');
+  assert.match(strip[0], /href="\/emoji-quiz\?reception"/);
+  assert.match(strip[0], /Play the Christmas Movie Quiz/);
+  const css = read('src/advent-promo.css');
+  assert.match(css, /\.quiz-promo\{display:none\}/, 'hidden by default (Year 4)');
+  assert.match(css, /\[data-year="reception"\] \.quiz-promo\{display:flex\}/, 'shown on Reception');
+  assert.match(read('emoji-quiz/src/main.js'), /has\('reception'\)[\s\S]*back\.href = '\/\?reception'/);
+});

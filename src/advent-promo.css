@@ -1,5 +1,6 @@
-/* Advent calendar promo strip on the home page. Opens the calendar in a new window. */
-.advent-promo{display:flex;align-items:center;gap:8px;margin:8px 16px 0;padding:6px;min-width:0;
+/* Promo strips on the home page: the Advent Calendar (Year 4, opens in a new window) and the
+   Christmas Movie Quiz (Reception only, same window; the quiz links back to Reception's week). */
+.advent-promo,.quiz-promo{display:flex;align-items:center;gap:8px;margin:8px 16px 0;padding:6px;min-width:0;
   border:1px solid rgba(233,189,91,.45);border-radius:12px;color:#f6e7c8;
   background:linear-gradient(100deg,#123a44 0%,#0d2233 55%,#3d0c10 130%)}
 .advent-promo-link{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:2px;text-decoration:none;border-radius:8px}
@@ -13,7 +14,7 @@
 .advent-promo-text strong{font-size:15px;font-weight:700;color:#e9bd5b}
 .advent-promo-text span{font-size:13px;color:rgba(246,231,200,.82)}
 .advent-promo-go{flex:none;padding:8px 16px;border-radius:999px;background:#f6e7c8;color:#14233f;font-size:13px;font-weight:700}
-@media (max-width:720px){.advent-promo{margin:6px 10px 0}}
+@media (max-width:720px){.advent-promo,.quiz-promo{margin:6px 10px 0}}
 @media (max-width:479px){
   .advent-promo-link{gap:9px}
   .advent-promo-pic{width:58px}
@@ -21,3 +22,9 @@
   .advent-promo-go{display:none}
 }
 .advent-promo[hidden],[data-year="reception"] .advent-promo{display:none}
+.quiz-promo-pic{display:flex;align-items:center;justify-content:center;gap:1px;font-size:22px;line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@media (max-width:479px){.quiz-promo-pic{font-size:16px}}
+.quiz-promo{display:none}
+[data-year="reception"] .quiz-promo{display:flex}
+.quiz-promo[hidden]{display:none}
