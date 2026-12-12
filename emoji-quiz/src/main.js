@@ -1,10 +1,10 @@
 // Guess the film on its own page, for everyone (Mark, 12 Dec 2026: "the quiz on reception's board"),
 // linked from the Reception menu and the Games page. The game is door 13 of the advent calendar, so the
-// page opens with that door, on Sunday 13 December (UK time; GMT in December, so midnight UTC).
-// The dev server skips the wait, for testing.
+// page was to open with that door at midnight on Sunday 13 December; Mark released it at 23:30 on the
+// 12th so he could test it ("we're close enough to midnight"). The dev server skips the wait.
 import { mount } from '../../advent/src/apps/emoji-quiz.js';
 
-export const OPENS = Date.UTC(2026, 11, 13);
+export const OPENS = Date.UTC(2026, 11, 12, 23, 30);
 
 const host = document.getElementById('quiz');
 const back = document.getElementById('back');
