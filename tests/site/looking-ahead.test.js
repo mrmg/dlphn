@@ -16,8 +16,9 @@ test('Reception trips/show/homework never bleed into Year 4', () => {
 });
 test('shared approved school and parent dates show on both views', () => {
   for (const view of ['year4', 'reception']) {
-    const ids = upcomingFor(LOOKING_AHEAD, [view], '2026-10-11').events.map(e => e.id);
-    for (const id of ['half-term', 'camp', 'return', 'stem-week', 'stem-showcase', 'quiz', 'charities', 'christmas-fair', 'term-end']) assert.ok(ids.includes(id), id);
+    const events = upcomingFor(LOOKING_AHEAD, [view], '2026-10-11').events;
+    for (const id of ['half-term', 'camp', 'return', 'stem-week', 'stem-showcase', 'quiz', 'christmas-lunch', 'christmas-fair']) assert.ok(events.some(e => e.id === id), id);
+    for (const title of ['Christmas Charities Fair', 'Last day of term']) assert.equal(events.filter(e => e.title === title).length, 1, title);
   }
 });
 test('past events disappear; ongoing ranges remain until their inclusive end', () => {

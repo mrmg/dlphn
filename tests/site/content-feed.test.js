@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { writeContentFeed } from '../../scripts/build-content-feed.mjs';
+import { buildFeed, writeContentFeed } from '../../scripts/build-content-feed.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const outPath = `${root}/public/content-feed.json`;
@@ -79,4 +79,17 @@ test('Christmas holidays, including New Year, are closures rather than missing d
     assert.deepEqual(newYear.activities, []);
   }
   assert.equal(feed.termDates.knownTo >= feed.browseRange.last, true);
+});
+
+test('Otto’s birthday appears on the Year 4 day card only', () => {
+  const feed = buildFeed({ weather: [] });
+  const date = '2026-12-07';
+  const label = 'Otto’s birthday';
+  const week = feed.weeks.find(w => w.monday === date);
+  const year4 = week.computed.year4.days.find(day => day.isoDate === date);
+  assert.deepEqual(year4.activities.filter(activity => activity.label === label), [
+    { label, info: '', cls: 'chip-birthday' }
+  ]);
+  assert.ok(week.computed.reception.days.every(day => day.activities.every(activity => activity.label !== label)));
+  assert.ok(feed.lookingAhead.events.every(event => event.title !== label));
 });

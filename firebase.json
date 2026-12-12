@@ -87,12 +87,38 @@
         "destination": "/advent/index.html"
       },
       {
+        "source": "/api/advent/**",
+        "function": {
+          "functionId": "adventState",
+          "region": "europe-west2"
+        }
+      },
+      {
         "source": "/paintball",
         "destination": "/paintball/index.html"
       },
       {
         "source": "/paintball/**",
         "destination": "/paintball/index.html"
+      },
+      {
+        "source": "/emoji-quiz",
+        "destination": "/emoji-quiz/index.html"
+      },
+      {
+        "source": "/emoji-quiz/**",
+        "destination": "/emoji-quiz/index.html"
+      },
+      {
+        "source": "/xmas-invite",
+        "destination": "/c.html"
+      },
+      {
+        "source": "/api/consent/**",
+        "function": {
+          "functionId": "adventConsent",
+          "region": "europe-west2"
+        }
       },
       {
         "source": "**",
@@ -164,6 +190,43 @@
           {
             "key": "Content-Type",
             "value": "application/javascript"
+          }
+        ]
+      },
+      {
+        "source": "{/xmas-invite,/c.html,/c.js,/c.css}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, private"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
+            "value": "same-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
           }
         ]
       }

@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { resolveObjectURL } from 'node:buffer';
 import { spawnSync } from 'node:child_process';
 
-import { readLinkKey, createVault, VaultError } from '../../advent/src/vault.js';
+import { readLinkKey, createVault, VaultError, isSilentVideo } from '../../advent/src/vault.js';
 import {
   DEV_LINK_KEY,
   DEV_SERVER_SECRET,
@@ -228,6 +228,53 @@ test('readLinkKey: hash, query, sessionStorage fallback', () => {
     delete globalThis.sessionStorage;
   }
   assert.equal(readLinkKey({ hash: '', search: '' }), null); // works with no sessionStorage
+});
+
+function fakeStorage() {
+  const map = new Map();
+  return {
+    map,
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+  };
+}
+
+test('readLinkKey: a key used once is still there on a later visit without it', () => {
+  globalThis.localStorage = fakeStorage();
+  try {
+    globalThis.sessionStorage = fakeStorage();
+    assert.equal(readLinkKey({ hash: '#k=first_KEY-1', search: '' }), 'first_KEY-1');
+    // Next day: a new tab, so a new, empty session, and the plain address with no key in it.
+    globalThis.sessionStorage = fakeStorage();
+    assert.equal(readLinkKey({ hash: '', search: '' }), 'first_KEY-1');
+  } finally {
+    delete globalThis.localStorage;
+    delete globalThis.sessionStorage;
+  }
+});
+
+test('readLinkKey: a new link replaces the remembered key', () => {
+  globalThis.localStorage = fakeStorage();
+  try {
+    readLinkKey({ hash: '#k=old_KEY', search: '' });
+    assert.equal(readLinkKey({ hash: '#k=new_KEY', search: '' }), 'new_KEY');
+    assert.equal(readLinkKey({ hash: '', search: '' }), 'new_KEY');
+  } finally {
+    delete globalThis.localStorage;
+  }
+});
+
+test('readLinkKey: a browser that refuses to store anything still opens from the link', () => {
+  const refuses = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  globalThis.localStorage = refuses;
+  globalThis.sessionStorage = refuses;
+  try {
+    assert.equal(readLinkKey({ hash: '#k=abc', search: '' }), 'abc');
+    assert.equal(readLinkKey({ hash: '', search: '' }), null);
+  } finally {
+    delete globalThis.localStorage;
+    delete globalThis.sessionStorage;
+  }
 });
 
 // ---- round trip -------------------------------------------------------------------------
@@ -524,4 +571,122 @@ test('failed open leaves nothing cached and no leaked object URLs', async () => 
 test('dev values: fixed key decodes to 32 x 0x11', () => {
   assert.deepEqual(decodeLinkKey(DEV_LINK_KEY), Buffer.alloc(32, 0x11));
   assert.equal(DEV_SERVER_SECRET, 'dev-only-advent-secret-not-for-production');
+});
+
+// ---- videos with no sound -------------------------------------------------------------
+// The calendar music carries on under a video that has no audio track. These build the few MP4
+// boxes that matter by hand; the last test checks real files from ffmpeg when it is installed.
+
+const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32BE(n); return b; };
+const box = (type, ...body) => {
+  const payload = Buffer.concat(body);
+  return Buffer.concat([u32(payload.length + 8), Buffer.from(type, 'latin1'), payload]);
+};
+const track = (handler) => box('trak', box('mdia', box('hdlr', u32(0), u32(0), Buffer.from(handler, 'latin1'), Buffer.alloc(12), Buffer.from('Handler\0'))));
+const fakeMp4 = (...handlers) => Buffer.concat([
+  box('ftyp', Buffer.from('isom'), u32(512), Buffer.from('isomiso2avc1mp41')),
+  box('moov', ...handlers.map(track)),
+  box('mdat', crypto.randomBytes(4000)),
+]);
+
+test('isSilentVideo: a video track and no sound track is silent', () => {
+  assert.equal(isSilentVideo([fakeMp4('vide')]), true);
+});
+
+test('isSilentVideo: a sound track means not silent, wherever it sits in the file', () => {
+  assert.equal(isSilentVideo([fakeMp4('vide', 'soun')]), false);
+  assert.equal(isSilentVideo([fakeMp4('soun', 'vide')]), false);
+});
+
+test('isSilentVideo: a sound track is found when the file arrives in pieces, however they are cut', () => {
+  const file = fakeMp4('vide', 'soun');
+  for (let cut = 1; cut < file.length; cut++) {
+    assert.equal(isSilentVideo([file.subarray(0, cut), file.subarray(cut)]), false, `cut at ${cut}`);
+  }
+  const silent = fakeMp4('vide');
+  for (let cut = 1; cut < silent.length; cut += 7) {
+    assert.equal(isSilentVideo([silent.subarray(0, cut), silent.subarray(cut)]), true, `cut at ${cut}`);
+  }
+});
+
+test('isSilentVideo: anything it cannot read is treated as possibly having sound', () => {
+  assert.equal(isSilentVideo([crypto.randomBytes(5000)]), false); // not an MP4 at all
+  assert.equal(isSilentVideo([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), crypto.randomBytes(500)]), false); // WebM
+  assert.equal(isSilentVideo([fakeMp4()]), false); // an MP4 with no tracks it recognises
+  assert.equal(isSilentVideo([]), false);
+  assert.equal(isSilentVideo([Buffer.alloc(0)]), false);
+});
+
+test('a door video with no sound track is marked silent; one with sound, or unreadable, is not', async () => {
+  const src = path.join(tmp, 'silent-content');
+  const files = { '07': fakeMp4('vide'), '08': fakeMp4('vide', 'soun'), '09': crypto.randomBytes(3000) };
+  for (const [d, bytes] of Object.entries(files)) {
+    fs.mkdirSync(path.join(src, `day-${d}`), { recursive: true });
+    fs.writeFileSync(path.join(src, `day-${d}`, 'video.mp4'), bytes);
+  }
+  fs.mkdirSync(path.join(src, 'day-10'), { recursive: true });
+  fs.writeFileSync(path.join(src, 'day-10', 'a.jpg'), crypto.randomBytes(64));
+  const out = path.join(tmp, 'silent-out');
+  buildVault({ contentDir: src, outDir: out, key: KEY, secret: SECRET });
+  const vault = makeEnv(out, { now: T('2026-11-01T00:00:00Z'), mode: 'beta' }).vault();
+  await vault.refresh();
+  assert.equal((await vault.openDay(7)).items[0].silent, true);
+  assert.equal((await vault.openDay(8)).items[0].silent, false);
+  assert.equal((await vault.openDay(9)).items[0].silent, false);
+  assert.equal((await vault.openDay(10)).items[0].silent, false); // a picture
+});
+
+test('a game door: meta.json "app" with no media builds, verifies and opens as an app with no items', async () => {
+  const src = path.join(tmp, 'app-content');
+  fs.mkdirSync(path.join(src, 'day-06'), { recursive: true });
+  fs.writeFileSync(path.join(src, 'day-06', 'meta.json'), JSON.stringify({ title: 'Guess the carol', app: 'carol-quiz' }));
+  fs.mkdirSync(path.join(src, 'day-07'), { recursive: true }); // no media, no app: skipped as before
+  const out = path.join(tmp, 'app-out');
+  const warnings = [];
+  const summary = buildVault({ contentDir: src, outDir: out, key: KEY, secret: SECRET, warn: (m) => warnings.push(m) });
+  assert.deepEqual(summary.map((s) => [s.day, s.items, s.app]), [[6, 0, 'carol-quiz']]);
+  assert.ok(warnings.some((w) => /day 7: no media/.test(w)));
+  const res = verifyVault({ outDir: out, key: KEY, secret: SECRET });
+  assert.equal(res.ok, true, res.problems.join('; '));
+  assert.equal(res.days[0].app, 'carol-quiz');
+
+  const env = makeEnv(out, { now: T('2026-12-06T00:00:01Z'), mode: 'live' });
+  const vault = env.vault();
+  await vault.refresh();
+  const opened = await vault.openDay(6);
+  assert.equal(opened.app, 'carol-quiz');
+  assert.equal(opened.title, 'Guess the carol');
+  assert.deepEqual(opened.items, []);
+  // A media door says app: null.
+  assert.equal((await makeEnv(outDir, { now: T('2026-11-01T00:00:00Z'), mode: 'beta' }).vault().openDay(1)).app, null);
+
+  // Still locked the day before, like any door.
+  const early = makeEnv(out, { now: T('2026-12-05T23:59:00Z'), mode: 'live' }).vault();
+  await rejectsWith(early.openDay(6), 'locked');
+});
+
+test('a game door with a malformed app name is refused at build time', () => {
+  for (const bad of ['Carol Quiz', '../x', '', 7, 'a'.repeat(41)]) {
+    const src = path.join(tmp, 'bad-app-content');
+    fs.rmSync(src, { recursive: true, force: true });
+    fs.mkdirSync(path.join(src, 'day-06'), { recursive: true });
+    fs.writeFileSync(path.join(src, 'day-06', 'meta.json'), JSON.stringify({ app: bad }));
+    assert.throws(() => buildVault({ contentDir: src, outDir: path.join(tmp, 'bad-app-out'), key: KEY, secret: SECRET, warn: () => {} }), /"app" must match/);
+  }
+});
+
+const haveFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
+test('isSilentVideo: real files from ffmpeg, with and without an audio track', { skip: !haveFfmpeg && 'ffmpeg is not installed' }, () => {
+  const make = (name, extra) => {
+    const file = path.join(tmp, name);
+    const r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=64x64:rate=10:duration=1', ...extra, '-pix_fmt', 'yuv420p', file]);
+    assert.equal(r.status, 0, String(r.stderr));
+    return fs.readFileSync(file);
+  };
+  const withSound = ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-shortest', '-c:a', 'aac'];
+  assert.equal(isSilentVideo([make('quiet.mp4', ['-movflags', '+faststart'])]), true);
+  assert.equal(isSilentVideo([make('quiet-moov-last.mp4', [])]), true);
+  assert.equal(isSilentVideo([make('loud.mp4', [...withSound, '-movflags', '+faststart'])]), false);
+  assert.equal(isSilentVideo([make('loud-moov-last.mp4', withSound)]), false);
+  assert.equal(isSilentVideo([make('loud.mov', withSound)]), false);
 });

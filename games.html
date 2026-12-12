@@ -92,17 +92,29 @@
       font-size: 10px;
     }
   </style>
+  <script type="module" src="/src/analytics.js"></script>
 </head>
 <body>
   <main class="hub-card">
     <p class="hub-kicker">DOLPHIN SCHOOL GAMES</p>
     <p class="hub-blurb">8-bit challenges for the Dolphin community.</p>
-    <a class="hub-game" href="/paintball">
+    <a class="hub-game" href="/emoji-quiz" data-game="emoji-quiz">
+      <span class="hg-title">GUESS THE FILM</span>
+      <span class="hg-desc">Christmas films hidden in emoji — type the title, one go at each film.</span>
+      <span class="hg-cta">PLAY</span>
+    </a>
+    <a class="hub-game" href="/paintball" data-game="paintball">
       <span class="hg-title">SPLAT RANGE</span>
       <span class="hg-desc">Paintball target frenzy — pop the players, chain combos, beat your best.</span>
       <span class="hg-cta">PLAY</span>
     </a>
     <p class="hub-back"><a href="/">&#9664; This week</a></p>
   </main>
+  <script type="module">
+    import { track } from '/src/analytics.js';
+    document.querySelectorAll('.hub-game[data-game]').forEach((a) => {
+      a.addEventListener('click', () => track('game_select', { game: a.dataset.game }));
+    });
+  </script>
 </body>
 </html>

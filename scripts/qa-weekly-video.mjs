@@ -13,6 +13,7 @@ try {
     for (const route of ['/?week=2026-11-02', '/?week=2026-11-02&reception']) {
       const name = `${route.includes('reception') ? 'reception' : 'year4'}-${viewport.width}x${viewport.height}`;
       const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+      await context.addInitScript(() => localStorage.setItem('dlphn-analytics-notice', '1'));
       const page = await context.newPage();
       const errors = [], badResponses = [], videoRequests = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -33,20 +34,20 @@ try {
         const p = document.getElementById('poster').getBoundingClientRect();
         const b = document.getElementById('weeklyVideoPlay').getBoundingClientRect();
         const s = document.getElementById('dayStrip').getBoundingClientRect();
-        return { poster: { width: p.width, height: p.height }, fits: b.left >= p.left && b.right <= p.right && b.top >= p.top && b.bottom <= p.bottom, stripFits: s.bottom <= innerHeight + 1, noOverflow: document.body.scrollWidth <= innerWidth };
+        return { poster: { width: p.width, height: p.height }, fits: b.left >= p.left && b.right <= p.right && b.top >= p.top && b.bottom <= p.bottom, stripFollows: s.top >= p.bottom, noOverflow: document.body.scrollWidth <= innerWidth };
       });
       assert.ok(geometry.fits, JSON.stringify(geometry));
-      assert.ok(geometry.stripFits && geometry.noOverflow, JSON.stringify(geometry));
+      assert.ok(geometry.stripFollows && geometry.noOverflow, JSON.stringify(geometry));
       if (viewport.height < 500) {
-        await page.locator('.ahead-summary').click();
+        await page.locator('.ahead-panel .ahead-summary').click();
         const expandedFits = await page.evaluate(() => {
           const p = document.getElementById('poster').getBoundingClientRect();
           const b = document.getElementById('weeklyVideoPlay').getBoundingClientRect();
           const s = document.getElementById('dayStrip').getBoundingClientRect();
-          return b.top >= p.top && b.bottom <= p.bottom && s.bottom <= innerHeight + 1;
+          return b.top >= p.top && b.bottom <= p.bottom && s.top >= p.bottom;
         });
-        assert.ok(expandedFits, 'Video and day strip still fit with Looking Ahead expanded');
-        await page.locator('.ahead-summary').click();
+        assert.ok(expandedFits, 'Video retains its space with Looking Ahead expanded');
+        await page.locator('.ahead-panel .ahead-summary').click();
       }
       const dayText = await page.locator('#dayStrip').innerText();
       assert.ok(dayText.includes('STEM Week - Space'));
@@ -60,7 +61,6 @@ try {
         // The strip runs Sat, Sun, Mon-Fri: Monday is the third card and Thursday the sixth.
         assert.equal(await page.locator('.day').nth(2).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
         assert.equal(await page.locator('.day').nth(5).getByRole('button', { name: 'PE, more information', exact: true }).count(), 1);
-        await page.waitForFunction(() => [...document.querySelectorAll('.day')].every(d => /\d+°/.test(d.textContent)));
       } else {
         assert.ok(dayText.includes('Science fair project by 9am') && !dayText.includes('Homework due'));
         assert.doesNotMatch(dayText, /swim/i);

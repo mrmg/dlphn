@@ -1,5 +1,7 @@
 // Poster gallery: one grid per year group, chosen by the URL (/gallery or /gallery?reception).
 import { hydrateIcons, initMenu, renderMenu, initSegmented, syncSegmented, readViews, VIEWS } from './site.js';
+import { parsePosterMonday } from './poster-archive.js';
+import { track } from './analytics.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -60,7 +62,10 @@ export function initGallery(sets = {}) {
       image.loading = i < 3 ? 'eager' : 'lazy';
       image.decoding = 'async';
       button.appendChild(image);
-      button.addEventListener('click', () => openAt(i));
+      button.addEventListener('click', () => {
+        track('poster_open', { view, week: parsePosterMonday(p.dates) || '', position: i });
+        openAt(i);
+      });
       const cap = el('figcaption');
       cap.appendChild(el('span', 'week', p.week));
       cap.appendChild(el('span', 'dates', p.dates));

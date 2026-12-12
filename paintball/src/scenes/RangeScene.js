@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { addScore, multiplier } from '../scoring.js';
+import { addScore, multiplier, accuracy } from '../scoring.js';
+import { track } from '../../../src/analytics.js';
 import { TARGET_X, overlapsHeadArea, PAINT_FADE_DELAY, PAINT_FADE_DURATION } from '../paint-policy.js';
 
 const W = 960;
@@ -41,6 +42,7 @@ export class RangeScene extends Phaser.Scene {
     this.drawField();
     this.makeTargets();
     this.makeHud();
+    track('game_start', { game: 'paintball' });
 
     this.schedulePop(700);
     this.time.addEvent({ delay: 20000, callback: () => { this.maxUp = 2; } });
@@ -314,6 +316,7 @@ export class RangeScene extends Phaser.Scene {
 
   end() {
     this.ended = true;
+    track('game_end', { game: 'paintball', score: this.score, hits: this.hits, shots: this.shots, accuracy: accuracy(this.hits, this.shots) });
     this.comboText.setText('');
     this.time.delayedCall(700, () => {
       this.scene.start('ResultScene', { stats: { score: this.score, hits: this.hits, shots: this.shots } });

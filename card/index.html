@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="/src/analytics.js"></script>
   </head>
   <body>
     <div class="container">
@@ -130,7 +131,6 @@
   </body>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
     import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
 
     const firebaseConfig = {
@@ -139,20 +139,14 @@
       projectId: "dolphin-thursday",
       storageBucket: "dolphin-thursday.firebasestorage.app",
       messagingSenderId: "885293763604",
-      appId: "1:885293763604:web:5f87d5cfcce0a43c33eb01",
-      measurementId: "G-2QQ9R9ZEHX"
+      appId: "1:885293763604:web:5f87d5cfcce0a43c33eb01"
     };
+    // Visit counting is the shared /src/analytics.js (see the head); main.js calls its track().
 
     try {
       const app = initializeApp(firebaseConfig);
-      const analytics = getAnalytics(app);
       const storage = getStorage(app);
-      
-      // Expose a safe logger for main.js
-      window.analyticsLogEvent = (name, params) => {
-        try { logEvent(analytics, name, params || {}); } catch (_) {}
-      };
-      
+
       // Expose storage functions for main.js
       window.firebaseStorage = {
         storage,
@@ -160,7 +154,7 @@
         uploadBytes
       };
     } catch (e) {
-      // Ignore if analytics not supported in this environment
+      // Ignore if Firebase is not supported in this environment
       console.warn('Firebase init skipped:', e?.message || e);
     }
   </script>

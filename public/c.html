@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#5C0F24">
+<title>Year 4 Christmas</title>
+<link rel="stylesheet" href="/c.css">
+<script src="/c.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.1l7.1-.7z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3 10.3l3.4.9-.9 3.4M21 13.7l-3.4-.9.9-3.4M5.5 9.4l.9 3.4M21 10.3l-3.4.9"/></g></symbol>
+  <symbol id="i-bauble" viewBox="0 0 24 32"><rect x="9" y="2" width="6" height="5" rx="1"/><circle cx="12" cy="19" r="11"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
+</svg>
+
+<header class="banner">
+  <div class="garland" aria-hidden="true">
+    <svg class="bauble b1"><use href="#i-bauble"/></svg>
+    <svg class="bauble b2"><use href="#i-bauble"/></svg>
+    <svg class="bauble b3"><use href="#i-bauble"/></svg>
+    <svg class="bauble b4"><use href="#i-bauble"/></svg>
+    <svg class="bauble b5"><use href="#i-bauble"/></svg>
+  </div>
+  <div class="sky" aria-hidden="true">
+    <svg class="flake f1"><use href="#i-snow"/></svg>
+    <svg class="flake f2"><use href="#i-snow"/></svg>
+    <svg class="flake f3"><use href="#i-snow"/></svg>
+    <svg class="twinkle t1"><use href="#i-star"/></svg>
+    <svg class="twinkle t2"><use href="#i-star"/></svg>
+    <svg class="twinkle t3"><use href="#i-star"/></svg>
+  </div>
+  <div class="banner-text">
+    <svg class="topstar" aria-hidden="true"><use href="#i-star"/></svg>
+    <h1>Year 4 Christmas</h1>
+  </div>
+</header>
+<div class="goldrule" aria-hidden="true"></div>
+
+<main id="main" tabindex="-1">
+  <div data-draft-marker="ADVENT-DRAFT-WORDING" hidden></div>
+
+  <section class="card party" id="party" data-view="loading" aria-labelledby="party-h">
+    <div data-draft-marker="ADVENT-DRAFT-RSVP" hidden></div>
+    <h2 id="party-h" class="party-h">End of Term Christmas Party</h2>
+    <p class="when">Tuesday 15 December.</p>
+    <p class="when where" id="party-where" hidden></p>
+    <p class="when">Collection is at 6 pm.</p>
+    <div class="party-live" aria-live="polite">
+      <p id="party-message" class="message"></p>
+      <p id="party-status" class="status party-status">Loading…</p>
+    </div>
+    <form id="party-form" class="party-form" novalidate hidden>
+      <fieldset class="opts">
+        <legend id="party-q" class="party-q">Can <span class="who" data-slot="child">your child</span> come?</legend>
+        <label class="opt"><input type="radio" name="choice" value="15:30"><span>3:30 pm</span></label>
+        <label class="opt"><input type="radio" name="choice" value="16:30"><span>4:30 pm</span></label>
+        <label class="opt"><input type="radio" name="choice" value="cannot"><span>We can't make it</span></label>
+      </fieldset>
+      <label class="opt lift" id="lift-row" hidden><input type="checkbox" id="lift" name="lift"><span>We need a lift</span></label>
+      <label class="opt lift" id="offer-row" hidden><input type="checkbox" id="offer" name="liftOffer"><span>I can give other children a lift</span></label>
+      <label class="opt lift" id="siblings-row" hidden><input type="checkbox" id="siblings" name="siblings"><span>We'd like to bring siblings</span></label>
+      <p class="count" id="count-row" hidden><label for="sibling-count">How many siblings?</label><select id="sibling-count" name="siblingCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></p>
+      <button type="submit" id="party-send" class="btn btn-yes">Send</button>
+      <p id="party-hint" class="hint" hidden>You can change your reply.</p>
+    </form>
+    <p class="private party-private"><svg class="li" aria-hidden="true"><use href="#i-lock"/></svg><span>Your reply is private and is deleted after the party. This link is for your family only.</span></p>
+  </section>
+
+  <section class="photos" id="photos" aria-labelledby="photos-h">
+    <h2 id="photos-h" class="photos-h">Advent Calendar photos</h2>
+    <section class="card choice" id="choice" data-view="loading" aria-live="polite">
+      <p id="message" class="message" role="status"></p>
+      <div class="choice-head">
+        <div class="badge" aria-hidden="true">
+          <svg class="ic ic-loading"><use href="#i-snow"/></svg>
+          <svg class="ic ic-ask"><use href="#i-star"/></svg>
+          <svg class="ic ic-yes"><use href="#i-tick"/></svg>
+          <svg class="ic ic-no"><use href="#i-cross"/></svg>
+          <svg class="ic ic-closed"><use href="#i-clock"/></svg>
+          <svg class="ic ic-paused"><use href="#i-pause"/></svg>
+          <svg class="ic ic-invalid"><use href="#i-snow"/></svg>
+        </div>
+        <p id="status" class="status">Loading…</p>
+      </div>
+      <div id="actions" class="actions" hidden>
+        <button type="button" id="grant" class="btn btn-yes" hidden><svg class="bi" aria-hidden="true"><use href="#i-tick"/></svg><span>Yes</span></button>
+        <button type="button" id="decline" class="btn btn-no" hidden><svg class="bi" aria-hidden="true"><use href="#i-cross"/></svg><span>No</span></button>
+      </div>
+    </section>
+
+    <p class="private" id="photos-private"><svg class="li" aria-hidden="true"><use href="#i-lock"/></svg><span>Images will be encrypted and can only be unlocked with the key in the link shared in the Year 4 WhatsApp group. Please don’t share the link outside the group.</span></p>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<footer class="foot" aria-hidden="true">
+  <svg class="fs"><use href="#i-star"/></svg><svg class="fs"><use href="#i-snow"/></svg><svg class="fs"><use href="#i-star"/></svg>
+</footer>
+</body>
+</html>

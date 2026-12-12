@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import { generateMemoryImage } from './services/imageService.js';
+import { track } from './analytics.js';
 
 // Initialize Firebase
 const firebaseConfig = {
@@ -32,6 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
             error.style.display = 'block';
             return;
         }
+
+        // Counted without the memories themselves.
+        track('ideas_generate');
 
         // Hide previous results
         error.style.display = 'none';

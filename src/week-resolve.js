@@ -20,6 +20,7 @@ import {
 } from './school-calendar.js';
 import { termDatesKnown } from './term-dates.js';
 import { planWeek } from './week-planner.js';
+import { YEAR4_DAY_ACTIVITIES } from './year4-day-activities.js';
 import { posterForMonday, YEAR4_POSTERS, RECEPTION_POSTERS } from './poster-archive.js';
 import { londonDateKey, londonWeekday } from './looking-ahead.js';
 
@@ -131,7 +132,7 @@ export function buildWeekStrips(slice, config) {
   const rotationWeek = rotationForWeek(data, config.WEEK_A_START, config.PAUSED_WEEKS);
   const weekLabel = data && data.weekLabel ? String(data.weekLabel).trim() : rotationWeek;
   const rules = Array.isArray(config.CHIP_RULES) && config.CHIP_RULES.length ? config.CHIP_RULES : DEFAULT_CHIP_RULES;
-  const year4 = daysFromWeekData(data, rules, config.YEAR4_TIMETABLE);
+  const year4 = daysFromWeekData(data, rules, config.YEAR4_TIMETABLE, { extras: YEAR4_DAY_ACTIVITIES });
   const reception = daysFromTimetable(
     config.RECEPTION_TIMETABLE,
     rotationWeek,

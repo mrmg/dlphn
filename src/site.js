@@ -4,6 +4,7 @@ import { initThemeQuiz } from './theme-quiz/index.js';
 import { initWeeklyVideo } from './weekly-video.js';
 import { initFireworks } from './fireworks.js';
 import { initChristmasCountdown } from './christmas.js';
+import { track, isOptedOut, setOptOut } from './analytics.js';
 import { LOOKING_AHEAD } from './looking-ahead-data.js';
 import { lookingAheadDate, renderLookingAhead } from './looking-ahead.js';
 import { getRound } from './theme-quiz/registry.js';
@@ -143,6 +144,7 @@ export function iconFor(label, cls) {
 // Projects are scoped by year group; shared games can appear in both menus.
 const PROJECTS = {
   year4: [
+    { href: '/advent/', label: 'Advent Calendar' },
     { href: '/card', label: 'Card' },
     { href: '/games', label: 'Games' },
     { href: '/paintball', label: 'Splat Range' },
@@ -153,6 +155,7 @@ const PROJECTS = {
     { href: '/ideas', label: 'Ideas' }
   ],
   reception: [
+    { href: '/emoji-quiz?reception', label: 'Guess the Film' },
     { href: '/paintball', label: 'Splat Range' }
   ]
 };
@@ -160,8 +163,6 @@ const PROJECTS = {
 export function galleryHref(view) {
   return view === 'reception' ? '/gallery?reception' : '/gallery';
 }
-
-const isMobile = () => window.matchMedia('(max-width: 720px)').matches;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -190,6 +191,7 @@ export function initMenu(onSwitch) {
   sheet.id = 'siteMenu';
   sheet.setAttribute('aria-label', 'Site menu');
   sheet.setAttribute('aria-hidden', 'true');
+  sheet.inert = true;
 
   const head = el('div', 'sheet-head');
   const titleWrap = el('div');
@@ -202,7 +204,8 @@ export function initMenu(onSwitch) {
   head.append(titleWrap, close);
 
   const body = el('div', 'sheet-body');
-  sheet.append(head, body);
+  const foot = initCountingToggle();
+  sheet.append(head, body, foot.node);
   document.body.append(backdrop, sheet);
 
   button.setAttribute('aria-controls', 'siteMenu');
@@ -210,8 +213,11 @@ export function initMenu(onSwitch) {
 
   function open() {
     closeChipPop(true);
+    foot.sync();
+    track('menu_open');
     sheet.classList.add('is-open');
     backdrop.classList.add('is-open');
+    sheet.inert = false;
     sheet.setAttribute('aria-hidden', 'false');
     button.setAttribute('aria-expanded', 'true');
     close.focus({ preventScroll: true });
@@ -219,16 +225,26 @@ export function initMenu(onSwitch) {
   function shut() {
     sheet.classList.remove('is-open');
     backdrop.classList.remove('is-open');
+    button.focus({ preventScroll: true });
+    sheet.inert = true;
     sheet.setAttribute('aria-hidden', 'true');
     button.setAttribute('aria-expanded', 'false');
-    button.focus({ preventScroll: true });
   }
 
   button.addEventListener('click', () => sheet.classList.contains('is-open') ? shut() : open());
   close.addEventListener('click', shut);
   backdrop.addEventListener('click', shut);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && sheet.classList.contains('is-open')) shut();
+    if (!sheet.classList.contains('is-open')) return;
+    if (e.key === 'Escape') shut();
+    if (e.key !== 'Tab') return;
+    const controls = [...sheet.querySelectorAll('a[href], button:not(:disabled)')];
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
   });
 
   menu = { body, shut, onSwitch };
@@ -260,6 +276,7 @@ export function renderMenu(views = readViews()) {
       icon.firstChild.classList.add(item.current ? 'check' : 'arrow');
       a.appendChild(icon.firstChild);
       if (item.current) a.setAttribute('aria-current', 'page');
+      if (item.track && !item.current) a.addEventListener('click', () => track(...item.track));
       if (item.switchView && menu.onSwitch) {
         a.addEventListener('click', e => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -279,15 +296,51 @@ export function renderMenu(views = readViews()) {
     href: onGallery ? galleryHref(v.key) : v.href,
     label: v.label,
     current: single && v.key === primary,
-    switchView: true
+    switchView: true,
+    track: ['select_view', { view: v.key, source: 'menu' }]
   })));
 
   addGroup(VIEWS[primary].label, [
-    { href: VIEWS[primary].href, label: 'This week', current: !onGallery, switchView: !onGallery },
-    { href: galleryHref(primary), label: 'Poster gallery', current: onGallery, switchView: onGallery }
+    { href: VIEWS[primary].href, label: 'This week', current: !onGallery, switchView: !onGallery, track: ['menu_link', { link: 'this_week' }] },
+    { href: galleryHref(primary), label: 'Poster gallery', current: onGallery, switchView: onGallery, track: ['gallery_open', { view: primary, source: 'menu' }] }
   ]);
 
-  addGroup(`${VIEWS[primary].label} projects`, PROJECTS[primary] || [], 'Nothing here yet');
+  addGroup(`${VIEWS[primary].label} projects`, (PROJECTS[primary] || []).map(p => ({
+    ...p,
+    track: ['menu_link', { link: p.href.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '_') }]
+  })), 'Nothing here yet');
+}
+
+// ── Visit counting switch (menu footer) ──
+// The notice from analytics.js shows once; this keeps a simple way to object, or change your mind, for good.
+function initCountingToggle() {
+  const node = el('div', 'sheet-foot');
+  const status = el('span', 'sheet-foot-status');
+  status.setAttribute('role', 'status');
+  const button = el('button', 'sheet-foot-btn');
+  button.type = 'button';
+  node.append(status, button);
+  function sync() {
+    const off = isOptedOut();
+    status.textContent = off ? 'Visit counting: off' : 'Visit counting: on';
+    button.textContent = off ? 'Turn on' : 'Turn off';
+    button.setAttribute('aria-label', off ? 'Turn visit counting on' : 'Turn visit counting off');
+  }
+  button.addEventListener('click', () => {
+    if (isOptedOut()) {
+      setOptOut(false);
+      track('analytics_on');
+    } else {
+      // Same as the notice: record the choice itself, then stop.
+      track('analytics_off');
+      setOptOut(true);
+    }
+    // Either choice here also answers the one-time notice, if it is still showing.
+    document.querySelector('.dlphn-notice')?.remove();
+    sync();
+  });
+  sync();
+  return { node, sync };
 }
 
 // ── Year group switch (segmented control in the header) ──
@@ -295,6 +348,7 @@ export function initSegmented(onChange) {
   const seg = document.getElementById('yearSeg');
   if (!seg) return;
   seg.querySelectorAll('a[data-view]').forEach(a => a.addEventListener('click', e => {
+    if (a.getAttribute('aria-current') !== 'page') track('select_view', { view: a.dataset.view, source: 'switch' });
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     history.pushState({}, '', a.getAttribute('href'));
@@ -340,7 +394,17 @@ function ensureChipPop() {
   const title = el('p', 'chip-pop-title');
   title.id = 'chipPopTitle';
   chipPop.setAttribute('aria-labelledby', 'chipPopTitle');
-  chipPop.append(title, el('p', 'chip-pop-body'));
+  const close = el('button', 'icon-btn chip-pop-close');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close activity details');
+  close.innerHTML = ICONS.x;
+  close.addEventListener('click', () => closeChipPop());
+  const header = el('div', 'chip-pop-head');
+  header.append(title, close);
+  const body = el('p', 'chip-pop-body');
+  body.id = 'chipPopBody';
+  chipPop.setAttribute('aria-describedby', body.id);
+  chipPop.append(header, body);
   document.body.appendChild(chipPop);
   bindChipPop();
   return chipPop;
@@ -356,23 +420,42 @@ function bindChipPop() {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !chipPopTrigger) return;
-    const trigger = chipPopTrigger;
     e.stopImmediatePropagation();
     closeChipPop(true);
-    trigger.focus({ preventScroll: true });
   }, true);
-  window.addEventListener('resize', () => closeChipPop(true));
-  document.addEventListener('scroll', () => closeChipPop(true), true);
+  window.addEventListener('resize', positionChipPop);
+  document.addEventListener('scroll', e => {
+    if (!chipPop.contains(e.target)) positionChipPop();
+  }, true);
 }
 
 function closeChipPop(instant) {
   if (!chipPop || !chipPopTrigger) return;
   const trigger = chipPopTrigger;
+  if (chipPop.contains(document.activeElement)) trigger.focus({ preventScroll: true });
   chipPop.classList.toggle('is-instant', !!instant);
   chipPop.classList.remove('is-open');
   trigger.setAttribute('aria-expanded', 'false');
   chipPopTrigger = null;
   if (instant) requestAnimationFrame(() => chipPop.classList.remove('is-instant'));
+}
+
+function positionChipPop() {
+  if (!chipPopTrigger) return;
+  const rect = chipPopTrigger.getBoundingClientRect();
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  if (rect.bottom <= 0 || rect.top >= viewport.height) {
+    closeChipPop(true);
+    return;
+  }
+  const placed = placePopover({
+    trigger: rect,
+    size: { width: chipPop.offsetWidth, height: chipPop.offsetHeight },
+    viewport
+  });
+  chipPop.style.left = placed.left + 'px';
+  chipPop.style.top = placed.top + 'px';
+  chipPop.dataset.side = placed.side;
 }
 
 function openChipPop(trigger, chip) {
@@ -384,18 +467,12 @@ function openChipPop(trigger, chip) {
   if (chipPopTrigger) closeChipPop(true);
   pop.querySelector('.chip-pop-title').textContent = chip.label;
   pop.querySelector('.chip-pop-body').textContent = chip.info;
-  const rect = trigger.getBoundingClientRect();
-  const placed = placePopover({
-    trigger: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
-    size: { width: pop.offsetWidth || 280, height: pop.offsetHeight || 96 },
-    viewport: { width: window.innerWidth, height: window.innerHeight }
-  });
-  pop.style.left = placed.left + 'px';
-  pop.style.top = placed.top + 'px';
-  pop.dataset.side = placed.side;
+  pop.scrollTop = 0;
   pop.classList.add('is-open');
   trigger.setAttribute('aria-expanded', 'true');
   chipPopTrigger = trigger;
+  positionChipPop();
+  if (chipPopTrigger) pop.querySelector('.chip-pop-close').focus({ preventScroll: true });
 }
 
 function fillChip(node, c) {
@@ -403,6 +480,22 @@ function fillChip(node, c) {
   icon.innerHTML = ICONS[iconFor(c.label, c.cls)] || ICONS.star;
   node.appendChild(icon);
   node.appendChild(el('span', 'plan-label', c.label));
+}
+
+function updateDayWeather(card, day) {
+  card.querySelector('.day-weather')?.remove();
+  const kind = weatherKey(day.weather);
+  if (!kind && !day.temp) return;
+  const weather = el('div', 'day-weather' + (kind ? ' w-' + kind : ''));
+  if (kind) {
+    const icon = el('span', 'w-icon');
+    icon.innerHTML = ICONS[WEATHER_ICON[kind]];
+    icon.setAttribute('role', 'img');
+    icon.setAttribute('aria-label', kind === 'cloudSun' ? 'Sunny intervals' : kind);
+    weather.appendChild(icon);
+  }
+  if (day.temp) weather.appendChild(el('span', 'temp', day.temp));
+  card.firstElementChild.after(weather);
 }
 
 export function renderDays(container, days) {
@@ -425,19 +518,7 @@ export function renderDays(container, days) {
     if (d.isToday) head.appendChild(el('span', 'today-tag', 'Today'));
     day.appendChild(head);
 
-    const wk = weatherKey(d.weather);
-    if (wk || d.temp) {
-      const w = el('div', 'day-weather' + (wk ? ' w-' + wk : ''));
-      if (wk) {
-        const icon = el('span', 'w-icon');
-        icon.innerHTML = ICONS[WEATHER_ICON[wk]];
-        icon.setAttribute('role', 'img');
-        icon.setAttribute('aria-label', wk === 'cloudSun' ? 'Sunny intervals' : wk);
-        w.appendChild(icon);
-      }
-      if (d.temp) w.appendChild(el('span', 'temp', d.temp));
-      day.appendChild(w);
-    }
+    updateDayWeather(day, d);
 
     if (d.chips && d.chips.length) {
       const list = el('ul', 'plan');
@@ -457,7 +538,11 @@ export function renderDays(container, days) {
           more.innerHTML = ICONS.info;
           more.setAttribute('aria-hidden', 'true');
           btn.appendChild(more);
-          btn.addEventListener('click', () => openChipPop(btn, { label: c.label, info }));
+          btn.addEventListener('click', () => {
+            // The label is never sent: it can name a child (birthdays). The colour class says what kind it is.
+            if (chipPopTrigger !== btn) track('chip_info_open', { kind: c.cls || 'chip-default' });
+            openChipPop(btn, { label: c.label, info });
+          });
           li.appendChild(btn);
         } else {
           li.className = cls;
@@ -472,16 +557,6 @@ export function renderDays(container, days) {
     }
     container.appendChild(day);
   });
-  scrollTodayIntoView(container);
-}
-
-function scrollTodayIntoView(container) {
-  if (!isMobile()) return;
-  const today = container.querySelector('.is-today');
-  if (!today) return;
-  requestAnimationFrame(() => {
-    container.scrollLeft = today.offsetLeft - (container.clientWidth - today.offsetWidth) / 2;
-  });
 }
 
 // ── Poster zoom (pinch, pan, double tap, double click) ──
@@ -495,6 +570,13 @@ export function initZoom(poster) {
   let lastDist = 0, panStart = null, lastTap = 0, gestured = false;
   let fitMode = 'auto';
   let align = 'left';
+  let zoomCounted = false;
+  // One poster_zoom per poster shown, however many times it is zoomed.
+  function countZoom(method) {
+    if (zoomCounted) return;
+    zoomCounted = true;
+    track('poster_zoom', { method, view: document.body.dataset.year || 'year4' });
+  }
 
   const flexX = () => (wrap.clientWidth - imgW) / 2;
   const flexY = () => (wrap.clientHeight - imgH) / 2;
@@ -574,6 +656,7 @@ export function initZoom(poster) {
     if (alt) img.alt = alt;
     if (img.getAttribute('src') !== src) {
       img.classList.remove('is-loaded');
+      zoomCounted = false;
       img.src = src;
     } else if (img.complete && img.naturalWidth) {
       ready();
@@ -603,6 +686,7 @@ export function initZoom(poster) {
       const [a, b] = e.touches;
       const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
       zoomAt((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, scale * dist / lastDist);
+      if (scale > baseScale * 1.1) countZoom('pinch');
       lastDist = dist;
     } else if (e.touches.length === 1 && panStart) {
       const nx = e.touches[0].clientX - panStart.x;
@@ -619,19 +703,19 @@ export function initZoom(poster) {
     lastDist = 0;
     if (e.changedTouches.length === 1 && e.touches.length === 0 && !gestured) {
       const now = Date.now();
-      if (now - lastTap < 300) toggleZoom(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      if (now - lastTap < 300) toggleZoom(e.changedTouches[0].clientX, e.changedTouches[0].clientY, 'double_tap');
       lastTap = now;
     }
     panStart = null;
   });
   wrap.addEventListener('touchcancel', () => { lastDist = 0; panStart = null; });
 
-  function toggleZoom(x, y) {
+  function toggleZoom(x, y, method) {
     if (scale > baseScale * 1.5) { scale = baseScale; clamp(); apply(); }
-    else zoomAt(x, y, baseScale * 2.5);
+    else { zoomAt(x, y, baseScale * 2.5); countZoom(method); }
   }
 
-  wrap.addEventListener('dblclick', e => toggleZoom(e.clientX, e.clientY));
+  wrap.addEventListener('dblclick', e => toggleZoom(e.clientX, e.clientY, 'double_click'));
 
   // Desktop drag when zoomed in.
   let dragging = null;
@@ -740,8 +824,7 @@ function syncBrowseHero(view, browseMonday, publishedMonday, heroes) {
     archive.removeAttribute('src');
     return;
   }
-  // The dated artwork is shown by the zoomable poster (see render): whole image on wide screens,
-  // filling the frame on tall ones, and pinch / wheel / double-tap zoom on both.
+  // Dated artwork uses the zoomable poster in render, starting with the whole image visible.
   archive.hidden = true;
   archive.removeAttribute('src');
   return archivePosterFor(view, browseMonday) || null;
@@ -757,6 +840,7 @@ function initWeekBrowse(getDisplayMonday, onStep) {
     const nav = browseNav(browseMonday, displayMonday);
     const target = delta < 0 ? nav.prev : nav.next;
     const views = readViews();
+    track('week_browse', { direction: delta < 0 ? 'prev' : 'next', week: target, view: views[0] });
     history.pushState({}, '', weekBrowseHref(target, displayMonday, views));
     onStep();
   };
@@ -816,6 +900,57 @@ function renderStrips(wrapper, models) {
     renderDays(strip, m.days);
     wrapper.appendChild(strip);
     m.strip = strip;
+  });
+}
+
+function initAdventPromo() {
+  const promo = document.getElementById('adventPromo');
+  const dismiss = document.getElementById('dismissAdventPromo');
+  if (!promo || !dismiss) return;
+  const key = 'dlphn:advent-promo-dismissed-2026';
+  try { promo.hidden = localStorage.getItem(key) === '1'; } catch { /* storage may be unavailable */ }
+  dismiss.addEventListener('click', () => {
+    promo.hidden = true;
+    try { localStorage.setItem(key, '1'); } catch { /* the banner is still hidden for this visit */ }
+    document.querySelector('#lookingAhead summary')?.focus();
+  });
+}
+
+// Homepage clicks worth counting (analytics.js sends nothing off dlphn.app, and nothing once turned off).
+function bindPageEvents() {
+  const viewName = () => {
+    const views = readViews();
+    return views.length > 1 ? 'both' : views[0];
+  };
+  const galleryLink = document.querySelector('.poster-action');
+  if (galleryLink) galleryLink.addEventListener('click', () => track('gallery_open', { view: viewName(), source: 'poster_button' }));
+  const promo = document.querySelector('.advent-promo-link');
+  if (promo) promo.addEventListener('click', () => track('advent_promo_click', { view: viewName() }));
+  const ahead = document.getElementById('lookingAhead');
+  if (ahead) {
+    // The panel is rebuilt on every render, so listen on the section. A click on the summary of a
+    // closed panel is the panel opening (the toggle itself follows the click).
+    ahead.addEventListener('click', e => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+      const summary = target.closest('summary');
+      if (summary && summary.parentElement && !summary.parentElement.open) {
+        track('looking_ahead_open', { view: viewName() });
+        return;
+      }
+      const link = target.closest('.ahead-links a');
+      if (link) {
+        const item = link.closest('[data-event], [data-reminder]');
+        track('looking_ahead_link', { item: item ? (item.dataset.event || item.dataset.reminder || '') : '' });
+      }
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !(e.target instanceof Element)) return;
+    const panel = e.target.closest('.ahead-panel[open], .week-schedule[open]');
+    if (!panel) return;
+    panel.open = false;
+    panel.querySelector('summary').focus();
   });
 }
 
@@ -917,37 +1052,33 @@ export function initWeekPage(sources = {}) {
     if (galleryLink) galleryLink.href = galleryHref(primary.view);
     let quizEligible = false;
     if (chrome && chrome.poster) {
-      let eligible = false;
+      const roundPoster = (primary.view === 'reception' && quizRound?.posterReception) || quizRound?.poster;
       try {
         const cfg = sources.weeklyQuiz || null;
         const weekId = weekIdOf(primary);
         if (quiz && quizRound && cfg) {
           if (quizPreview) {
-            eligible = Array.isArray(cfg.views) && cfg.views.includes(primary.view);
+            quizEligible = Array.isArray(cfg.views) && cfg.views.includes(primary.view);
           } else {
             let effectiveCfg = cfg;
             if (primary.view === 'reception' && cfg.weekIds && cfg.weekIds.reception === 'current') {
               effectiveCfg = { ...cfg, weekId }; // Reception weeks are live-date based: keep the quiz available all current week
             }
-            eligible = resolveEligibility({ config: effectiveCfg, round: quizRound, roundReady: isReady(quizRound), primaryView: primary.view, weekId }).eligible;
+            quizEligible = resolveEligibility({ config: effectiveCfg, round: quizRound, roundReady: isReady(quizRound), primaryView: primary.view, weekId }).eligible;
           }
         }
-        const roundPoster = (primary.view === 'reception' && quizRound && quizRound.posterReception) ? quizRound.posterReception : quizRound && quizRound.poster;
-        if (eligible && roundPoster && roundPoster.src) {
-          chrome.poster.setImage(roundPoster.src, roundPoster.alt || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`, { fit: roundPoster.fit || 'contain' });
-        } else {
-          const p = posters[primary.view];
-          chrome.poster.setImage(p && p.src, (p && p.alt) || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
-        }
-        if (quiz) quiz.updateContext({ primaryView: primary.view, weekId, eligible });
-        quizEligible = eligible;
+        if (quiz) quiz.updateContext({ primaryView: primary.view, weekId, eligible: quizEligible });
       } catch {
-        const p = posters[primary.view];
-        chrome.poster.setImage(p && p.src, (p && p.alt) || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
+        quizEligible = false;
       }
-    }
-    if (dated && chrome && chrome.poster && !quizEligible) {
-      chrome.poster.setImage(dated.src, `${dated.week} poster, ${dated.dates}`, 'No poster yet.', { fit: 'auto', align: 'center' });
+      if (quizEligible && roundPoster?.src) {
+        chrome.poster.setImage(roundPoster.src, roundPoster.alt || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`, { fit: roundPoster.fit || 'contain' });
+      } else if (dated) {
+        chrome.poster.setImage(dated.src, `${dated.week} poster, ${dated.dates}`, 'No poster yet.', { fit: 'contain' });
+      } else {
+        const fallback = posters[primary.view];
+        chrome.poster.setImage(fallback?.src, fallback?.alt || `This week's poster for ${primary.label}`, `No ${primary.label} poster yet.`);
+      }
     }
     syncQuizMenuEntry(quizEligible);
     if (wrapper) renderStrips(wrapper, models);
@@ -957,12 +1088,20 @@ export function initWeekPage(sources = {}) {
     // /data.json weather goes on whichever week is shown, by date, for both year groups.
     loadWeather().then(entries => {
       if (!entries || !entries.length) return;
-      models.forEach(m => { mergeWeather(m.days, entries); if (m.strip) renderDays(m.strip, m.days); });
+      for (const model of models) {
+        if (!model.strip?.isConnected) continue;
+        mergeWeather(model.days, entries);
+        const days = orderDaysForStrip(model.days);
+        model.strip.querySelectorAll('.day').forEach((card, i) => updateDayWeather(card, days[i]));
+      }
+      positionChipPop();
     });
   }
 
   chrome = initChrome(render);
   initWeekBrowse(displayMonday, render);
+  initAdventPromo();
+  bindPageEvents();
   initChristmasCountdown(document.getElementById('xmasCountdown'));
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);

@@ -4,6 +4,7 @@ import { onPress } from '../input.js';
 import { getBest } from '../records.js';
 import { applyFacing } from '../facing.js';
 import { needsTightFrame, followScreenX, GAME_W, syncFrame } from '../frame.js';
+import { track } from '../../../src/analytics.js';
 
 const FONT = '"Press Start 2P", monospace';
 
@@ -66,6 +67,7 @@ export class RaceScene extends Phaser.Scene {
     this.racing = false;
     this.raceTime = 0;
     this.ended = false;
+    track('game_start', { game: 'hurdles' });
     const frame = syncFrame(this.scale, { fit: Phaser.Scale.FIT, envelop: Phaser.Scale.ENVELOP });
     this.tight = frame.tight;
     this.view = frame.view;
@@ -341,6 +343,15 @@ export class RaceScene extends Phaser.Scene {
     if (this.ended) return;
     this.ended = true;
     this.racing = false;
+    // Score is the race time in seconds (lower is better), as on the result screen.
+    const time = this.player.finishTime ?? this.raceTime;
+    const rival = this.rival.finishTime;
+    track('game_end', {
+      game: 'hurdles',
+      score: Math.round(time * 100) / 100,
+      finished: this.player.finishTime != null,
+      won: rival == null || time < rival
+    });
     this.scene.start('Result', {
       playerTime: this.player.finishTime ?? this.raceTime,
       rivalTime: this.rival.finishTime

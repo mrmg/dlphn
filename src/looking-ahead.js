@@ -64,7 +64,9 @@ export function renderLookingAhead(container, data, views, today = londonDateKey
   if (!container) return;
   const { events, reminders } = upcomingFor(data, views, today);
   const signature = views.join(' ');
-  const wasOpen = container.dataset.views === signature && container.querySelector('details')?.open;
+  const sameView = container.dataset.views === signature;
+  const wasOpen = sameView && container.querySelector('details')?.open;
+  const hadFocus = sameView && container.contains(document.activeElement);
   container.dataset.views = signature;
   container.replaceChildren();
   const panel = node('details', 'ahead-panel');
@@ -72,10 +74,14 @@ export function renderLookingAhead(container, data, views, today = londonDateKey
   const summary = node('summary', 'ahead-summary');
   summary.append(node('span', 'ahead-title', 'Looking ahead'));
   summary.append(node('span', 'ahead-next', events.length ? `${dateLabel(events[0])} · ${events[0].title}` : 'No upcoming dates'));
-  summary.append(node('span', 'ahead-caret', '⌄'));
+  const caret = node('span', 'ahead-caret', '⌄');
+  caret.setAttribute('aria-hidden', 'true');
+  summary.append(caret);
   panel.append(summary);
   const body = node('div', 'ahead-body');
   const label = views.length > 1 ? 'Year 4 and Reception' : views[0] === 'reception' ? 'Reception' : 'Year 4';
+  body.tabIndex = 0;
+  body.setAttribute('role', 'region');
   body.setAttribute('aria-label', `${label}, upcoming dates and reminders`);
   body.append(node('p', 'ahead-intro', `${label} · School calendar and parent updates`));
   let month = null;
@@ -114,4 +120,5 @@ export function renderLookingAhead(container, data, views, today = londonDateKey
   }
   panel.append(body);
   container.append(panel);
+  if (hadFocus) summary.focus({ preventScroll: true });
 }

@@ -15,6 +15,7 @@ import { createMusic } from './music.js';
 import { createVault, readLinkKey, VaultError } from './vault.js';
 import { createUI } from './ui.js';
 import { tick, tween, wait, ease, setTimeScale } from './anim.js';
+import { track, isOptedOut, setOptOut } from '../../src/analytics.js'; // also counts the page view (never sends the #k= key)
 
 const OPENED_KEY = 'dlphn-advent-opened-2026';
 
@@ -62,6 +63,27 @@ function loadImage(url) {
   });
 }
 
+// The cubby wall behind a game door: a little card with music notes and the game's name.
+function appPoster(title) {
+  const c = document.createElement('canvas');
+  c.width = 640; c.height = 480;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f6e7c8';
+  g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#14233f';
+  g.lineWidth = 14;
+  g.strokeRect(22, 22, c.width - 44, c.height - 44);
+  g.fillStyle = '#b5382e';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = '700 150px Georgia, serif';
+  g.fillText('\u266B', c.width / 2, 190);
+  g.fillStyle = '#14233f';
+  g.font = '700 52px Georgia, serif';
+  g.fillText(title || 'Play', c.width / 2, 350, c.width - 100);
+  return c;
+}
+
 // First frame of a video, as a still for the cubby wall.
 function videoPoster(url) {
   return new Promise((resolve, reject) => {
@@ -89,7 +111,7 @@ async function fetchContent(door) {
   const content = await vault.openDay(door.day);
   const first = content.items[0];
   try {
-    const src = first.type === 'video' ? await videoPoster(first.url) : await loadImage(first.url);
+    const src = content.app ? appPoster(content.title) : first.type === 'video' ? await videoPoster(first.url) : await loadImage(first.url);
     const tex = new THREE.Texture(src);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
@@ -104,6 +126,7 @@ async function fetchContent(door) {
 
 function explain(err, door) {
   const code = err instanceof VaultError ? err.code : 'network';
+  track('door_error', { day: door.day, code });
   if (code === 'no-key') return 'To see inside, open the calendar from the link shared in the Year 4 group.';
   if (code === 'bad-key') return 'That link does not unlock this calendar. Please use the one from the Year 4 group.';
   if (code === 'locked') return `Door ${door.day} opens on ${door.day} December.`;
@@ -147,12 +170,14 @@ async function onDoor(door) {
   if (!vaultState) refreshState();
   if (!vaultState || !vault.isReleased(door.day)) {
     // Locked (or we cannot tell yet): the door only knocks against its latch.
+    track('door_tap', { day: door.day, state: 'locked' });
     ui.toast(`Door ${door.day} opens on ${door.day} December`);
     rattleDoor(door, ctx);
     return;
   }
   busy = true;
   ui.clearHint();
+  track('door_tap', { day: door.day, state: door.isOpen ? 'reopen' : 'open', has_key: vault.hasKey });
   const back = controls.zoomLevel > 1.25 ? controls.state : controls.homeState;
   back.az = 0; back.pol = 0;
   try {
@@ -255,7 +280,7 @@ async function boot() {
     if (door && vault.isReleased(day)) door.setOpenInstant(rest);
   }
 
-  ui.onReset = resetDoors;
+  ui.onReset = () => { track('doors_reset'); resetDoors(); };
   ui.onHome = () => controls.home();
   ui.onSound = (on) => { audio.unlock(); audio.setMuted(!on); };
   ui.onMusic = (on) => { audio.unlock(); music.start(); music.setOn(on); };
@@ -268,7 +293,10 @@ async function boot() {
 
   document.body.classList.add('ready');
 
+  privacyLine();
+  track('calendar_ready', { calendar: 'advent', has_key: vault.hasKey, doors_opened_before: Object.keys(opened).length });
   await ui.waitForStart();
+  track('calendar_start', { calendar: 'advent', has_key: vault.hasKey });
   audio.unlock();
   music.start();
   intro();
@@ -277,6 +305,25 @@ async function boot() {
   for (const door of doors.values()) {
     if (door.isOpen && vault.hasKey) await fetchContent(door).catch(() => null);
   }
+}
+
+// The start screen says that visits are counted, with a one-tap way to turn it off (UK PECR).
+function privacyLine() {
+  const credit = document.querySelector('.curtain-credit');
+  if (!credit) return;
+  const p = document.createElement('p');
+  p.className = 'curtain-credit curtain-privacy';
+  const render = () => {
+    const off = isOptedOut();
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'curtain-link';
+    b.textContent = off ? 'Turn it back on' : 'Turn it off';
+    b.addEventListener('click', () => { if (!off) track('analytics_off'); setOptOut(!off); render(); });
+    p.replaceChildren(off ? 'Visit counting is off on this device. ' : 'We count visits with Google Analytics to see which doors get opened. No names. ', b);
+  };
+  render();
+  credit.after(p);
 }
 
 async function intro() {

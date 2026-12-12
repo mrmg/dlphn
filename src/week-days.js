@@ -140,6 +140,7 @@ export function mergeWeather(days, entries) {
 // Each day gets `closed`: null on a school day, else the reason ('Weekend', 'Half term', 'INSET day', ...).
 // On a closed weekday the fixed timetable is skipped; one-off activities written for that day still show.
 // options.closedOn(isoDate) overrides the term-date lookup (pass () => null to ignore closures).
+// options.extras adds date-specific activities to the day's chips.
 export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = null, options = {}) {
   if (!data || !Array.isArray(data.days)) return [];
   const closedOn = typeof options.closedOn === 'function' ? options.closedOn : closedReason;
@@ -151,13 +152,15 @@ export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = n
     // A week that starts in December runs into January of the next year.
     const year = monthIndex < data.startMonth - 1 ? data.year + 1 : data.year;
     const date = new Date(year, monthIndex, d.date);
-    const closed = closedOn(localDateKey(date)) || null;
+    const key = localDateKey(date);
+    const closed = closedOn(key) || null;
     const schoolDay = !isWeekendDate(date);
     const schoolClosed = Boolean(closed) && schoolDay;
     const fixed = (!d.replace && !schoolClosed && schoolDay && recurring && recurring[String(d.name).toLowerCase().slice(0, 3)]) || [];
     const chips = [];
     fixed.forEach(a => addChip(chips, a, rules));
     (d.activities || []).forEach(a => addChip(chips, a, rules));
+    (options.extras?.[key] || []).forEach(a => addChip(chips, a, rules));
     return {
       name: d.name,
       date: d.date,
@@ -166,7 +169,7 @@ export function daysFromWeekData(data, rules = DEFAULT_CHIP_RULES, timetable = n
       temp: d.temp,
       chips,
       closed,
-      isToday: localDateKey(date) === todayKey,
+      isToday: key === todayKey,
       isWeekend: !schoolDay,
       dateObj: date
     };

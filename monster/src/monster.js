@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
-import { getAnalytics, logEvent } from 'firebase/analytics';
+import { track } from '../../src/analytics.js';
 import { generateMonsterImage } from './services/monsterService.js';
 
 // Initialize Firebase
@@ -15,33 +15,15 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const functions = getFunctions(app);
-const analytics = getAnalytics(app);
 
-// Analytics tracking functions
+// Analytics: the site-wide module (src/analytics.js) counts the page view and honours the
+// visit-counting switch; these keep their event names. No typed text, no image URLs.
 function trackEvent(eventName, parameters = {}) {
-    try {
-        logEvent(analytics, eventName, {
-            ...parameters,
-            page: 'monster_creator',
-            timestamp: new Date().toISOString()
-        });
-        console.log('Analytics event:', eventName, parameters);
-    } catch (error) {
-        console.warn('Analytics tracking error:', error);
-    }
-}
-
-function trackPageView() {
-    trackEvent('page_view', {
-        page_title: 'Monster Creator',
-        page_location: '/monster/'
-    });
+    const { image_url, error_message, ...safe } = parameters;
+    track(eventName, safe);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Track page view
-    trackPageView();
-    
     const generateBtn = document.getElementById('generateBtn');
     const clearBtn = document.getElementById('clearBtn');
     const ideasBtn = document.getElementById('ideasBtn');

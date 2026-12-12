@@ -78,3 +78,7 @@ advent/progress/
 advent/art-src/**/*.png
 advent/art-src/**/*.jpg
 advent/art-src/**/*.webp
+
+# Encrypted advent vault builds: hundreds of MB with new file names every build. Hosting serves them from dist/.
+public/advent/vault/
+dist/advent/vault/

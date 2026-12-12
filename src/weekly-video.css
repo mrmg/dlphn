@@ -24,9 +24,6 @@
 .weekly-video-status:empty{display:none}
 .has-weekly-video .poster-action{top:12px;bottom:auto;right:12px;z-index:3}
 @media (max-height:500px){
-  /* Keep a usable player in landscape rather than letting the day cards consume it. */
-  .week-page:has(.weekly-video) #dayStrip{max-height:25dvh;overflow-y:auto}
-  .week-page:has(.weekly-video) .ahead-body{max-height:16dvh}
   .weekly-video-play{min-height:88px;padding:12px;gap:8px;font-size:14px}
   .weekly-video-triangle{border-top-width:14px;border-bottom-width:14px;border-left-width:24px}
 }

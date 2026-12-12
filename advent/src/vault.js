@@ -6,7 +6,7 @@
 //   R_d only exists in the server's /api/advent/state response, and only once
 //   day d has been released by the server clock.
 
-const SESSION_KEY = 'dlphn-advent-k';
+const SAVED_KEY = 'dlphn-advent-k';
 const MAGIC = [0x44, 0x4c, 0x41, 0x31]; // "DLA1"
 const HEADER_BYTES = 16;
 const TAG_BYTES = 16;
@@ -43,19 +43,27 @@ function toHex(bytes) {
   return s;
 }
 
-function sessionStore() {
-  try {
-    return typeof sessionStorage !== 'undefined' ? sessionStorage : null;
-  } catch {
-    return null;
+/** Where the key is remembered: localStorage (survives closing the tab), then this tab's session. */
+function keyStores() {
+  const stores = [];
+  for (const name of ['localStorage', 'sessionStorage']) {
+    try {
+      if (globalThis[name]) stores.push(globalThis[name]);
+    } catch {
+      /* storage blocked */
+    }
   }
+  return stores;
 }
 
 function validKey(k) {
   return typeof k === 'string' && k.length > 0 && k.length <= 128 && B64URL.test(k);
 }
 
-/** Link key from `#k=` then `?k=`; remembered in sessionStorage as a fallback. */
+/**
+ * Link key from `#k=` then `?k=`. A key in the link is remembered on the device, so a family needs
+ * the link only once; a different key in a later link replaces it.
+ */
 export function readLinkKey(location = window.location) {
   let key = null;
   try {
@@ -65,21 +73,26 @@ export function readLinkKey(location = window.location) {
   } catch {
     key = null;
   }
-  const store = sessionStore();
+  const stores = keyStores();
   if (key) {
-    try {
-      store?.setItem(SESSION_KEY, key);
-    } catch {
-      /* private mode etc. */
+    for (const store of stores) {
+      try {
+        store.setItem(SAVED_KEY, key);
+      } catch {
+        /* private mode etc. */
+      }
     }
     return key;
   }
-  try {
-    const saved = store?.getItem(SESSION_KEY);
-    return validKey(saved) ? saved : null;
-  } catch {
-    return null;
+  for (const store of stores) {
+    try {
+      const saved = store.getItem(SAVED_KEY);
+      if (validKey(saved)) return saved;
+    } catch {
+      /* try the next one */
+    }
   }
+  return null;
 }
 
 function aesGcmParams(iv, aad) {
@@ -261,6 +274,12 @@ export function createVault({
     if (!index || index.v !== 1 || index.day !== day || !Array.isArray(index.items)) {
       throw new VaultError('corrupt', `day ${day} has an unreadable index`);
     }
+    // A door may hold a small game instead of media (scripts/advent-vault-lib.mjs, APP_ID).
+    const app = index.app === undefined ? null : index.app;
+    if (app !== null && (typeof app !== 'string' || !/^[a-z][a-z0-9-]{0,39}$/.test(app))) {
+      throw new VaultError('corrupt', `day ${day} names an invalid app`);
+    }
+    if (!index.items.length && !app) throw new VaultError('corrupt', `day ${day} is empty`);
 
     const total = index.items.reduce((n, it) => n + (Number(it.bytes) || 0), 0);
     let done = 0;
@@ -289,6 +308,8 @@ export function createVault({
           caption: typeof it.caption === 'string' ? it.caption : '',
           width: Number.isFinite(it.width) ? it.width : null,
           height: Number.isFinite(it.height) ? it.height : null,
+          // A video with no sound track: the viewer leaves the music playing under it.
+          silent: it.type === 'video' && isSilentVideo(parts),
           url,
         });
       }
@@ -301,6 +322,7 @@ export function createVault({
       day,
       title: typeof index.title === 'string' ? index.title : `Day ${day}`,
       caption: typeof index.caption === 'string' ? index.caption : '',
+      app,
       items,
       dispose() {
         for (const u of urls.splice(0)) URL.revokeObjectURL(u);
@@ -338,4 +360,38 @@ export function createVault({
       cache.clear();
     },
   };
+}
+
+/**
+ * True only when a decrypted video is an MP4 or MOV with a picture track and no sound track, so
+ * the calendar music can carry on under it. Anything it cannot read counts as possibly having sound.
+ *
+ * Every track in such a file has a handler box: the letters "hdlr", eight more bytes, then "vide"
+ * for pictures or "soun" for sound. The file arrives as chunks, so the end of each chunk is carried
+ * into the next to catch a handler that straddles two of them.
+ *
+ * @param {Uint8Array[]} parts the file's bytes, in order
+ */
+export function isSilentVideo(parts) {
+  const REACH = 16; // "hdlr" (4) + version, flags and a reserved word (8) + the handler type (4)
+  const is = (b, i, word) => b[i] === word.charCodeAt(0) && b[i + 1] === word.charCodeAt(1) && b[i + 2] === word.charCodeAt(2) && b[i + 3] === word.charCodeAt(3);
+  const join = (a, b) => { const out = new Uint8Array(a.length + b.length); out.set(a); out.set(b, a.length); return out; };
+
+  let head = new Uint8Array(0); // the first 8 bytes: an MP4 or MOV starts with an "ftyp" box
+  let carry = new Uint8Array(0);
+  let picture = false;
+  for (const part of parts) {
+    if (!part || !part.length) continue;
+    if (head.length < 8) head = join(head, part.subarray(0, 8 - head.length));
+    const bytes = carry.length ? join(carry, part) : part;
+    // indexOf is a native search for the letter "h", so a large video costs milliseconds, not seconds.
+    const last = bytes.length - REACH;
+    for (let i = bytes.indexOf(0x68); i !== -1 && i <= last; i = bytes.indexOf(0x68, i + 1)) {
+      if (!is(bytes, i, 'hdlr')) continue;
+      if (is(bytes, i + 12, 'soun')) return false;
+      if (is(bytes, i + 12, 'vide')) picture = true;
+    }
+    carry = bytes.subarray(Math.max(0, bytes.length - (REACH - 1)));
+  }
+  return picture && head.length === 8 && is(head, 4, 'ftyp');
 }

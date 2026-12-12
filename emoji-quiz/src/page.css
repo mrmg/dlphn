@@ -1,0 +1,50 @@
+/* Guess the film on its own page (/emoji-quiz): the door 13 game outside the advent calendar, on
+   the calendar's night-blue backdrop, with the colours and font the game's styles expect. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --cream: #f6e7c8;
+  --navy: #14233f;
+  --gold: #e9bd5b;
+  --red: #b5382e;
+  --green: #1f5a3c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(233, 189, 91, 0.18), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(181, 56, 46, 0.18), transparent 45%),
+    #0d1830;
+  color: var(--cream);
+  font: 16px/1.4 'Outfit', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.eq-page {
+  display: grid; justify-items: center; align-items: start;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));
+}
+@media (min-height: 760px) { .eq-page { padding-top: calc(min(6vh, 56px) + env(safe-area-inset-top)); } }
+.eq-host { width: 100%; display: grid; justify-items: center; }
+
+.eq-back {
+  position: fixed; z-index: 10;
+  bottom: max(14px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left));
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px;
+  background: rgba(13, 24, 48, 0.85); box-shadow: inset 0 0 0 1px rgba(246, 231, 200, 0.25);
+  color: var(--cream); font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.eq-back:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Before the game opens: the game's own card, with a date. */
+.eq-soon { text-align: center; }
+.eq-soon .eq-emoji { font-size: 52px; line-height: 1.2; margin: 4px 0 10px; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }

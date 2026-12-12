@@ -85,11 +85,20 @@ export function parseTrack(text) {
 const sumDur = (bar) => bar.reduce((s, n) => s + n.dur, 0);
 
 // Triads, rooted around C3..G3 so the accompaniment sits under the melody.
+// (A, Bb and B are rooted just below C3, in the second octave, to stay in the same register.)
 export const CHORDS = {
   C: [48, 52, 55],
   D: [50, 54, 57],
   F: [53, 57, 60],
   G: [55, 59, 62],
+  A: [45, 49, 52],
+  Am: [45, 48, 52],
+  Bb: [46, 50, 53],
+  B: [47, 51, 54],
+  Bm: [47, 50, 54],
+  Dm: [50, 53, 57],
+  Em: [52, 55, 59],
+  Gm: [55, 58, 62],
 };
 
 // Accompaniment patterns: [offset in beats within the bar, what to play].
@@ -197,6 +206,11 @@ export function songBeats(song) {
  * Flatten a song to a sorted list of timed notes:
  *   { beat, dur, midi, track: 'melody' | 'bass', vel }
  * The melody is lifted one octave (music-box register); accompaniment stays low.
+ *
+ * Optional `song.barBeats`: the length in beats of each chord bar (after the pickup), for a tune
+ * that changes metre (The Twelve Days of Christmas alternates 4/4 and 3/4). Without it every bar
+ * is one bar of `song.meter`. Accompaniment never starts after the melody has ended, so a short
+ * final bar (one that completes the pickup) gets no trailing chord.
  */
 export function songEvents(song, { melodyShift = 12 } = {}) {
   const { melody, chords } = songBars(song);
@@ -208,12 +222,15 @@ export function songEvents(song, { melodyShift = 12 } = {}) {
       beat += n.dur;
     }
   }
-  const len = barBeats(song.meter);
+  const end = beat;
+  const meterLen = barBeats(song.meter);
   const steps = PATTERNS[song.pattern];
+  let barStart = song.pickup;
   chords.forEach((barChords, i) => {
-    const barStart = song.pickup + i * len;
+    const len = song.barBeats ? song.barBeats[i] : meterLen;
+    if (!(len > 0)) throw new Error(`Bad barBeats entry ${i} in ${song.id}`);
     for (const [off, spec] of steps) {
-      if (off >= len) continue;
+      if (off >= len || barStart + off >= end - EPS) continue;
       const which = Math.min(barChords.length - 1, Math.floor((off / len) * barChords.length));
       const chord = CHORDS[barChords[which]];
       if (!chord) throw new Error(`Unknown chord ${barChords[which]} in ${song.id}`);
@@ -221,6 +238,7 @@ export function songEvents(song, { melodyShift = 12 } = {}) {
         events.push({ beat: barStart + off, dur: 1, midi, track: 'bass', vel: spec === 'r' ? 0.62 : 0.4 });
       }
     }
+    barStart += len;
   });
   return events.sort((a, b) => a.beat - b.beat);
 }
@@ -945,11 +963,18 @@ function createMusic(ctx, { bufs, musicBus, musicVerbIn, autoTick }) {
 
   const kit = (s = session) => ({ ctx, out: s.input, pitch: 1, bufs, panner: null });
 
-  /** Schedule a whole song at once starting at t0 on its own session. Returns the end time. */
-  function scheduleSong(id, t0) {
-    const song = SONGS.find((s) => s.id === id);
+  /**
+   * Schedule a whole song at once starting at t0 on its own session. Returns the end time.
+   * `id` is an id from SONGS or a song object; `part` = { from, to } in beats plays only that stretch.
+   */
+  function scheduleSong(id, t0, part = null) {
+    const song = id && typeof id === 'object' ? id : SONGS.find((s) => s.id === id);
     if (!song) return 0;
-    const { events, beats } = eventsFor(song);
+    let { events, beats } = song === id ? { events: songEvents(song), beats: songBeats(song) } : eventsFor(song);
+    if (part) {
+      events = songPart(events, part.from, part.to);
+      beats = part.to - part.from;
+    }
     const k = kit(makeSession());
     for (const ev of events) playNote(k, t0 + ev.beat * (60 / song.bpm) + rnd(0, 0.006), ev);
     return t0 + beats * (60 / song.bpm);
@@ -1198,4 +1223,38 @@ export function createAudio(options = {}) {
     get unlocked() { return !!ctx; },
     get state() { return ctx ? ctx.state : 'locked'; },
   };
+}
+
+// ---------------------------------------------------------------------------
+// Rendering a song on its own (the carol quiz behind a door)
+// ---------------------------------------------------------------------------
+
+/**
+ * The notes of [from, to) beats, moved to start at beat 0 (pure). A note that runs past `to` is
+ * shortened to end there; accompaniment that started before `from` is left out.
+ */
+export function songPart(events, from, to) {
+  const e = 1e-9;
+  return events
+    .filter((ev) => ev.beat >= from - e && ev.beat < to - e)
+    .map((ev) => ({ ...ev, beat: ev.beat - from, dur: Math.min(ev.dur, to - ev.beat) }));
+}
+
+const SOLO_MUSIC_LEVEL = 0.5; // a song played on its own, not under the page; peak-normalised afterwards
+
+/**
+ * Render a song (or the part from..to, in beats) to a mono AudioBuffer with the music-box voice,
+ * faster than real time. Needs OfflineAudioContext (any browser that runs the calendar).
+ */
+export async function renderSong(song, { from = 0, to = null, sampleRate = 44100, tail = 2.6 } = {}) {
+  const OAC = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext;
+  if (!OAC) throw new Error('no OfflineAudioContext');
+  const end = to ?? songBeats(song);
+  const lead = 0.08;
+  const seconds = lead + ((end - from) * 60) / song.bpm + tail;
+  const ctx = new OAC(1, Math.ceil(seconds * sampleRate), sampleRate);
+  const engine = createEngine(ctx, { autoTick: false });
+  engine.musicBus.gain.value = SOLO_MUSIC_LEVEL;
+  engine.music.scheduleSong(song, lead, { from, to: end });
+  return ctx.startRendering();
 }

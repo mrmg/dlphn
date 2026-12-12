@@ -1,4 +1,13 @@
 // User-initiated weekly video: audible playback, no autoplay or looping.
+import { track } from './analytics.js';
+
+// The dated part of the file name (video_2026-11-02.mp4), so plays can be told apart by week.
+function videoWeek(video) {
+  const src = video.currentSrc || (video.querySelector('source') || {}).src || '';
+  const m = /(\d{4}-\d{2}-\d{2})/.exec(src);
+  return m ? m[1] : '';
+}
+
 export function initWeeklyVideo(poster) {
   const video = poster.querySelector('#weeklyVideo');
   const button = poster.querySelector('#weeklyVideoPlay');
@@ -20,6 +29,7 @@ export function initWeeklyVideo(poster) {
   }
 
   async function start() {
+    track('video_play', { video: videoWeek(video), from_start: video.ended || video.currentTime < 0.5 });
     status.textContent = '';
     if (failed) {
       failed = false;
@@ -47,6 +57,7 @@ export function initWeeklyVideo(poster) {
     showPlay(video.ended ? 'Play again with sound' : 'Resume with sound');
   });
   video.addEventListener('ended', () => {
+    track('video_complete', { video: videoWeek(video) });
     // Leave the final frame visible; rewind only on the next deliberate play.
     video.pause();
     showPlay('Play again with sound');

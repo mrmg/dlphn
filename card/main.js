@@ -1,3 +1,5 @@
+import { track } from '../src/analytics.js';
+
 const canvas = document.getElementById('cardCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -887,7 +889,7 @@ if (downloadBtn) downloadBtn.addEventListener('click', ()=>{
   const pos = posSelect.value;
   const overall = calcOverall();
   const statsCount = getCurrentStatsCount();
-  logAnalytics('fc_card_download', { house, variant, country, pos, overall, statsCount, bgRemoved: !!bgActive });
+  logAnalytics('fc_card_download', { house, variant, country, pos, overall, stats_count: statsCount, bg_removed: !!bgActive });
 });
 
 async function doDownload(){
@@ -938,7 +940,7 @@ async function doDownload(){
   const pos = posSelect.value;
   const overall = calcOverall();
   const statsCount = getCurrentStatsCount();
-  logAnalytics('fc_card_download', { house, variant, country, pos, overall, statsCount, bgRemoved: !!bgActive });
+  logAnalytics('fc_card_download', { house, variant, country, pos, overall, stats_count: statsCount, bg_removed: !!bgActive });
 }
 
 function setUploadAsDownload(on){
@@ -1056,10 +1058,10 @@ if (houseSelect) {
   });
 }
 
+// Event names are unchanged from the Firebase Analytics days; the shared module drops anything long
+// (the player name is never passed).
 function logAnalytics(name, params){
-  if (typeof window !== 'undefined' && typeof window.analyticsLogEvent === 'function') {
-    try { window.analyticsLogEvent(name, params || {}); } catch(_) {}
-  }
+  track(name, params || {});
 }
 
 // When controls change after activation, re-run masking

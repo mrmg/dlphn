@@ -47,7 +47,7 @@ test('Reception homework and kit stay scoped, with all supplied activities', () 
   assert.ok(!upcomingFor(LOOKING_AHEAD, ['reception'], '2026-11-21').reminders.some(r => r.id === 'reception-forest-kit-nov'));
 });
 
-test('December dates preserve year scopes and visibly flag conflicting parent details', () => {
+test('December dates use the latest school and class notices', () => {
   const rec = upcomingFor(LOOKING_AHEAD, ['reception'], '2026-11-16');
   const y4 = upcomingFor(LOOKING_AHEAD, ['year4'], '2026-11-16');
   for (const id of ['norden', 'pre-prep-show', 'early-years-party']) {
@@ -55,21 +55,48 @@ test('December dates preserve year scopes and visibly flag conflicting parent de
     assert.ok(!y4.events.some(e => e.id === id));
   }
   assert.equal(rec.events.find(e => e.id === 'early-years-party').date, '2026-12-09');
+  const showNote = rec.events.find(e => e.id === 'pre-prep-show').note;
+  for (const detail of ['13:50', '14:00', 'show outfit', 'wrapped gift', '£10']) assert.ok(showNote.includes(detail), detail);
+  assert.match(rec.events.find(e => e.id === 'charities').note, /£10 in coins.*sealed zip-lock bag/);
+  assert.match(y4.events.find(e => e.id === 'charities-year4').note, /14:30–15:30.*13:30–15:30.*named purse or wallet.*morning drop-off/);
+  assert.match(rec.events.find(e => e.id === 'term-end').note, /Reception collection at 15:00/);
+  const year4Pickup = y4.events.find(e => e.id === 'term-end-year4').note;
+  assert.match(year4Pickup, /Year 4 collection at 15:35/);
+  assert.doesNotMatch(year4Pickup, /15:30/);
   for (const ahead of [rec, y4]) {
     const concert = ahead.events.find(e => e.id === 'carol-concert');
     assert.equal(concert.date, '2026-12-08');
-    for (const detail of ['Tuesday 8 December', '18:30', '19:00–20:00', 'Thursday 10 December']) assert.ok(concert.note.includes(detail));
+    for (const detail of ['Tuesday 8 December', '18:30', '19:00–20:00']) assert.ok(concert.note.includes(detail));
     assert.ok(!JSON.stringify(concert).includes('CAROLS'), 'ticket password stays off the public page');
-    const fair = ahead.events.find(e => e.id === 'charities');
-    assert.match(fair.note, /13:30–15:30/);
-    assert.match(fair.note, /15:00/);
-    assert.match(ahead.events.find(e => e.id === 'term-end').note, /Full school day/);
+    const lastDay = ahead.events.find(e => e.title === 'Last day of term');
+    assert.match(lastDay.note, /Full school day.*No clubs or After School Care/);
     const gifts = ahead.reminders.find(r => r.id === 'christmas-gifts');
     assert.match(gifts.note, /Monday 30 November/);
     assert.equal(gifts.links, undefined, 'no invented donation URL');
-    assert.match(ahead.events.find(e => e.id === 'term-end').note, /No clubs/);
   }
+  assert.ok(rec.reminders.some(r => r.id === 'reception-no-homework-dec'));
+  assert.ok(!y4.reminders.some(r => r.id === 'reception-no-homework-dec'));
   for (const view of ['year4', 'reception']) {
     assert.equal(upcomingFor(LOOKING_AHEAD, [view], '2026-12-16').reminders.length, 0);
   }
+});
+
+test('December day cards show the one-off class events on their dates', () => {
+  const week = buildWeekStrips(resolveWeekSlice('2026-12-07', config), config);
+  const year4Tuesday = week.year4[1].chips;
+  const forestSchool = year4Tuesday.find(c => c.label === 'Extra Forest School (4A and 4B)');
+  assert.match(forestSchool.info, /Lessons 4 and 5.*outdoor footwear and waterproofs/);
+  assert.ok(year4Tuesday.some(c => c.label === 'Reading book'));
+  assert.ok(!week.reception[1].chips.some(c => c.label === forestSchool.label));
+  assert.ok(year4Tuesday.some(c => c.label === 'Bring Secret Santa gift'));
+  assert.match(week.year4[2].chips.find(c => c.label === 'House Music').info, /House T-shirt/);
+  assert.ok(week.year4[4].chips.some(c => c.label === 'Secret Santa gift exchange'));
+  for (const view of ['year4', 'reception']) {
+    assert.ok(week[view][4].chips.some(c => c.label === 'Whole-school Christmas lunch'));
+  }
+  assert.ok(week.reception[4].chips.some(c => c.label === 'Forest School'));
+
+  const lastWeek = buildWeekStrips(resolveWeekSlice('2026-12-14', config), config);
+  assert.match(lastWeek.year4[1].chips.find(c => c.label === 'Year 4 class party').info, /Clippers.*nut-free/);
+  assert.ok(!lastWeek.reception[1].chips.some(c => c.label === 'Year 4 class party'));
 });

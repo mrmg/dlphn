@@ -196,6 +196,17 @@ video.viewer-media { background: #000; }
   font-size: 17px; line-height: 1.35; color: var(--cream);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
+/* A game behind a door (advent/src/apps): scrolls inside the viewer. */
+.viewer-app {
+  /* Starts below the title chip and close button, so a scrolled game never slides under them. */
+  position: absolute; inset: calc(68px + env(safe-area-inset-top)) 0 0 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+  display: grid; justify-items: center; align-items: start;
+}
+/* Top-aligned, so the card does not jump when the answer appears below the choices. */
+@media (min-height: 760px) { .viewer-app > .cq { margin-top: min(4vh, 40px); } }
+.viewer-app-error { margin: 30vh auto 0; max-width: 420px; text-align: center; font-size: 17px; line-height: 1.4; color: var(--cream); }
 .viewer-btn {
   position: absolute; appearance: none; border: 0; cursor: pointer;
   width: 48px; height: 48px; border-radius: 50%;
@@ -224,3 +235,5 @@ video.viewer-media { background: #000; }
 
 .curtain-credit { margin: 26px auto 0; max-width: 340px; font-size: 11.5px; line-height: 1.45; color: rgba(246, 231, 200, 0.5); text-wrap: balance; }
 .curtain-credit a { color: inherit; }
+.curtain-privacy { margin-top: 8px; }
+.curtain-link { appearance: none; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/src/weekly-video.css" />
 <link rel="stylesheet" href="/src/fireworks.css" />
 <link rel="stylesheet" href="/src/advent-promo.css" />
+<script type="module" src="/src/analytics.js"></script>
 </head>
 <body class="week-page" data-year="year4">
 
@@ -65,14 +66,20 @@
   <a href="/gallery" class="icon-btn poster-action" aria-label="Poster gallery"><span data-icon="images"></span></a>
 </main>
 
-<a class="advent-promo" href="/advent/" target="_blank" rel="noopener" aria-label="Open the Dolphin School Advent Calendar in a new window">
-  <span class="advent-promo-pic"><img src="/advent/promo.jpg" alt="" width="600" height="400" decoding="async" /><span class="advent-promo-play" aria-hidden="true"></span></span>
-  <span class="advent-promo-text"><strong>Advent Calendar</strong><span>The first door opens on 1 December. Take a peek!</span></span>
-  <span class="advent-promo-go" aria-hidden="true">Open</span>
-</a>
+<aside class="advent-promo" id="adventPromo" aria-label="Advent Calendar">
+  <a class="advent-promo-link" href="/advent/" target="_blank" rel="noopener" aria-label="Open the Dolphin School Advent Calendar in a new window">
+    <span class="advent-promo-pic"><img src="/advent/promo.jpg" alt="" width="600" height="400" decoding="async" /><span class="advent-promo-play" aria-hidden="true"></span></span>
+    <span class="advent-promo-text"><strong>Advent Calendar</strong><span>Open today’s door or catch up on earlier days.</span></span>
+    <span class="advent-promo-go" aria-hidden="true">Open</span>
+  </a>
+  <button class="icon-btn advent-promo-dismiss" id="dismissAdventPromo" type="button" aria-label="Dismiss Advent Calendar banner"><span data-icon="x" aria-hidden="true"></span></button>
+</aside>
 
 <section class="ahead" id="lookingAhead" aria-label="Looking ahead"></section>
-<div class="strips" id="dayStrip"></div>
+<details class="week-schedule" open>
+  <summary class="ahead-summary"><span class="ahead-title">Timetable</span><span class="ahead-caret" aria-hidden="true">⌄</span></summary>
+  <div class="strips" id="dayStrip"></div>
+</details>
 
 <script>
 // ── Year 4 weekly data: edit this block each week ──

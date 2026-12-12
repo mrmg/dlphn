@@ -9,6 +9,7 @@ import {
   submitKidsQuiz,
   submitParentQuiz
 } from './services/quizService.js';
+import { track } from '../../src/analytics.js';
 
 const BASE_PATH = '/kids-vs-parents';
 const DEFAULT_QUIZ_SLUG = 'east-sussex';
@@ -79,6 +80,9 @@ async function loadRouteData() {
 
   state.quiz = data.quiz;
   state.questions = data.questions;
+  if (route.mode === 'quiz' || route.mode === 'kids') {
+    track('game_start', { game: 'kids_vs_parents', team: route.mode === 'kids' ? 'kids' : 'parents', questions: data.questions.length });
+  }
 
   try {
     if (route.mode === 'result' && route.routeId) {
@@ -160,6 +164,13 @@ async function onSubmit() {
     }
     state.submitted = true;
     state.submissionId = submissionId;
+    // Only the score: never the name typed in, the answers or the submission id.
+    track('game_end', {
+      game: 'kids_vs_parents',
+      team: state.route.mode === 'kids' ? 'kids' : 'parents',
+      score: scoring.score,
+      total: scoring.maxScore
+    });
   } catch (error) {
     setError(`Unable to save submission: ${error.message}`);
   } finally {

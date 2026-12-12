@@ -19,6 +19,8 @@ export const DEV_SERVER_SECRET = 'dev-only-advent-secret-not-for-production';
 // -----------------------------------------------------------------------------
 
 export const DAYS = 25;
+/** Allowed values of a door's "app" (a game shown instead of media). Same rule in advent/src/vault.js. */
+export const APP_ID = /^[a-z][a-z0-9-]{0,39}$/;
 export const CHUNK_SIZE = 1024 * 1024;
 export const MAGIC = Buffer.from('DLA1', 'latin1');
 export const HEADER_BYTES = 4 + 4 + 8;
@@ -195,11 +197,17 @@ export function buildVault({ contentDir, outDir, key, secret, log = () => {}, wa
     if (fs.existsSync(metaPath)) meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
     const captions = meta.captions && typeof meta.captions === 'object' ? meta.captions : {};
 
+    // A door can hold a small game instead of media: meta.json { "app": "carol-quiz" }.
+    let app = null;
+    if (meta.app !== undefined) {
+      if (typeof meta.app !== 'string' || !APP_ID.test(meta.app)) throw new Error(`day ${day}: meta.json "app" must match ${APP_ID}`);
+      app = meta.app;
+    }
     const names = fs
       .readdirSync(dayDir)
       .filter((n) => MEDIA_TYPES[path.extname(n).toLowerCase()])
       .sort();
-    if (!names.length) {
+    if (!names.length && !app) {
       warn(`day ${day}: no media files in ${dayDir}, skipped`);
       continue;
     }
@@ -226,11 +234,12 @@ export function buildVault({ contentDir, outDir, key, secret, log = () => {}, wa
 
     const index = { v: 1, day, title: typeof meta.title === 'string' && meta.title ? meta.title : `Day ${day}` };
     if (typeof meta.caption === 'string' && meta.caption) index.caption = meta.caption;
+    if (app) index.app = app;
     index.items = items;
     const indexFile = `${indexId(tokenBytes)}.idx`;
     fs.writeFileSync(path.join(outDir, indexFile), encryptIndex(dayKey, day, index));
-    summary.push({ day, title: index.title, items: items.length, bytes, indexFile });
-    log(`day ${pad2(day)}  ${String(items.length).padStart(2)} item(s)  ${(bytes / 1024).toFixed(0).padStart(8)} KiB  ${index.title}`);
+    summary.push({ day, title: index.title, items: items.length, bytes, indexFile, ...(app ? { app } : {}) });
+    log(`day ${pad2(day)}  ${String(items.length).padStart(2)} item(s)  ${(bytes / 1024).toFixed(0).padStart(8)} KiB  ${index.title}${app ? `  [app: ${app}]` : ''}`);
   }
   return summary;
 }
@@ -268,8 +277,12 @@ export function verifyVault({ outDir, key, secret, log = () => {} }) {
         problems.push(`day ${day}: ${item.file} failed (${e.message})`);
       }
     }
-    days.push({ day, title: index.title, items: index.items.length, okItems: n });
-    log(`day ${pad2(day)}  ${n}/${index.items.length} item(s) ok  ${index.title}`);
+    if (index.app !== undefined && (typeof index.app !== 'string' || !APP_ID.test(index.app))) {
+      problems.push(`day ${day}: index has an invalid app`);
+    }
+    if (!index.items.length && !index.app) problems.push(`day ${day}: index has neither media nor an app`);
+    days.push({ day, title: index.title, items: index.items.length, okItems: n, ...(index.app ? { app: index.app } : {}) });
+    log(`day ${pad2(day)}  ${n}/${index.items.length} item(s) ok  ${index.title}${index.app ? `  [app: ${index.app}]` : ''}`);
   }
   const orphans = listVaultFiles(outDir).filter((f) => !referenced.has(f));
   return { ok: problems.length === 0 && days.length > 0, days, problems, orphans };

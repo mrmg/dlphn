@@ -19,6 +19,7 @@ import {
 } from './state.js';
 import { createStorage } from './storage.js';
 import { createAudioController } from './audio.js';
+import { track } from '../analytics.js';
 
 function h(tag, className, text) {
   const node = document.createElement(tag);
@@ -292,6 +293,8 @@ export function initThemeQuiz({ posterElement, config, round } = {}) {
       next.addEventListener('click', () => {
         if (last) {
           state.attempt = finishAttempt(state.round, state.attempt);
+          const sc = scoreAttempt(state.round, state.attempt);
+          track('game_end', { game: 'theme_quiz', quiz: state.round.id, score: sc.score, total: sc.total });
           state.audio.stop(true);
           persist();
           render();
@@ -428,6 +431,9 @@ export function initThemeQuiz({ posterElement, config, round } = {}) {
   function onLaunch() {
     if (!state.ctx.eligible || !state.round) return;
     ensureAttempt();
+    if (state.attempt && !state.attempt.completed) {
+      track('game_start', { game: 'theme_quiz', quiz: state.round.id, resumed: Object.keys(state.attempt.responses || {}).length > 0 });
+    }
     state.lastFocus = document.activeElement;
     if (!state.ui.dialog.open) state.ui.dialog.showModal();
     render();

@@ -6,6 +6,7 @@ import { CHARACTERS, GAME, MOTIONS, MOVES } from '../systems/CombatData.js';
 import { InputBuffer } from '../systems/InputBuffer.js';
 import { Projectile } from '../systems/Projectile.js';
 import { getFighterScaleBoost, getGameZoom, isMobileLayout } from '../systems/MobileLayout.js';
+import { track } from '../../../src/analytics.js';
 
 function createKeyboard(scene) {
   return scene.input.keyboard.addKeys({
@@ -63,6 +64,8 @@ export class FightScene extends Phaser.Scene {
     this.createHUD();
     this.setupInput();
     this.setupCallbacks();
+    // fighter is the side picked ('dad' or 'kid'), a character id, not a person.
+    track('game_start', { game: 'half_term_fighter', fighter: this.playerChar });
 
     const { width } = this.cameras.main;
     this.ground = this.add.rectangle(width / 2, GAME.GROUND_Y + 10, width, 24, 0x000000, 0);
@@ -651,6 +654,15 @@ export class FightScene extends Phaser.Scene {
     else winner = this.player.health >= this.cpu.health ? this.player : this.cpu;
 
     const playerWon = winner === this.player;
+    // Score: the player's health left, as a percentage (0 when knocked out).
+    const maxHealth = this.player.maxHealth || 100;
+    track('game_end', {
+      game: 'half_term_fighter',
+      fighter: this.playerChar,
+      won: playerWon,
+      score: Math.round((100 * Math.max(0, this.player.health)) / maxHealth),
+      knockout: !this.player.isAlive || !this.cpu.isAlive
+    });
     winner.setWin();
     (playerWon ? this.cpu : this.player).setLose();
 

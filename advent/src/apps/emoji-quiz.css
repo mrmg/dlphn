@@ -1,0 +1,161 @@
+/* Guess the film: the carol quiz's card and buttons (carol-quiz.css), plus the emoji clue panel in
+   the place of the carol quiz's play button, and a box to type the answer in. */
+
+.ef [hidden] { display: none !important; }
+
+.ef-clue {
+  margin: 0; min-height: 112px; padding: 18px 14px; border-radius: 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.06em 0.16em;
+  background: var(--navy); box-shadow: inset 0 0 0 3px rgba(233, 189, 91, 0.35);
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+  font-size: clamp(40px, 12.5vw, 58px); line-height: 1.15; text-align: center;
+  font-variant-emoji: emoji;
+}
+/* While typing on a phone the keyboard takes half the screen: a smaller clue keeps it, the box and
+   the suggestions in view together. No animation, so nothing is moving when a button is tapped. */
+@media (max-width: 600px) {
+  .ef.is-typing .ef-clue { min-height: 0; padding: 8px 12px; font-size: 34px; }
+  .ef.is-typing .cq-pips { margin: 8px 0 10px; }
+  .ef.is-typing .cq-ask { display: none; }
+  .ef.is-typing .ef-form { margin-top: 12px; }
+}
+
+/* ---- intro ---- */
+.ef-sample { display: flex; align-items: center; gap: 12px; margin: -4px 0 14px; }
+.ef-sample-emoji {
+  font-size: 38px; line-height: 1.2;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+}
+.ef-sample-say { font-size: 16px; font-style: italic; color: rgba(20, 35, 63, 0.75); }
+.ef-rules { margin: 0 0 20px; padding-left: 20px; font-size: 16px; line-height: 1.45; }
+.ef-rules li + li { margin-top: 4px; }
+
+/* ---- hint: a tile per letter, the first of each word shown ---- */
+.ef-hint { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 14px 0 0; }
+.ef-word { display: inline-flex; align-items: flex-end; gap: 3px; }
+.ef-tile, .ef-punct { font: 800 19px/1 'Outfit', system-ui, sans-serif; color: var(--navy); }
+.ef-tile {
+  width: 0.92em; height: 1.4em; display: grid; place-items: end center; padding-bottom: 3px;
+  border-bottom: 3px solid rgba(20, 35, 63, 0.3);
+}
+.ef-tile.is-shown { border-color: var(--gold); }
+.ef-tile.is-filled { color: rgba(20, 35, 63, 0.55); }
+.ef-punct { padding-bottom: 6px; }
+
+/* ---- the answer box ---- */
+.ef-field { display: flex; gap: 8px; }
+.ef .cq-ask[hidden] + .ef-form { margin-top: 14px; } /* once answered, the question line is gone */
+.ef-input {
+  /* From zero, growing into the room left by Guess: a text box's own default width is wider than
+     a phone, and would stretch the whole card past the screen. */
+  flex: 1 1 0; width: 0; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: 14px;
+  border: 2px solid rgba(20, 35, 63, 0.25); background: #fffaf0; color: var(--navy);
+  /* 17px: under 16px, iPhones zoom the page when the box is tapped. */
+  font: 600 17px/1.2 'Outfit', system-ui, sans-serif;
+}
+.ef-input::placeholder { color: rgba(20, 35, 63, 0.45); }
+.ef-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(233, 189, 91, 0.55); }
+.ef-input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.ef-input.is-right { border-color: var(--green); background: #dcefe2; color: #12361f; }
+.ef-input.is-wrong { border-color: var(--red); background: #f7dcd7; color: #6d1d16; text-decoration: line-through; }
+.cq-primary.ef-guess { flex: none; min-height: 52px; padding: 0 20px; }
+.cq-primary.ef-guess.is-waiting { opacity: 0.45; }
+
+.ef-suggest {
+  list-style: none; margin: 8px 0 0; padding: 4px; display: grid; gap: 2px;
+  border-radius: 14px; background: #fffaf0; box-shadow: inset 0 0 0 2px rgba(20, 35, 63, 0.14);
+}
+.ef-suggest li {
+  min-height: 44px; padding: 10px 12px; border-radius: 10px; display: flex; align-items: center;
+  font: 600 17px/1.25 'Outfit', system-ui, sans-serif; cursor: pointer;
+}
+.ef-suggest li[aria-selected='true'] { background: rgba(233, 189, 91, 0.38); }
+/* Only with a mouse: on a touch screen a tapped row would stay lit and look chosen. */
+@media (hover: hover) { .ef-suggest li:hover { background: rgba(233, 189, 91, 0.38); } }
+.ef-msg { margin: 8px 2px 0; font-size: 15px; line-height: 1.4; color: #8a3a12; }
+.ef-msg:empty { display: none; }
+
+.ef-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ef-tool {
+  appearance: none; cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 2px solid rgba(20, 35, 63, 0.22); background: transparent; color: var(--navy);
+  font: 700 16px/1 'Outfit', system-ui, sans-serif;
+}
+.ef-tool:not(:disabled):hover { border-color: var(--navy); }
+.ef-tool:disabled { cursor: default; opacity: 0.5; }
+.ef-tool:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.ef-worth { margin-left: auto; font-size: 14px; font-weight: 700; color: #8a5a12; }
+
+/* ---- reveal and score ---- */
+.ef .cq-now { font-size: 17px; line-height: 1.4; color: rgba(20, 35, 63, 0.82); text-wrap: pretty; }
+.cq-result.is-pass { color: var(--navy); }
+.cq-pips li.is-hint { background: #c9952f; }
+.cq-list li.is-hint .cq-mark { background: #c9952f; }
+
+/* Score list: the clue above each title, and what it scored below. */
+.ef-row { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ef-row-emoji {
+  font-size: 18px; line-height: 1.2;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+}
+.ef-row-note { font-size: 14px; color: rgba(20, 35, 63, 0.65); }
+
+/* ---- motion (see emoji-quiz.js) ----
+   Only transform and opacity, so nothing around an element moves. The box, the suggestions and the
+   buttons only ever fade: a phone tap must never land on something still sliding. */
+.ef .cq-intro, .ef .cq-end { animation: ef-rise 0.45s ease-out both; }
+.ef .cq-quiz { animation: ef-fade 0.3s ease-out both; }
+/* Between films: the old one fades out (emoji-quiz.js waits for it), and taking the class off starts
+   the fade-in above again. */
+.ef .cq-quiz.is-leaving {
+  animation: none; opacity: 0; transform: translateY(-6px);
+  transition: opacity 0.18s ease-in, transform 0.18s ease-in;
+}
+.ef-clue { position: relative; }
+.ef-clue .ef-e { animation: ef-drop 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+.ef-clue.is-cheer .ef-e { animation: ef-hop 0.6s ease-in-out both; animation-delay: calc(var(--i, 0) * 70ms); }
+.ef-spark {
+  position: absolute; left: 50%; top: 50%; font-size: 24px; font-style: normal; line-height: 1;
+  pointer-events: none; animation: ef-spark 0.9s ease-out forwards;
+}
+.ef-tile { animation: ef-tile 0.3s ease-out both; animation-delay: calc(var(--i, 0) * 30ms); }
+.ef .cq-reveal { animation: ef-rise 0.35s ease-out both; }
+.ef-input.is-wrong { animation: ef-shake 0.45s ease-in-out; }
+.ef .cq-score.is-pop { animation: ef-pop 0.45s ease-out; }
+.ef .cq-pips li.is-right, .ef .cq-pips li.is-wrong, .ef .cq-pips li.is-hint { animation: ef-pip 0.4s ease-out; }
+.ef-sample-emoji { animation: ef-bob 2.6s ease-in-out infinite; }
+.ef .cq-end .cq-title { animation: ef-pop 0.5s 0.15s ease-out both; }
+.ef .cq-end .cq-list li { animation: ef-rise 0.4s ease-out both; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
+
+@keyframes ef-fade { from { opacity: 0; } }
+@keyframes ef-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ef-drop {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.4) rotate(-12deg); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ef-hop {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-14px) scale(1.15) rotate(-6deg); }
+  70% { transform: translateY(0) scale(0.95); }
+}
+@keyframes ef-spark {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) rotate(var(--r, 0deg)) scale(1.1); }
+}
+@keyframes ef-tile { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes ef-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes ef-pop { 40% { transform: scale(1.22); } }
+@keyframes ef-pip { 0% { transform: scaleY(0.3); } 60% { transform: scaleY(1.9); } 100% { transform: none; } }
+@keyframes ef-bob { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ef *, .ef .cq-screen { animation: none !important; }
+  .ef .cq-quiz.is-leaving { transition: none; }
+}

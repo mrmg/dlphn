@@ -17,6 +17,7 @@ const CLEAN_URLS = {
   '/horrid': '/horrid/horrid.html',
   '/card': '/card/index.html',
   '/paintball': '/paintball/index.html',
+  '/emoji-quiz': '/emoji-quiz/index.html',
   '/advent': '/advent/index.html'
 };
 
@@ -101,6 +102,7 @@ export default defineConfig({
         'kids-vs-parents': 'kids-vs-parents/index.html',
         'half-term-fighter': 'half-term-fighter/index.html',
         paintball: 'paintball/index.html',
+        'emoji-quiz': 'emoji-quiz/index.html',
         advent: 'advent/index.html'
       },
       output: {

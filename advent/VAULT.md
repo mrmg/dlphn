@@ -45,6 +45,12 @@ advent/content/day-01/ … day-25/
 
 One image = single image, several images = slideshow, a video = video. Missing days are skipped with a warning.
 
+**A game behind a door** (added 3 Dec 2026): a day folder with no media and a `meta.json` naming an app,
+e.g. `{ "title": "Guess the carol", "app": "carol-quiz" }`, builds an index with `"app"` and no items.
+The calendar loads that game (`advent/src/apps/index.js` lists them) instead of the photo viewer. The
+game's code ships in the page bundle; only the fact that the door holds it, and its title, are in the
+encrypted index, so the door stays locked until its day like any other.
+
 ```sh
 export ADVENT_LINK_KEY=<K> ADVENT_SERVER_SECRET=<S>        # or pass --key / --secret
 node scripts/advent-vault.mjs build  --content advent/content --out public/advent/vault
@@ -87,13 +93,30 @@ Local dev / `vite preview`: `advent/dev-api.mjs` exports `adventDevApi()`, a Vit
 | Release token | `R_d = base64url(HMAC-SHA256(S, "dlphn-advent-2026/day/" + d))`, d = 1..25 |
 | Day key | `DK_d = HKDF-SHA256(ikm = K, salt = R_d (raw bytes), info = "dlphn-advent/day/" + d)`, 32 bytes, AES-256-GCM |
 | Index file | `/advent/vault/<id>.idx`, `id = hex(HMAC-SHA256(R_d raw, "index")[0..16])`; bytes = `IV(12) ‖ AES-GCM(DK_d, JSON)`, AAD `"idx/" + d` |
-| Index JSON | `{ v:1, day, title, caption?, items:[{ type, file, mime, bytes, width?, height?, caption? }] }` |
+| Index JSON | `{ v:1, day, title, caption?, app?, items:[{ type, file, mime, bytes, width?, height?, caption? }] }`; `app` matches `^[a-z][a-z0-9-]{0,39}$`, and an index needs items or an app |
 | Media file | `/advent/vault/<32 hex>.bin`: `"DLA1"` ‖ chunkSize u32 BE (1 MiB) ‖ nonce prefix (8) ‖ chunks; chunk = ciphertext ‖ 16-byte tag, IV = prefix ‖ counter u32 BE, AAD = `"<file>.bin/" + counter + "/" + ("1" if last else "0")` |
 | State API | `GET /api/advent/state` -> `{ now, today, mode, days: { "<d>": R_d, … } }` (released days only); `no-store`; 503 if no secret |
 
 The AAD (file name, counter, last flag) makes truncation, reordering and file swapping fail authentication.
 
-## Go-live checklist for the first door (not done yet as of 28 Nov 2026)
+## Live since 30 Nov 2026
+
+Steps 1 to 5 of the checklist below were done on 30 Nov 2026, with door 1 only in the vault.
+
+- The live link key and server secret are in `~/.config/dlphn-advent/live-keys.env` (mode 0600) on the
+  build machine. **Do not run `keygen` again**: a new key changes the link families already have, and a
+  new secret invalidates every built vault.
+- Live content is built from `/mnt/store/storage/Development/y4-advent/door-builds/live-content/`
+  (consent-checked videos only), not from `advent/content/`, which holds drafts and placeholders.
+- To add a door: put its video in `live-content/day-NN/`, `build` and `verify` into
+  `public/advent/vault`, copy the new `*.idx` / `*.bin` files into `dist/advent/vault/` (keep the
+  previous build's `*.bin` files there for one more deploy: the vault is cached for an hour, and a
+  visitor holding an hour-old index would otherwise find their video gone), run
+  `node --test tests/site/xmas-invite-route.test.js`, then
+  `firebase deploy --only hosting`. `npm run deploy` is not used for this: its `vite build` empties
+  `dist/`.
+
+## Go-live checklist for the first door (done 30 Nov 2026, kept for reference)
 
 The page went live on 28 Nov with every door locked: there is no `adventState` function yet, so the
 page cannot fetch a release list and treats every door as locked (a knock and "opens on N December").
