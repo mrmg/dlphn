@@ -1,0 +1,267 @@
+/* Consent page /c. Self-contained: system fonts, inline SVG only, no external assets (CSP default-src 'self').
+   Mobile-first (designed at 360 px, where the party choices and Send fit the first screen; GRF-566 Q24 default, DRAFT), then scaled up. Colour roles and contrast are checked by
+   test/unit/contrast.test.mjs, which reads the values below. */
+:root {
+  color-scheme: light;
+  --maroon-deep: #5C0F24;   /* banner background, page edge */
+  --maroon: #7A1A33;        /* headings, Yes button, accents */
+  --gold: #E0B84F;          /* decorations and banner text on maroon */
+  --gold-soft: #F3DFA2;     /* light gold for badges and rules */
+  --gold-text: #7A5300;     /* gold-toned text on light backgrounds */
+  --navy: #1F2D52;          /* navy, a colour only: No button, focus ring */
+  --cream: #FBF6EA;         /* page background */
+  --card: #FFFFFF;          /* card background */
+  --ink: #2A1B1F;           /* body text */
+  --ink-soft: #5A464B;      /* secondary text */
+  --berry: #B3263E;         /* holly berries (decorative only; set as an SVG fill attribute in c.html) */
+  --leaf: #2F5D3A;          /* holly leaves (decorative only) */
+  --on-dark: #FFFFFF;       /* text on maroon and navy */
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", Times, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 1.0625rem/1.55 var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  min-height: 100vh;
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---- banner ---------------------------------------------------------------- */
+.banner {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--maroon) 0%, var(--maroon-deep) 70%);
+  color: var(--on-dark);
+  padding: 2.25rem 1.25rem 0.75rem; /* GRF-622: shorter at 360 px so the photo section still starts on the first screen with the location line */
+  text-align: center;
+}
+.banner-text { position: relative; z-index: 1; }
+.banner h1 {
+  margin: 0;
+  font: 700 2rem/1.1 var(--font-display);
+  letter-spacing: 0.01em;
+  color: var(--on-dark);
+}
+.topstar { width: 26px; height: 26px; fill: var(--gold); display: block; margin: 0 auto 0.4rem; }
+/* GRF-622: no star on narrow phones, so the photo section starts on the first 360x800 screen with a two-line location */
+@media (max-width: 599px) { .topstar { display: none; } }
+
+.garland { position: absolute; inset: 0 0 auto 0; height: 70px; pointer-events: none; }
+.garland::before {
+  content: ""; position: absolute; left: -5%; right: -5%; top: -22px; height: 44px;
+  border-bottom: 2px solid var(--gold); border-radius: 0 0 50% 50%; opacity: 0.7;
+}
+.bauble { position: absolute; top: 14px; width: 16px; height: 22px; transform-origin: 50% 0; }
+.bauble.b1 { left: 8%;  fill: var(--gold); top: 10px; }
+.bauble.b2 { left: 27%; fill: var(--gold-soft); top: 17px; width: 13px; height: 18px; }
+.bauble.b3 { left: 70%; fill: var(--gold-soft); top: 17px; width: 13px; height: 18px; }
+.bauble.b4 { left: 88%; fill: var(--gold); top: 10px; }
+.bauble.b5 { display: none; }
+
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.flake { position: absolute; color: var(--gold-soft); opacity: 0.35; }
+.flake.f1 { width: 26px; height: 26px; left: 6%;  top: 62%; }
+.flake.f2 { width: 18px; height: 18px; right: 9%; top: 50%; }
+.flake.f3 { width: 14px; height: 14px; left: 20%; top: 38%; }
+.twinkle { position: absolute; fill: var(--gold); }
+.twinkle.t1 { width: 12px; height: 12px; left: 14%; top: 30%; }
+.twinkle.t2 { width: 10px; height: 10px; right: 18%; top: 28%; }
+.twinkle.t3 { width: 9px;  height: 9px;  right: 6%;  top: 78%; }
+
+.goldrule {
+  height: 6px;
+  background: linear-gradient(90deg, var(--maroon-deep), var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, var(--maroon-deep));
+  border-bottom: 3px solid var(--navy);
+}
+
+/* ---- layout ---------------------------------------------------------------- */
+main { max-width: 40rem; margin: 0 auto; padding: 0.75rem 1rem 2rem; }
+main:focus { outline: none; }
+main:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--gold-soft);
+  border-top: 5px solid var(--maroon);
+  box-shadow: 0 1px 2px rgba(42, 27, 31, 0.08), 0 8px 24px rgba(92, 15, 36, 0.08);
+  padding: 1.1rem 1.1rem 1.4rem;
+  margin: 0 0 1.25rem;
+}
+.card p { margin: 0 0 0.75rem; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ---- choice card and states ------------------------------------------------ */
+.choice { border-top-color: var(--navy); text-align: left; }
+.choice-head { display: flex; align-items: flex-start; gap: 0.9rem; margin: 0 0 0.6rem; }
+.choice-head .status { margin: 0; padding-top: 0.5rem; } /* first line level with the badge centre */
+.badge {
+  flex: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold-soft);
+  color: var(--maroon);
+  fill: var(--maroon);
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--gold);
+}
+.badge .ic { width: 26px; height: 26px; display: none; }
+.choice[data-view="loading"] .ic-loading,
+.choice[data-view="ask"] .ic-ask,
+.choice[data-view="yes"] .ic-yes,
+.choice[data-view="no"] .ic-no,
+.choice[data-view="withdrawn"] .ic-no,
+.choice[data-view="closed"] .ic-closed,
+.choice[data-view="paused"] .ic-paused,
+.choice[data-view="invalid"] .ic-invalid,
+.choice[data-view="busy"] .ic-closed { display: block; }
+.choice[data-view="yes"] .badge { background: var(--maroon); color: var(--on-dark); fill: var(--on-dark); }
+.choice[data-view="no"] .badge,
+.choice[data-view="withdrawn"] .badge { background: var(--navy); color: var(--on-dark); fill: var(--on-dark); }
+
+.status { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.message:empty { display: none; }
+.message {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  font-weight: 700;
+  color: var(--gold-text);
+}
+
+/* ---- party section (first) and photo section heading ------------------------- */
+.party-h, .photos-h {
+  margin: 0 0 0.35rem;
+  font: 700 1.3rem/1.2 var(--font-display);
+  color: var(--maroon);
+}
+.photos-h { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.party .when { margin: 0; color: var(--ink); }
+.party .party-live { margin: 0.25rem 0 0; }
+.party-status:empty { display: none; }
+.party-status { margin: 0 0 0.25rem; }
+.party-form { margin: 0.5rem 0 0; }
+.opts { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.375rem; }
+.party-q { padding: 0; margin: 0 0 0.4rem; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.opt {
+  display: flex; align-items: center; gap: 0.75rem;
+  min-height: 48px; padding: 0.45rem 0.9rem;
+  border: 2px solid var(--gold); border-radius: 12px;
+  background: var(--card); color: var(--ink);
+  font-weight: 600; cursor: pointer;
+}
+.opt input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--maroon); }
+.opt:has(input:checked) { border-color: var(--maroon); background: var(--cream); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 2px; }
+.opt input:focus { outline: none; }
+.opt.lift { margin: 0.375rem 0 0; border-style: dashed; }
+/* GRF-660: "How many siblings?" sits under the siblings box while it is ticked */
+.count { display: flex; align-items: center; gap: 0.75rem; margin: 0.375rem 0 0; padding: 0 0.9rem; font-weight: 600; color: var(--ink); }
+.count select { font: inherit; min-height: 48px; min-width: 4.5rem; padding: 0.25rem 0.5rem; border: 2px solid var(--maroon); border-radius: 10px; background: var(--card); color: var(--ink); }
+.count select:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.party-form .btn { margin: 0.5rem 0 0; }
+.party .hint { margin: 0.4rem 0 0; color: var(--ink-soft); }
+.party .party-private { margin-top: 0.375rem; }
+/* GRF-566 Q24 fold: a slightly shorter party card so the photo section fits the first 360x800 screen */
+.card.party { padding-bottom: 1rem; margin-bottom: 0.75rem; }
+.btn[disabled]:not([aria-busy]) { cursor: not-allowed; }
+
+/* ---- buttons --------------------------------------------------------------- */
+.actions { display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+.actions[hidden], .btn[hidden], [hidden] { display: none !important; }
+.btn {
+  -webkit-appearance: none; appearance: none;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  width: 100%;
+  min-height: 56px; min-width: 48px;
+  padding: 0.8rem 1.1rem;
+  font: 700 1.1rem/1.25 var(--font);
+  border-radius: 12px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn .bi { width: 24px; height: 24px; flex: none; }
+.btn-yes { background: var(--maroon); border-color: var(--maroon); color: var(--on-dark); }
+.btn-no { background: var(--navy); border-color: var(--navy); color: var(--on-dark); }
+.btn:hover { box-shadow: 0 4px 12px rgba(42, 27, 31, 0.18); }
+.btn:active { transform: translateY(1px); }
+.btn:focus { outline: none; }
+.btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 3px var(--card) inset; }
+.btn-no:focus-visible { outline-color: var(--maroon); }
+.btn[disabled] { cursor: progress; opacity: 0.7; }
+
+.private {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--ink-soft);
+}
+.private .li { width: 20px; height: 20px; flex: none; margin-top: 0.15rem; fill: var(--navy); color: var(--navy); }
+
+.foot { display: flex; justify-content: center; gap: 1rem; padding: 0.5rem 0 2rem; }
+.foot .fs { width: 14px; height: 14px; fill: var(--gold); color: var(--gold); }
+
+/* ---- larger screens -------------------------------------------------------- */
+@media (min-width: 600px) {
+  .banner { padding: 3.75rem 2rem 2.25rem; }
+  .banner h1 { font-size: 2.6rem; }
+  .bauble.b5 { display: block; left: 50%; top: 12px; fill: var(--gold); width: 14px; height: 19px; }
+  .bauble.b2 { left: 30%; }
+  .bauble.b3 { left: 68%; }
+  .topstar { width: 30px; height: 30px; margin-bottom: 0.5rem; }
+  main { padding: 2rem 1.5rem 2.5rem; }
+  .card { padding: 1.6rem 1.75rem 1.8rem; }
+  .badge { width: 52px; height: 52px; }
+  .badge .ic { width: 28px; height: 28px; }
+  .actions { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+  .party-h { font-size: 1.5rem; }
+  .opts { grid-template-columns: 1fr 1fr 1fr; }
+  .opts .party-q { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .banner { padding-top: 4.25rem; }
+  .flake.f1 { width: 34px; height: 34px; left: 18%; }
+  .flake.f2 { width: 26px; height: 26px; right: 20%; }
+  .twinkle.t1 { left: 26%; }
+  .twinkle.t2 { right: 28%; }
+}
+
+/* ---- gentle motion, off for reduced motion ---------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+  .twinkle.t2 { animation-delay: 1.1s; }
+  .twinkle.t3 { animation-delay: 2.2s; }
+  .bauble { animation: sway 6s ease-in-out infinite; }
+  .bauble.b2, .bauble.b4 { animation-delay: -3s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- forced colours (Windows high contrast) --------------------------------- */
+@media (forced-colors: active) {
+  .btn { border: 3px solid ButtonText; }
+  .opt { border: 2px solid ButtonText; }
+  .count select { border: 2px solid ButtonText; }
+  .badge { forced-color-adjust: auto; }
+}
+
+/* Save confirmation toast (Mark, 27 Nov test feedback). Fixed, so it moves nothing; always in the accessibility tree (aria-live) and
+   faded in by class. Palette variables only. Small and brief. */
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 20; max-width: calc(100vw - 32px); padding: 10px 18px; border-radius: 999px;
+  background: var(--navy); color: var(--on-dark); font: 600 1rem/1.3 var(--font); text-align: center;
+  opacity: 0; transform: translate(-50%, 10px); transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast[data-kind="error"] { background: var(--maroon); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; transform: translate(-50%, 0); } }
