@@ -7,6 +7,7 @@
 const APPS = {
   'carol-quiz': () => import('./carol-quiz.js'),
   'emoji-quiz': () => import('./emoji-quiz.js'),
+  'fuzzy-films': () => import('./fuzzy-quiz.js'),
 };
 
 export function hasApp(id) {

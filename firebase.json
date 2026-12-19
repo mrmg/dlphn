@@ -110,6 +110,14 @@
         "destination": "/emoji-quiz/index.html"
       },
       {
+        "source": "/fuzzy-films",
+        "destination": "/fuzzy-films/index.html"
+      },
+      {
+        "source": "/fuzzy-films/**",
+        "destination": "/fuzzy-films/index.html"
+      },
+      {
         "source": "/xmas-invite",
         "destination": "/c.html"
       },

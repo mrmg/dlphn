@@ -76,7 +76,8 @@ export function createViewer({ audio, music }) {
     loadApp(c.app)
       .then((mod) => {
         if (content !== c) return;
-        app = mod.mount(host, { day: c.day });
+        // A game may use the door's pictures (Fuzzy Films does); the others ignore them.
+        app = mod.mount(host, { day: c.day, items: c.items });
       })
       .catch(() => {
         if (content !== c) return;

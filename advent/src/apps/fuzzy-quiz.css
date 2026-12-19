@@ -1,0 +1,73 @@
+/* Fuzzy Films: the emoji quiz's card, box and buttons (carol-quiz.css, emoji-quiz.css), with a
+   poster frame in place of the emoji clue. */
+
+/* The poster: 4:5, as big as fits while leaving the box and buttons on screen. */
+.fz-frame {
+  position: relative; margin: 0 auto;
+  width: min(100%, 42vh, 340px); aspect-ratio: 4 / 5;
+  border-radius: 16px; overflow: visible;
+  background: var(--navy); box-shadow: 0 0 0 3px rgba(233, 189, 91, 0.45), 0 10px 26px rgba(20, 35, 63, 0.28);
+}
+@supports (height: 1svh) { .fz-frame { width: min(100%, 42svh, 340px); } }
+.fz-pic { display: block; width: 100%; height: 100%; border-radius: 16px; }
+.fz-paused {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(20, 35, 63, 0.82); color: var(--cream); font-size: 13px; font-weight: 700;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+.fz.is-paused .fz-paused { opacity: 1; }
+.fz-bar { max-width: 340px; margin: 10px auto 0; }
+.fz .cq-ask { text-align: center; }
+
+/* While typing on a phone the keyboard takes half the screen: a smaller poster keeps it, the box
+   and the suggestions in view together. No animation, so nothing is moving when a button is tapped. */
+@media (max-width: 600px) {
+  .fz.is-typing .fz-frame { width: min(100%, 22vh, 150px); }
+  @supports (height: 1svh) { .fz.is-typing .fz-frame { width: min(100%, 22svh, 150px); } }
+  .fz.is-typing .fz-paused { display: none; }
+  .fz.is-typing .cq-pips { margin: 8px 0 10px; }
+  .fz.is-typing .cq-ask { display: none; }
+  .fz.is-typing .ef-form { margin-top: 12px; }
+}
+@media (max-height: 640px) {
+  .fz .cq-ask { margin: 12px 0 8px; font-size: 17px; }
+}
+
+/* ---- intro: a little mosaic, like a poster at its fuzziest ---- */
+.fz-demo {
+  display: grid; grid-template-columns: repeat(4, 1fr); width: 96px; aspect-ratio: 4 / 5;
+  margin: -2px 0 16px; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(233, 189, 91, 0.45);
+}
+.fz-demo i { display: block; background: var(--navy); }
+.fz-demo i:nth-child(3n + 1) { background: #b5382e; }
+.fz-demo i:nth-child(4n + 2) { background: #2f6b3f; }
+.fz-demo i:nth-child(5n + 3) { background: #e9bd5b; }
+.fz-demo i:nth-child(7n) { background: #f6e7c8; }
+.fz-demo i:nth-child(6n + 5) { background: #3b5a8c; }
+
+/* ---- score list: a small poster by each title ---- */
+.fz-thumb {
+  flex: none; width: 36px; height: 45px; object-fit: cover; border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(20, 35, 63, 0.18);
+}
+
+/* ---- motion ---- */
+.fz-frame.is-sharper { animation: fz-sharper 0.35s ease-out; }
+.fz-frame.is-cheer { animation: fz-cheer 0.6s ease-in-out; }
+.fz-demo i { animation: fz-twinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1s); }
+.fz-demo i:nth-child(2n) { --d: 0.4; }
+.fz-demo i:nth-child(3n) { --d: 0.9; }
+.fz-demo i:nth-child(5n) { --d: 1.5; }
+@keyframes fz-sharper { 40% { transform: scale(1.025); } }
+@keyframes fz-cheer {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-10px) rotate(-2deg) scale(1.03); }
+  70% { transform: translateY(0) rotate(1deg); }
+}
+@keyframes fz-twinkle { 50% { filter: brightness(1.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-paused { transition: none; }
+}

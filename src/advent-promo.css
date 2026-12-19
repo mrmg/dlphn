@@ -1,5 +1,6 @@
-/* Promo strips on the home page: the Advent Calendar (Year 4, opens in a new window) and the
-   Christmas Movie Quiz (Reception only, same window; the quiz links back to Reception's week). */
+/* Promo strips on the home page: the Advent Calendar (Year 4, opens in a new window) and a
+   Christmas game (Reception only, same window; the game links back to Reception's week). The game
+   strip holds one link per game and shows the newest whose day has come (site.js, initQuizPromo). */
 .advent-promo,.quiz-promo{display:flex;align-items:center;gap:8px;margin:8px 16px 0;padding:6px;min-width:0;
   border:1px solid rgba(233,189,91,.45);border-radius:12px;color:#f6e7c8;
   background:linear-gradient(100deg,#123a44 0%,#0d2233 55%,#3d0c10 130%)}
@@ -27,4 +28,12 @@
 @media (max-width:479px){.quiz-promo-pic{font-size:16px}}
 .quiz-promo{display:none}
 [data-year="reception"] .quiz-promo{display:flex}
-.quiz-promo[hidden]{display:none}
+.quiz-promo[hidden],.quiz-promo-link[hidden]{display:none}
+/* Fuzzy Films: a little mosaic, like a poster at its fuzziest. */
+.fuzzy-promo-pic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:0;place-items:stretch;place-content:stretch}
+.fuzzy-promo-pic i{display:block;background:#14233f}
+.fuzzy-promo-pic i:nth-child(3n+1){background:#b5382e}
+.fuzzy-promo-pic i:nth-child(4n+2){background:#2f6b3f}
+.fuzzy-promo-pic i:nth-child(5n+3){background:#e9bd5b}
+.fuzzy-promo-pic i:nth-child(7n){background:#f6e7c8}
+.fuzzy-promo-pic i:nth-child(6n+5){background:#3b5a8c}

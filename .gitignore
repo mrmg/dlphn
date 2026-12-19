@@ -82,3 +82,7 @@ advent/art-src/**/*.webp
 # Encrypted advent vault builds: hundreds of MB with new file names every build. Hosting serves them from dist/.
 public/advent/vault/
 dist/advent/vault/
+
+# Fuzzy Films posters (film studios' artwork, from Wikipedia): served from dist/, never in this public repo.
+public/fuzzy-films/p/
+dist/fuzzy-films/p/

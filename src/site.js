@@ -5,6 +5,7 @@ import { initWeeklyVideo } from './weekly-video.js';
 import { initFireworks } from './fireworks.js';
 import { initChristmasCountdown } from './christmas.js';
 import { track, isOptedOut, setOptOut } from './analytics.js';
+import { pickQuizPromo, quizPromoKey } from './quiz-promo.js';
 import { LOOKING_AHEAD } from './looking-ahead-data.js';
 import { lookingAheadDate, renderLookingAhead } from './looking-ahead.js';
 import { getRound } from './theme-quiz/registry.js';
@@ -155,6 +156,7 @@ const PROJECTS = {
     { href: '/ideas', label: 'Ideas' }
   ],
   reception: [
+    { href: '/fuzzy-films?reception', label: 'Fuzzy Films' },
     { href: '/emoji-quiz?reception', label: 'Guess the Film' },
     { href: '/paintball', label: 'Splat Range' }
   ]
@@ -916,9 +918,20 @@ function initPromo(promoId, dismissId, key) {
   });
 }
 
+// Reception's game strip: the newest game whose day has come shows (quiz-promo.js). Each game has
+// its own dismissal, so a family that closed the Movie Quiz strip still sees Fuzzy Films.
+function initQuizPromo() {
+  const promo = document.getElementById('quizPromo');
+  if (!promo) return;
+  const links = [...promo.querySelectorAll('.quiz-promo-link')];
+  const show = pickQuizPromo(links);
+  links.forEach((a) => { a.hidden = a !== show; });
+  initPromo('quizPromo', 'dismissQuizPromo', quizPromoKey(show?.dataset.game));
+}
+
 function initAdventPromo() {
   initPromo('adventPromo', 'dismissAdventPromo', 'dlphn:advent-promo-dismissed-2026');
-  initPromo('quizPromo', 'dismissQuizPromo', 'dlphn:quiz-promo-dismissed-2026');
+  initQuizPromo();
 }
 
 // Homepage clicks worth counting (analytics.js sends nothing off dlphn.app, and nothing once turned off).
@@ -931,8 +944,9 @@ function bindPageEvents() {
   if (galleryLink) galleryLink.addEventListener('click', () => track('gallery_open', { view: viewName(), source: 'poster_button' }));
   const promo = document.querySelector('.advent-promo-link');
   if (promo) promo.addEventListener('click', () => track('advent_promo_click', { view: viewName() }));
-  const quizPromo = document.querySelector('.quiz-promo-link');
-  if (quizPromo) quizPromo.addEventListener('click', () => track('quiz_promo_click', { view: viewName() }));
+  document.querySelectorAll('.quiz-promo-link').forEach((a) => {
+    a.addEventListener('click', () => track('quiz_promo_click', { view: viewName(), game: a.dataset.game }));
+  });
   const ahead = document.getElementById('lookingAhead');
   if (ahead) {
     // The panel is rebuilt on every render, so listen on the section. A click on the summary of a
